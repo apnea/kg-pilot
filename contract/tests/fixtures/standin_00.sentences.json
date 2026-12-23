@@ -1,0 +1,91 @@
+{
+ "paper_id": "standin_00",
+ "title": "Ordinal patterns in short noise series: a worked example",
+ "source_file": "standin_00.pdf",
+ "parser": {
+  "name": "hand-written",
+  "version": "0"
+ },
+ "meta": {
+  "note": "Synthetic fixture written for the contract tests. Not a real paper."
+ },
+ "sections": [
+  {
+   "section_id": "ABS",
+   "name": "Abstract",
+   "number": null
+  },
+  {
+   "section_id": "SEC1",
+   "name": "Introduction",
+   "number": "1"
+  },
+  {
+   "section_id": "SEC2",
+   "name": "Experiments",
+   "number": "2"
+  }
+ ],
+ "sentences": [
+  {
+   "sent_id": "standin_00-S0001",
+   "section_id": "ABS",
+   "kind": "title",
+   "text": "Ordinal patterns in short noise series: a worked example"
+  },
+  {
+   "sent_id": "standin_00-S0002",
+   "section_id": "ABS",
+   "kind": "abstract",
+   "text": "Permutation entropy counts the ordinal patterns hidden in a time series."
+  },
+  {
+   "sent_id": "standin_00-S0003",
+   "section_id": "ABS",
+   "kind": "abstract",
+   "text": "We compare it with sample entropy on three synthetic datasets."
+  },
+  {
+   "sent_id": "standin_00-S0004",
+   "section_id": "SEC1",
+   "kind": "heading",
+   "text": "Introduction"
+  },
+  {
+   "sent_id": "standin_00-S0005",
+   "section_id": "SEC1",
+   "kind": "prose",
+   "text": "Bandt and Pompe introduced permutation entropy with embedding dimension m and delay tau."
+  },
+  {
+   "sent_id": "standin_00-S0006",
+   "section_id": "SEC1",
+   "kind": "prose",
+   "text": "The method is sensitive to the choice of these parameters."
+  },
+  {
+   "sent_id": "standin_00-S0007",
+   "section_id": "SEC2",
+   "kind": "prose",
+   "text": "It was evaluated on logistic maps, on noisy sinusoids and on sunspot counts."
+  },
+  {
+   "sent_id": "standin_00-S0008",
+   "section_id": "SEC2",
+   "kind": "prose",
+   "text": "Forecast error dropped by eight percent when the delay was tuned."
+  },
+  {
+   "sent_id": "standin_00-S0009",
+   "section_id": "SEC2",
+   "kind": "caption",
+   "text": "Figure 1: entropy against series length."
+  },
+  {
+   "sent_id": "standin_00-S0010",
+   "section_id": "SEC2",
+   "kind": "reference",
+   "text": "Bandt C, Pompe B. 2002. Permutation entropy. Phys. Rev. Lett."
+  }
+ ]
+}

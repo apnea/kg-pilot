@@ -1,0 +1,28 @@
+{
+ "schema_id": "fixture",
+ "entities": {
+  "Concept": "A named scientific idea or measure, such as permutation entropy.",
+  "Dataset": "A named collection of data an experiment runs on.",
+  "Method": "A named technique, algorithm or model.",
+  "Metric": "A named quantity that scores a result.",
+  "Parameter": "A setting a method or measure is defined by.",
+  "Task": "A problem a method is applied to."
+ },
+ "relations": {
+  "evaluated-on": {
+   "description": "A method or measure is tested on a dataset.",
+   "subject": ["Concept", "Method"],
+   "object": ["Dataset"]
+  },
+  "parameter-of": {
+   "description": "A parameter that a method or measure is defined by.",
+   "subject": ["Parameter"],
+   "object": ["Concept", "Method"]
+  },
+  "used-for": {
+   "description": "A method is applied to a task.",
+   "subject": ["Method"],
+   "object": ["Task"]
+  }
+ }
+}

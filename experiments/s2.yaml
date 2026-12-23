@@ -1,0 +1,16 @@
+# S2: schema-free relation phrases from OpenIE, typed by GLiNER, labels from a rule table.
+experiment: s2
+title: "OpenIE stack: CoreNLP OpenIE + GLiNER typing + relation rule table"
+schema: schema/schema_v1.json
+coref: null
+ner:
+  component: gliner-ner
+  params:
+    model: "urchade/gliner_base" # TODO(A4): confirm the model name and the parameter
+    threshold: 0.5
+rel:
+  component: openie
+  params:
+    rules: stacks/openie/relation_rules.csv
+cleanup:
+  aliases: schema/aliases.csv

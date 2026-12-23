@@ -1,0 +1,15 @@
+# S1: the modern all-Python stack.
+experiment: s1
+title: "GLiNER stack: coreferee + GLiNER NER + gliner-relex"
+schema: schema/schema_v1.json
+coref: coreferee
+ner:
+  component: gliner-ner
+  params:
+    model: "urchade/gliner_base" # TODO(A4): confirm the model name and the parameter
+    threshold: 0.5
+rel:
+  component: gliner-relex
+  params: {}
+cleanup:
+  aliases: schema/aliases.csv

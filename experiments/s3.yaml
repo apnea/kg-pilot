@@ -1,0 +1,9 @@
+# S3: one trained scientific model does entities and relations together.
+experiment: s3
+title: "DyGIE++ stack: SciERC model for entities and relations"
+schema: schema/schema_v1.json
+coref: null # DyGIE++ resolves coreference internally
+ner: dygiepp
+rel: dygiepp
+cleanup:
+  aliases: schema/aliases.csv
