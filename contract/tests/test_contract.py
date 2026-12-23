@@ -387,3 +387,40 @@ def test_finish_exits_2_on_a_contract_error(tmp_path, capsys):
     assert "CONTRACT ERROR" in capsys.readouterr().err
     assert not os.path.exists(args.output)
     shutil.rmtree(str(tmp_path / "out"), ignore_errors=True)
+
+
+# ------------------------------------------------------------------- scope
+
+
+def test_scope_rule_keeps_abstract_and_prose(doc):
+    assert c.scope_ids(doc) == [
+        "standin_00-S0002",
+        "standin_00-S0003",  # abstract
+        "standin_00-S0005",
+        "standin_00-S0006",  # Introduction prose
+        "standin_00-S0007",
+        "standin_00-S0008",  # Experiments prose
+    ]
+
+
+def test_scope_rule_drops_excluded_sections(doc):
+    related = copy.deepcopy(doc)
+    related["sections"][2]["name"] = "2 Related Work"
+    assert c.scope_ids(related) == [
+        "standin_00-S0002",
+        "standin_00-S0003",
+        "standin_00-S0005",
+        "standin_00-S0006",
+    ]
+    assert c.is_in_scope({"kind": "prose"}, "Supplementary Material") is False
+    assert c.is_in_scope({"kind": "prose"}, "ACKNOWLEDGEMENTS") is False
+    assert c.is_in_scope({"kind": "prose"}, "Results and Discussion") is True
+    assert c.is_in_scope({"kind": "caption"}, None) is False
+    assert c.is_in_scope({"kind": "prose"}, None) is True
+    assert c.is_in_scope({"kind": "prose"}, "") is True
+
+
+def test_section_name_lookup(doc):
+    assert c.section_name(doc, "SEC1") == "Introduction"
+    assert c.section_name(doc, "NOPE") is None
+    assert c.section_name(doc, None) is None

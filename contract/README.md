@@ -58,9 +58,10 @@ Each sentence has four fields:
 **In scope** means the sentences extraction and annotation work on: `kind` is
 `abstract` or `prose`, and the section name does not match
 `related work|background|conclusion|acknowledg|appendix|supplementary`
-(case-insensitive). The harness computes this. A parser may also reject a
-sentence as unusable by leaving it out, for example a line that is only a
-number.
+(case-insensitive). `kgp_contract.scope_ids(doc)` computes this, so the
+runner, the sheet builder and the scorer share one rule. A parser may also
+reject a sentence as unusable by leaving it out, for example a line that is
+only a number.
 
 ### Parse rules (GROBID TEI to this file)
 

@@ -6,7 +6,7 @@ job containers. The normative text is ``contract/README.md``.
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from .assertions import (
     RECORD_TYPES,
@@ -29,6 +29,12 @@ from .schema import (
     load_schema,
     validate_schema,
 )
+from .scope import (
+    EXCLUDED_SECTION_RE,
+    is_in_scope,
+    scope_ids,
+    section_name,
+)
 from .sentences import (
     IN_SCOPE_KINDS,
     SENTENCE_KINDS,
@@ -46,6 +52,7 @@ from .sentences import (
 )
 
 __all__ = [
+    "EXCLUDED_SECTION_RE",
     "IN_SCOPE_KINDS",
     "RECORD_TYPES",
     "ROW_KEYS",
@@ -61,6 +68,7 @@ __all__ = [
     "finish",
     "graph_object",
     "graph_subject",
+    "is_in_scope",
     "iter_sentences",
     "job_parser",
     "load_job_inputs",
@@ -71,6 +79,8 @@ __all__ = [
     "normalize",
     "read_assertions",
     "relation",
+    "scope_ids",
+    "section_name",
     "sentence_index",
     "slugify",
     "summarize",
