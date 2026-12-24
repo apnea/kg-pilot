@@ -1,0 +1,175 @@
+# Maintenance health and setup cost of each stack. Read by `kgp-eval decide`.
+#
+# The facts (status, date of the last release or push, license) are the
+# repository census of 2026-12-23 in the research note named under `census`.
+# Each component says where the note has it. Nothing was re-fetched from the
+# repositories for this file.
+#
+# GROBID (PDF to text) is shared by all three stacks and is not listed: it adds
+# the same setup cost and the same risk to each, so it cannot change a comparison.
+#
+# Health rank, lower is better. It follows from the status:
+#   1  active                 a push within the last three months
+#   2  slow-moving            a push within the last two years
+#   3  frozen-by-dependency   the repository may move, but it runs only on an
+#                             archived or dead dependency
+#   4  frozen                 available but archived, or not developed for years
+#   5  dead                   deleted or discontinued
+#   1  ours                   code in this repository: no upstream to die. It
+#                             ranks with the healthiest only because nothing
+#                             outside can break it; it is as good as its tests.
+#
+# A stack's health rank is the worst rank among its components.
+#
+# setup_minutes is null with the source "pending build report" until the image
+# builds have been timed. `decide` does not compare a stack on cost until its
+# number is there: an unmeasured stack never counts as free.
+
+schema_version: 1
+
+census:
+  note: ~/src/research/notes/2026-12-23-knowledge-graph-construction-without-llms.md
+  title: "Building knowledge graphs without LLMs: research direction 2018-2026 and the open-source landscape"
+  accessed: "2026-12-23"
+  read: "2026-12-24"
+
+status_rank:
+  active: 1
+  slow-moving: 2
+  frozen-by-dependency: 3
+  frozen: 4
+  dead: 5
+  ours: 1
+
+stacks:
+  s1:
+    title: "GLiNER stack: coreferee + GLiNER NER + gliner-relex"
+    setup_minutes: {value: null, source: "pending build report"}
+    components:
+      - name: coreferee
+        role: coref
+        status: active
+        last_release_or_push: "2026-12-01"
+        source:
+          url: https://github.com/richardpaulhudson/coreferee
+          accessed: "2026-12-23"
+        health_rank: 1
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census section 4 and the table in section 8: 139 stars, MIT, pushed
+          2026-12-01, transformer-based but small, CPU or 8 GB.
+
+      - name: gliner-ner
+        role: ner
+        status: active
+        last_release_or_push: "2026-12-23"
+        source:
+          url: https://github.com/urchade/GLiNER
+          accessed: "2026-12-23"
+        health_rank: 1
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census section 2 and the table in section 8: 4,392 stars,
+          Apache-2.0, pushed 2026-12-23, "the most actively maintained
+          NER-side tool in this survey". The released urchade/gliner_base
+          config pins microsoft/deberta-v3-base.
+
+      - name: gliner-relex
+        role: rel
+        status: active
+        last_release_or_push: "2026-12-23"
+        source:
+          url: https://github.com/urchade/GLiNER
+          accessed: "2026-12-23"
+        health_rank: 1
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census section 2: the GLiNER README links the joint NER and
+          relation model gliner-relex-large-v1.0. The census has no entry of
+          its own for gliner-relex, so the status and the date here are
+          GLiNER's, not this component's own. A web search on 2026-12-24
+          (search results only; a direct fetch failed) showed the RelEx code
+          inside urchade/GLiNER and the weights at
+          huggingface.co/knowledgator/gliner-relex-large-v1.0. The date of
+          the weight repository is not sourced.
+
+  s2:
+    title: "OpenIE stack: CoreNLP OpenIE + GLiNER typing + relation rule table"
+    setup_minutes: {value: null, source: "pending build report"}
+    components:
+      - name: corenlp-openie
+        role: rel
+        status: active
+        last_release_or_push: "2026-12-23"
+        source:
+          url: https://github.com/stanfordnlp/CoreNLP
+          accessed: "2026-12-23"
+        health_rank: 1
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census section 1 and the table in section 8: stanfordnlp/CoreNLP,
+          GPL-3.0, 10,135 stars, pushed 2026-12-23. Stanford OpenIE still
+          ships in it, "the only classic OIE with a first-class maintained
+          implementation". We run it from our own image with a pinned JDK.
+
+      - name: gliner-ner
+        role: ner
+        status: active
+        last_release_or_push: "2026-12-23"
+        source:
+          url: https://github.com/urchade/GLiNER
+          accessed: "2026-12-23"
+        health_rank: 1
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census section 2 and the table in section 8: the same urchade/GLiNER
+          repository as in s1, 4,392 stars, Apache-2.0, pushed 2026-12-23.
+          Here it only types the entities that the OpenIE triples name.
+
+      - name: openie-rule-table
+        role: rel
+        status: ours
+        last_release_or_push: null
+        source:
+          url: stacks/openie/relation_rules.csv
+          accessed: "2026-12-24"
+        health_rank: 1
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Our own code in this repository, not in the census: the table that
+          maps OpenIE relation phrases to schema labels. No commit has
+          touched it yet, so there is no date.
+
+  s3:
+    title: "DyGIE++ stack: SciERC model for entities and relations"
+    setup_minutes: {value: null, source: "pending build report"}
+    components:
+      - name: dygiepp
+        role: ner-and-rel
+        status: frozen-by-dependency
+        last_release_or_push: "2026-07-05"
+        source:
+          url: https://github.com/dwadden/dygiepp
+          accessed: "2026-12-23"
+        health_rank: 3
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census section 2 and the table in section 8: dwadden/dygiepp, 593
+          stars, MIT, pushed 2026-07-05. It is an AllenNLP 1.x codebase and
+          AllenNLP is archived, so the note treats it as
+          frozen-by-dependency, marked there as an inference from verified
+          facts.
+
+      - name: allennlp
+        role: dependency-of-dygiepp
+        status: frozen
+        last_release_or_push: "2022-11-22"
+        source:
+          url: https://github.com/allenai/allennlp
+          accessed: "2026-12-23"
+        health_rank: 4
+        setup_minutes: {value: null, source: "pending build report"}
+        evidence: >-
+          Census table in section 8: allenai/allennlp, 11,879 stars,
+          Apache-2.0, last push 2022-11-22, archived. Not a component of its
+          own: DyGIE++ cannot run without it, so it counts against the stack.
