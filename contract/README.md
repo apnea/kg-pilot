@@ -17,7 +17,7 @@ fixed or dropped.
  "paper_id": "2312.00964v3",
  "title": "Permutation Entropy for Signal Analysis",
  "source_file": "2312.00964v3.pdf",
- "parser": {"name": "grobid", "version": "0.8.2"},
+ "parser": {"name": "grobid", "version": "0.9.1+sentences"},
  "meta": {},
  "sections": [{"section_id": "ABS", "name": "Abstract", "number": null}],
  "sentences": [
@@ -56,12 +56,16 @@ Each sentence has four fields:
 | `other` | Anything else with text |
 
 **In scope** means the sentences extraction and annotation work on: `kind` is
-`abstract` or `prose`, and the section name does not match
-`related work|background|conclusion|acknowledg|appendix|supplementary`
-(case-insensitive). `kgp_contract.scope_ids(doc)` computes this, so the
-runner, the sheet builder and the scorer share one rule. A parser may also
-reject a sentence as unusable by leaving it out, for example a line that is
-only a number.
+`abstract` or `prose`, and the section name does not match the excluded
+sections below (case-insensitive). `kgp_contract.scope_ids(doc)` computes
+this, so the runner, the sheet builder and the scorer share one rule. A parser
+may also reject a sentence as unusable by leaving it out, for example a line
+that is only a number.
+
+Excluded sections: related work, prior work, literature review, conclusion,
+acknowledgements, appendix, supplementary material, data availability,
+author contributions, conflicts of interest, funding, references. A section
+named "background" is **not** excluded: in this field it holds definitions.
 
 ### Parse rules (GROBID TEI to this file)
 
@@ -200,8 +204,14 @@ Two containers stay up while experiments run. The harness is the only client.
 
 | Service | Request | Answer |
 |---|---|---|
-| GROBID | One PDF over HTTP | TEI XML, which the harness turns into `sentences.json` |
-| CoreNLP | Sentences over HTTP | OpenIE triples, which the harness turns into `relation` rows with `raw_predicate` set to OpenIE's relation phrase |
+| GROBID | One PDF over HTTP, with `segmentSentences=1` | TEI XML, which the harness turns into `sentences.json` |
+| CoreNLP | One sentence over HTTP | OpenIE triples, which the harness turns into `relation` rows |
+
+Two facts a client must know; `services/README.md` has the measurements.
+GROBID returns no sentence elements unless `segmentSentences=1` is sent.
+CoreNLP's spans are token positions inside the sentence, so the harness takes
+character offsets from the token list, and its JSON output carries no
+confidence, so OpenIE rows have `score` null.
 
 Downstream stages see rows from a service and rows from a job in the same
 shape.
@@ -226,6 +236,7 @@ and the ones after it.
 | `out/<exp>/entities.parquet` | Distinct canonical entities |
 | `out/<exp>/graph.graphml`, `out/<exp>/graph.ttl` | NetworkX and RDF exports |
 | `out/<exp>/run_report.json` | Per stage and paper: seconds, peak GPU memory, failures |
+| `out/<exp>/sentences.parquet` | One row per parsed sentence: whether it is in scope, and how many rows it received |
 
 The parquet columns are the row keys of section 2: strings, with integer
 offsets and a float `score`, all nullable.

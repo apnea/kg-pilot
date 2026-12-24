@@ -11,8 +11,14 @@ from typing import Any, Dict, List, Optional
 
 from .sentences import IN_SCOPE_KINDS
 
+#: Sections that carry no method, result or dataset. Technical background is
+#: deliberately not listed: in this field a "background" section is where the
+#: definitions live.
 EXCLUDED_SECTION_RE = re.compile(
-    r"related work|background|conclusion|acknowledg|appendix|supplementary",
+    r"related works?|prior work|literature review|conclusions?|acknowledg|appendi"
+    r"|supplementary|data availability|availability statement|author contributions?"
+    r"|conflicts? of interest|conflicting interests?|competing interests?|funding"
+    r"|references|bibliography",
     re.IGNORECASE,
 )
 

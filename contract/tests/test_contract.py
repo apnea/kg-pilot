@@ -428,6 +428,20 @@ def test_scope_rule_drops_excluded_sections(doc):
     assert c.is_in_scope({"kind": "caption"}, None) is False
     assert c.is_in_scope({"kind": "prose"}, None) is True
     assert c.is_in_scope({"kind": "prose"}, "") is True
+    # Boilerplate sections are out. A technical background section is in.
+    for name in (
+        "Data availability",
+        "Author Contributions",
+        "Declaration of conflicting interest",
+        "Competing interests",
+        "Funding",
+        "3 Conclusions",
+        "Appendix A",
+        "References",
+        "2. Related Work and Preliminaries",
+    ):
+        assert c.is_in_scope({"kind": "prose"}, name) is False, name
+    assert c.is_in_scope({"kind": "prose"}, "RF signal processing background") is True
 
 
 def test_section_name_lookup(doc):
