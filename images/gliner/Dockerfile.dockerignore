@@ -1,0 +1,11 @@
+# The build context is the repository root:
+#   docker build -t kgp/gliner:0.1.0 -f images/gliner/Dockerfile .
+# Keep it to what the Dockerfile reads. This file sits next to the Dockerfile, so
+# it applies to that build only and needs no .dockerignore at the repository root.
+**
+!contract/**
+!images/gliner/**
+**/__pycache__
+**/*.py[cod]
+contract/.ruff_cache
+contract/tests

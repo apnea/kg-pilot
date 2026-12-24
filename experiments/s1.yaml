@@ -6,7 +6,7 @@ coref: coreferee
 ner:
   component: gliner-ner
   params:
-    model: "urchade/gliner_base" # TODO(A4): confirm the model name and the parameter
+    model: "gliner-community/gliner_medium-v2.5" # A4: verified on CPU and GPU; threshold 0.5 kept (stacks/gliner/README.md)
     threshold: 0.5
 rel:
   component: gliner-relex
