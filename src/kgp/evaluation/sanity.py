@@ -24,18 +24,38 @@ schema v1's names, and a schema may carry a ``sanity`` block that maps roles
 to labels. A role whose label is not in the schema stops the command and
 lists the labels the schema has.
 
-RDF shape that the SPARQL side reads. Entities are typed by ``rdf:type`` or
-by a predicate whose local name reads as a type (``entityType``, ``kind``,
-``class``, ...), with the label as the local name of the class IRI or as a
-literal. Edges are direct (``<e/a> <r/label> <e/b>``), reified as
-``rdf:Statement`` nodes, or n-ary nodes whose predicates are named like
-subject, predicate and object. The paper of an edge comes from a paper or a
-sentence attached to its reified or n-ary node by any predicate: a paper IRI
-(``.../paper/<id>``), or a sentence IRI or literal whose last part is a
-sentence id (``<paper_id>-S0001``). The installed rdflib cannot parse
-RDF-star (``<< >>`` is a syntax error to it), so that shape is not read. A
-graph that only links papers to entities cannot say which paper an edge comes
-from: ``sanity.md`` reports what shape it saw.
+RDF shape that the SPARQL side reads: the contract's (section 9), as the
+harness's ``kgp.graph`` writes it. Entities are typed with ``rdf:type``; the
+label is the local name of the class, whatever its namespace, or a literal.
+An edge is stated directly, ``<e/a> <r/label> <e/b>``, and also as an
+``rdf:Statement`` node with ``rdf:subject``, ``rdf:predicate`` and
+``rdf:object``. The paper of an edge comes from a paper or a sentence
+attached to its statement by any predicate: a paper IRI (``.../paper/<id>``),
+or a sentence IRI or literal whose last part is a sentence id
+(``<paper_id>-S0001``). The installed rdflib cannot parse RDF-star, so that
+shape is not read.
+
+The plan is decided from the graph before any query runs, and deciding is
+cheap: one pass over the predicates, plus the indexed objects of ``rdf:type``
+and ``rdf:predicate``. A question's UNION has one self-contained branch per
+edge label and class that the graph really holds; a label it lacks gets no
+branch. rdflib evaluates the right side of every join unbound and then loops
+over both sides, so each branch is one basic graph pattern in an order where
+every pattern after the first has its subject or object already bound: the
+store's indexes are used and no join is a cross product. String functions are
+kept out of the queries; the paper of a provenance value is decoded in Python
+from the few rows that come back.
+
+There is no branch for n-ary edge nodes (nodes whose predicates are merely
+named like subject, predicate and object). Nothing in this project writes
+that shape: the only writer, ``kgp.graph.build_rdf``, states edges directly
+and reifies them as ``rdf:Statement``. An earlier version kept such a branch
+just in case, as an unconditional UNION with name filters. On a graph of
+8,043 triples it cost 31 seconds per question and returned exactly the rows
+the ``rdf:Statement`` branch had already found, because ``rdf:subject``
+passes the name test too. A graph of a shape this module does not read makes
+SPARQL and pandas disagree, and the command exits 1: an unknown shape fails
+loudly, never silently.
 
 ``triples.parquet`` must say which paper each triple comes from (``papers``
 or ``sentences`` in ``tables.TRIPLE_FIELDS``).
@@ -43,6 +63,7 @@ or ``sentences`` in ``tables.TRIPLE_FIELDS``).
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -51,6 +72,7 @@ from urllib.parse import unquote
 import kgp_contract as contract
 from rdflib import Graph, URIRef
 from rdflib.namespace import RDF
+from rdflib.term import Identifier
 
 from . import paths, report, tables
 from .errors import InvalidInput
@@ -164,107 +186,194 @@ def resolve_labels(
 
 # ------------------------------------------------------------------- SPARQL
 
-_TYPE_PREDICATES = ("type", "entitytype", "hastype", "kind", "class", "isa")
-_SUBJECTISH = ("subject", "subj", "s", "source", "from")
-_PREDICATEISH = ("predicate", "pred", "relation", "rel", "p", "verb")
-_OBJECTISH = ("object", "obj", "o", "target", "to")
-
-
-def _quoted(values: tuple[str, ...] | list[str]) -> str:
-    return ", ".join(repr(value) for value in values)
-
-
-def _reads_as(variable: str, names: tuple[str, ...]) -> str:
-    """A filter: ``variable``'s local name, lower case and stripped of
-    punctuation, is one of ``names``."""
-    stripped = f'LCASE(REPLACE(REPLACE(STR({variable}), "^.*[/#]", ""), "[^a-zA-Z0-9]", ""))'
-    return f"FILTER( {stripped} IN ({_quoted(names)}) )"
-
-
-_DIRECT = "?a ?p ?b ."
-_REIFIED = "?st rdf:subject ?a ; rdf:predicate ?p ; rdf:object ?b ."
-_NARY = (
-    "?st ?ps ?a ; ?pp ?p ; ?po ?b .\n  "
-    + _reads_as("?ps", _SUBJECTISH)
-    + "\n  "
-    + _reads_as("?pp", _PREDICATEISH)
-    + "\n  "
-    + _reads_as("?po", _OBJECTISH)
-)
-
-_EDGES_ANY = "{ " + _DIRECT + " } UNION { " + _REIFIED + " } UNION {\n  " + _NARY + "\n}"
-_EDGES_SOURCED = "{ " + _REIFIED + " } UNION {\n  " + _NARY + "\n}"
-
-_PROVENANCE = (
-    "?st ?q ?prov .\n"
-    "  FILTER( ?prov != ?a && ?prov != ?b && ?prov != ?p && ?prov != ?st )\n"
-    "  BIND(STR(?prov) AS ?provstr)\n"
-    '  FILTER( CONTAINS(?provstr, "/paper/") '
-    '|| REGEX(REPLACE(?provstr, "^.*/", ""), "-S[0-9]{4,}$") )\n'
-)
-_LABEL_OF_EDGE = 'BIND(REPLACE(STR(?p), "^.*[/#]", "") AS ?pname)\n'
-
-
-def _typed(var: str, label_var: str, labels: list[str]) -> str:
-    """``var`` has a type statement whose label is one of ``labels``."""
-    return (
-        f"?{var} ?tp_{var} ?tv_{var} .\n"
-        f'  BIND(REPLACE(STR(?tp_{var}), "^.*[/#]", "") AS ?tpl_{var})\n'
-        f"  FILTER( ?tp_{var} = rdf:type || "
-        f'LCASE(REPLACE(?tpl_{var}, "[^a-zA-Z0-9]", "")) IN ({_quoted(_TYPE_PREDICATES)}) )\n'
-        f'  BIND(REPLACE(STR(?tv_{var}), "^.*[/#]", "") AS ?{label_var})\n'
-        f"  FILTER(?{label_var} IN ({_quoted(labels)}))"
-    )
-
-
-def sparql_queries(labels: Labels) -> dict[str, str]:
-    """The three queries, built from the schema's labels."""
-    prefix = f"PREFIX rdf: <{RDF_NS}>\n"
-    sourced = (
-        "  { SELECT ?a ?p ?b ?prov WHERE {\n  " + _EDGES_SOURCED + "\n  " + _PROVENANCE + "  } }\n"
-    )
-    return {
-        "a": prefix
-        + "SELECT DISTINCT ?a ?pname ?b WHERE {\n"
-        + "  { SELECT ?a ?p ?b WHERE { "
-        + _EDGES_ANY
-        + " } }\n  "
-        + _LABEL_OF_EDGE
-        + f"  FILTER(?pname IN ({_quoted(labels.evaluated)}))\n"
-        + "  { "
-        + _typed("a", "alabel", list(labels.sources))
-        + " }\n"
-        + "  { "
-        + _typed("b", "blabel", [labels.dataset])
-        + " }\n"
-        + "}",
-        "b": prefix
-        + "SELECT DISTINCT ?a ?b ?prov WHERE {\n"
-        + sourced
-        + "  "
-        + _LABEL_OF_EDGE
-        + f"  FILTER(?pname = {labels.compared_with!r})\n"
-        + "  { "
-        + _typed("a", "alabel", [labels.method])
-        + " }\n"
-        + "  { "
-        + _typed("b", "blabel", [labels.method])
-        + " }\n"
-        + "}",
-        "c": prefix
-        + "SELECT DISTINCT ?m ?prov WHERE {\n"
-        + sourced
-        + "  { "
-        + _typed("m", "mlabel", [labels.metric])
-        + " }\n"
-        + "  FILTER( ?m = ?a || ?m = ?b )\n"
-        + "}",
-    }
+_PREFIX = f"PREFIX rdf: <{RDF_NS}>\n"
+_REIFICATION = (RDF.subject, RDF.predicate, RDF.object)
 
 
 def local_name(term: Any) -> str:
     """The last path segment of an IRI or a literal, percent-decoded."""
     return unquote(str(term).replace("#", "/").rsplit("/", 1)[-1])
+
+
+def _is_paper(term: Any) -> bool:
+    return isinstance(term, URIRef) and "/paper/" in str(term)
+
+
+def _string(value: str) -> str:
+    """A SPARQL string literal."""
+    return json.dumps(value)
+
+
+@dataclass(frozen=True)
+class Shape:
+    """What the RDF export holds, from one pass and two indexed lookups."""
+
+    triples: int
+    #: Every predicate the graph uses.
+    predicates: frozenset[Identifier]
+    #: The objects of ``rdf:type``: the classes, and anything typed oddly.
+    types: frozenset[Identifier]
+    #: The objects of ``rdf:predicate``: the edges its statements state.
+    stated: frozenset[Identifier]
+    reified: int
+    paper_nodes: int
+    paper_statements: int
+
+    @property
+    def has_statements(self) -> bool:
+        """The graph reifies edges: all three reification predicates are used."""
+        return all(predicate in self.predicates for predicate in _REIFICATION)
+
+    def edges(self, label: str) -> list[URIRef]:
+        """The edges named ``label``: used as a predicate, or stated by a
+        statement. An rdf: verb is never an edge."""
+        found = {
+            term
+            for term in self.predicates | self.stated
+            if isinstance(term, URIRef)
+            and local_name(term) == label
+            and not str(term).startswith(RDF_NS)
+        }
+        return sorted(found, key=str)
+
+    def states(self, term: URIRef) -> bool:
+        """``term`` is used as a predicate: the edge is stated directly."""
+        return term in self.predicates
+
+    def classes(self, *labels: str) -> str:
+        """An SPARQL ``IN`` list of the type terms carrying one of ``labels``."""
+        found = sorted((term for term in self.types if local_name(term) in labels), key=str)
+        return ", ".join(term.n3() for term in found)
+
+    def terms(self, *labels: str) -> list[str]:
+        """The type terms carrying one of ``labels``, one SPARQL term each."""
+        return [
+            term.n3()
+            for term in sorted((t for t in self.types if local_name(t) in labels), key=str)
+        ]
+
+    def report(self) -> dict[str, int]:
+        """The four numbers ``sanity.md`` shows about the export."""
+        return {
+            "triples": self.triples,
+            "paper_nodes": self.paper_nodes,
+            "statements_touching_a_paper": self.paper_statements,
+            "reified_statements": self.reified,
+        }
+
+
+def inspect(graph: Graph) -> Shape:
+    """Look at the graph once, before planning."""
+    predicates: set[Identifier] = set()
+    papers: set[Identifier] = set()
+    touching = 0
+    for subject, predicate, obj in graph:
+        predicates.add(predicate)
+        from_paper, to_paper = _is_paper(subject), _is_paper(obj)
+        if from_paper:
+            papers.add(subject)
+        if from_paper or to_paper:
+            touching += 1
+    return Shape(
+        len(graph),
+        frozenset(predicates),
+        frozenset(graph.objects(None, RDF.type)),
+        frozenset(graph.objects(None, RDF.predicate)),
+        len(set(graph.subjects(RDF.type, RDF.Statement))),
+        len(papers),
+        touching,
+    )
+
+
+@dataclass(frozen=True)
+class Plan:
+    """One query per question, or ``None`` where the graph has nothing to ask."""
+
+    shape: Shape
+    queries: dict[str, str | None]
+    notes: tuple[str, ...]
+
+    def branches(self, question: str) -> int:
+        """How many alternatives the question's UNION has."""
+        query = self.queries[question]
+        return 0 if query is None else query.count(" UNION ") + 1
+
+
+def plan(graph: Graph, labels: Labels) -> Plan:
+    """Decide, from the graph's shape, which branches can match, and write
+    one basic graph pattern for each. See the module for the reasoning."""
+    shape = inspect(graph)
+    queries: dict[str, str | None] = {"a": None, "b": None, "c": None}
+    notes: list[str] = []
+    sources = shape.classes(labels.method, labels.concept)
+    datasets = shape.classes(labels.dataset)
+    methods = shape.classes(labels.method)
+    metrics = shape.terms(labels.metric)
+
+    branches = []
+    if sources and datasets:
+        for label in labels.evaluated:
+            for term in shape.edges(label):
+                typed = (
+                    f" ?a rdf:type ?ta . ?b rdf:type ?tb ."
+                    f" BIND({_string(label)} AS ?label)"
+                    f" FILTER(?ta IN ({sources})) FILTER(?tb IN ({datasets}))"
+                )
+                if shape.states(term):
+                    branches.append("{" + f" ?a {term.n3()} ?b ." + typed + " }")
+                elif shape.has_statements:
+                    stated = f" ?st rdf:predicate {term.n3()} ; rdf:subject ?a ; rdf:object ?b ."
+                    branches.append("{" + stated + typed + " }")
+    if branches:
+        queries["a"] = (
+            _PREFIX + "SELECT DISTINCT ?a ?label ?b WHERE { " + " UNION ".join(branches) + " }"
+        )
+
+    branches = []
+    if methods and shape.has_statements:
+        for term in shape.edges(labels.compared_with):
+            branches.append(
+                "{ ?st rdf:predicate " + term.n3() + " ; rdf:subject ?a ; rdf:object ?b ."
+                " ?a rdf:type ?ta . ?b rdf:type ?tb . ?st ?q ?prov ."
+                f" FILTER(?ta IN ({methods})) FILTER(?tb IN ({methods}))"
+                " FILTER(?prov != ?st && ?prov != ?a && ?prov != ?b) }"
+            )
+    if branches:
+        queries["b"] = (
+            _PREFIX + "SELECT DISTINCT ?a ?b ?prov WHERE { " + " UNION ".join(branches) + " }"
+        )
+
+    branches = []
+    if shape.has_statements:
+        for term in metrics:
+            for position in ("subject", "object"):
+                branches.append(
+                    "{ ?m rdf:type " + term + f" . ?st rdf:{position} ?m ; rdf:predicate ?any ."
+                    " ?st ?q ?prov . FILTER(?prov != ?st && ?prov != ?m && ?prov != ?any) }"
+                )
+    if branches:
+        queries["c"] = (
+            _PREFIX + "SELECT DISTINCT ?m ?prov WHERE { " + " UNION ".join(branches) + " }"
+        )
+
+    if not shape.has_statements:
+        notes.append(
+            "The graph has no rdf:Statement node, so nothing says which paper an edge "
+            "comes from: (b) and (c) have no SPARQL branch."
+        )
+    if queries["a"] is None:
+        notes.append(
+            f"(a) has no SPARQL branch: no edge labelled {' or '.join(labels.evaluated)} "
+            f"between classes named {', '.join(labels.sources)} and {labels.dataset}."
+        )
+    if queries["b"] is None and shape.has_statements:
+        notes.append(
+            f"(b) has no SPARQL branch: no statement of an edge labelled {labels.compared_with}, "
+            f"or no class named {labels.method}."
+        )
+    if queries["c"] is None and shape.has_statements:
+        notes.append(f"(c) has no SPARQL branch: no class named {labels.metric}.")
+    return Plan(shape, queries, tuple(notes))
 
 
 def paper_from_provenance(value: Any) -> str | None:
@@ -284,38 +393,24 @@ def load_graph(path: Path) -> Graph:
     return graph
 
 
-def sparql_answers(graph: Graph, labels: Labels) -> dict[str, set[tuple[str, ...]]]:
-    """Run the three queries; the answers as normalised tuples."""
-    queries = sparql_queries(labels)
+def sparql_answers(graph: Graph, made: Plan) -> dict[str, set[tuple[str, ...]]]:
+    """Run the planned queries; the answers as normalised tuples."""
     norm = contract.normalize
     answers: dict[str, set[tuple[str, ...]]] = {"a": set(), "b": set(), "c": set()}
-    for row in graph.query(queries["a"]):
-        answers["a"].add((norm(local_name(row.a)), local_name(row.pname), norm(local_name(row.b))))
-    for row in graph.query(queries["b"]):
-        paper = paper_from_provenance(row.prov)
-        if paper:
-            answers["b"].add((norm(local_name(row.a)), norm(local_name(row.b)), paper))
-    for row in graph.query(queries["c"]):
-        paper = paper_from_provenance(row.prov)
-        if paper:
-            answers["c"].add((paper, norm(local_name(row.m))))
+    if made.queries["a"] is not None:
+        for row in graph.query(made.queries["a"]):
+            answers["a"].add((norm(local_name(row.a)), str(row.label), norm(local_name(row.b))))
+    if made.queries["b"] is not None:
+        for row in graph.query(made.queries["b"]):
+            paper = paper_from_provenance(row.prov)
+            if paper:
+                answers["b"].add((norm(local_name(row.a)), norm(local_name(row.b)), paper))
+    if made.queries["c"] is not None:
+        for row in graph.query(made.queries["c"]):
+            paper = paper_from_provenance(row.prov)
+            if paper:
+                answers["c"].add((paper, norm(local_name(row.m))))
     return answers
-
-
-def rdf_shape(graph: Graph) -> dict[str, Any]:
-    """What the RDF export looks like, for the report."""
-
-    def is_paper(term: Any) -> bool:
-        return isinstance(term, URIRef) and "/paper/" in str(term)
-
-    return {
-        "triples": len(graph),
-        "paper_nodes": sum(1 for subject in set(graph.subjects()) if is_paper(subject)),
-        "statements_touching_a_paper": sum(
-            1 for subject, _, obj in graph if is_paper(subject) or is_paper(obj)
-        ),
-        "reified_statements": len(set(graph.subjects(RDF.type, RDF.Statement))),
-    }
 
 
 # ------------------------------------------------------------------- pandas
@@ -378,7 +473,8 @@ def run(repo: Repo, experiment: Experiment, overrides: dict[str, str]) -> dict[s
         graph_path, "the RDF export of the experiment", "make graph EXP=" + experiment.name
     )
     graph = load_graph(graph_path)
-    sparql = sparql_answers(graph, labels)
+    made = plan(graph, labels)
+    sparql = sparql_answers(graph, made)
 
     return {
         "experiment": experiment.name,
@@ -395,13 +491,41 @@ def run(repo: Repo, experiment: Experiment, overrides: dict[str, str]) -> dict[s
         },
         "agree": {question: sparql[question] == pandas[question] for question, _ in QUESTIONS},
         "excluded": excluded,
-        "rdf": rdf_shape(graph),
+        "rdf": made.shape.report(),
+        "plan": {
+            "branches": {question: made.branches(question) for question, _ in QUESTIONS},
+            "notes": list(made.notes),
+        },
         "plan_subject": contract.normalize(aliases.key(PLAN_SUBJECT)),
     }
 
 
 def _difference(only: set[tuple[str, ...]]) -> list[str]:
     return ["(" + ", ".join(part) + ")" for part in sorted(only)[:DIFFERENCE_EXAMPLES]]
+
+
+def _hint(question: str, planned: dict[str, Any], shape: dict[str, int]) -> str:
+    """Why the RDF side is empty where the table has rows. The plan says which
+    it is: no branch at all, or a branch that found nothing."""
+    if planned["branches"][question] == 0:
+        if question != "a" and not shape["reified_statements"]:
+            return (
+                "The RDF graph has no rdf:Statement node, so nothing says which paper an edge "
+                "comes from."
+            )
+        return (
+            "The plan wrote no SPARQL branch for this question; the notes under The plan say "
+            "what the graph lacks."
+        )
+    if question == "a":
+        return (
+            "The RDF side found no such edge. It reads an edge labelled as the schema labels "
+            "it, between entities typed with rdf:type; see sanity.py."
+        )
+    return (
+        "The RDF side found no paper on any edge. It reads a paper or a sentence attached to "
+        "an rdf:Statement node; see sanity.py."
+    )
 
 
 def render_markdown(result: dict[str, Any]) -> str:
@@ -435,7 +559,16 @@ def render_markdown(result: dict[str, Any]) -> str:
         f"{shape['statements_touching_a_paper']} statement(s) touching a paper node, "
         f"{shape['reified_statements']} reified statement(s). "
         f"triples.parquet holds {result['triples_in_table']} triple(s).",
+        "",
+        "## The plan",
+        "",
+        "SPARQL branches, decided from the graph before any query ran: "
+        + ", ".join(
+            f"({question}) {branches}" for question, branches in result["plan"]["branches"].items()
+        )
+        + ". Each stands for an edge label or a class the graph holds; none is optional.",
     ]
+    lines.extend(f"- {note}" for note in result["plan"]["notes"])
 
     for question, title in QUESTIONS:
         both = result["answers"][question]
@@ -451,11 +584,8 @@ def render_markdown(result: dict[str, Any]) -> str:
                 lines.append("Only pandas: " + "; ".join(_difference(only_pandas)))
             if only_sparql:
                 lines.append("Only SPARQL: " + "; ".join(_difference(only_sparql)))
-            if question in ("b", "c") and not sparql and pandas:
-                lines.append(
-                    "The RDF side found no paper on any edge. It reads a paper or a sentence "
-                    "attached to a reified (rdf:Statement) or n-ary edge node; see sanity.py."
-                )
+            if not sparql and pandas:
+                lines.append(_hint(question, result["plan"], shape))
             lines.append("")
         shown = pandas or sparql
         if not shown:
