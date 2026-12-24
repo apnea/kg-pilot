@@ -7,8 +7,9 @@ same header and rows:
   and locked, so the sheet is protected and only the other cells can be
   edited. Inserting and deleting rows stays allowed, because a sentence with
   two relations needs a second row.
-- the grading sheet (``grading.py``): one row per fact, a drop-down on the
-  verdict column.
+- the grading sheet (``grading.py``): one row per sampled fact, a drop-down
+  on the verdict column, and a second sheet, ``sample``, that states the seed
+  and the sample and frame sizes.
 
 A drop-down is an inline list when the choices fit Excel's limit of 255
 characters; longer lists go into a hidden sheet named ``lists`` and the

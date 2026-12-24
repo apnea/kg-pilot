@@ -12,6 +12,12 @@ From the plan, "How a winner is picked (fixed in advance)":
    falls to cost, then to health rank.
 4. The runner-up and its tradeoff are always recorded.
 
+Graded precision, from the human's sample of each stack's facts, is shown
+beside the scores and takes no part in the pick: a sample of about a hundred
+rows cannot separate stacks the way two hand-marked papers can. A stack with
+fewer than 30 graded mapped rows (``score.MIN_GRADED_ROWS``) is marked too
+small to compare.
+
 The points the plan leaves open were fixed here, before any result existed:
 
 - Separable means strictly apart: one lower bound above the other's upper
@@ -465,6 +471,20 @@ def _cost(candidate: Candidate) -> str:
     return f"setup {setup} min + run {run} min = {total} min"
 
 
+def _graded_text(candidate: Candidate) -> str:
+    """Graded precision for the table: reported, never ranked on. A sample
+    too small to compare says so instead of showing a number alone."""
+    graded = candidate.graded
+    if not graded:
+        return "n/a"
+    if graded.get("precision") is None:
+        return f"n/a ({graded.get('graded', 0)} graded)"
+    shown = report.interval(graded["precision"])
+    if graded.get("comparable") is False:
+        return f"{shown}, too small (n={graded.get('graded')})"
+    return shown
+
+
 def tradeoff(winner: Candidate, runner_up: Candidate) -> list[str]:
     """What the runner-up gives up, and what it offers, next to the winner."""
     apart = _separable(winner, runner_up) or _separable(runner_up, winner)
@@ -514,7 +534,9 @@ def render_markdown(candidates: list[Candidate], order: list[Candidate], steps: 
         "end; primary metric strict relation F1 on the gold papers with its 95% interval; a best "
         'that is separable from every other wins; otherwise the report says "no detectable '
         'difference" and the pick falls to setup plus run cost, then to health rank. The '
-        "runner-up and its tradeoff are always recorded.",
+        "runner-up and its tradeoff are always recorded. Graded precision is reported and "
+        "never ranked on; a stack with fewer than 30 graded mapped rows is marked too small "
+        "to compare.",
         "",
         "## Gate and scores",
         "",
@@ -534,9 +556,7 @@ def render_markdown(candidates: list[Candidate], order: list[Candidate], steps: 
                     candidate.measures.get("relation", {}).get("lenient", {}).get("f1")
                 ),
                 report.interval(candidate.label_accuracy.get("accuracy")),
-                report.interval(candidate.graded["precision"])
-                if candidate.graded and candidate.graded.get("precision")
-                else "n/a",
+                _graded_text(candidate),
             ]
         )
     lines.append(

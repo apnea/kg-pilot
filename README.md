@@ -8,8 +8,8 @@ building the graph three ways and measuring the result.
   time-series forecasting.
 - **Three stacks**, one harness: GLiNER (modern encoders), Stanford OpenIE
   (rule-based triples) and DyGIE++ (a trained scientific relation model).
-- **Yardstick:** two papers marked by hand, plus a graded list of every fact
-  the stacks found.
+- **Yardstick:** two papers marked by hand, plus a graded sample of each
+  stack's facts.
 
 Start with `AGENTS.md` for the layout and commands. The file formats every
 component speaks are specified in `contract/README.md`.

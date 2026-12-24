@@ -46,7 +46,12 @@ def health(root: Path, setups: dict[str, float | None], ranks: dict[str, int]) -
 
 
 def scores_file(
-    root: Path, name: str, f1: float | None, low: float | None, high: float | None
+    root: Path,
+    name: str,
+    f1: float | None,
+    low: float | None,
+    high: float | None,
+    graded: dict | None = None,
 ) -> None:
     def interval(point: float | None, lo: float | None, hi: float | None) -> dict:
         return {"point": point, "low": lo, "high": hi, "support": 1}
@@ -64,7 +69,8 @@ def scores_file(
             },
         },
         "label_accuracy": {"correct": 1, "lenient_matches": 1, "accuracy": interval(1.0, 0.2, 1.0)},
-        "graded_precision": None,
+        "graded_precision": graded,
+        "raw_edge_precision": None,
     }
     fx.write_json(root / "out" / name / "scores.json", document)
 
@@ -115,13 +121,14 @@ def staged(
     setups: dict[str, float | None] | None = None,
     ranks: dict[str, int] | None = None,
     reports: dict[str, dict] | None = None,
+    graded: dict[str, dict] | None = None,
 ) -> Path:
     """Three things per experiment: scores, a passing run report, a cost."""
     names = list(scores)
     fx.make_repo(root, names)
     seconds = seconds or {"coref": 60.0, "ner": 120.0, "rel": 120.0}  # 5 minutes
     for name, (f1, low, high) in scores.items():
-        scores_file(root, name, f1, low, high)
+        scores_file(root, name, f1, low, high, (graded or {}).get(name))
         fx.write_run_report(root, name, (reports or {}).get(name, report(seconds)))
     health(root, setups or {name: None for name in names}, ranks or {name: 1 for name in names})
     return root
@@ -434,6 +441,45 @@ def test_the_report_the_harness_writes(tmp_path):
         "'coreferee' on paper 'p2'",
         "'gliner-ner' on paper 'p2'",
         "'rel' on paper 'p1'",
+    ]
+
+
+def graded_number(point: float, graded: int, sample: int, frame: int) -> dict:
+    """A graded precision as ``score`` writes it, from ``sample`` graded rows."""
+    accepted = round(point * graded)
+    return {
+        "sheet": "out/grading/grading_sheet.xlsx",
+        "sizes_from": "the sheet's sample file",
+        "rows": sample,
+        "graded": graded,
+        "accepted": accepted,
+        "rejected": graded - accepted,
+        "unsure": sample - graded,
+        "unreadable": 0,
+        "sample": sample,
+        "frame": frame,
+        "precision": {"point": point, "low": 0.1, "high": 1.0, "support": graded},
+        "minimum_rows": 30,
+        "comparable": graded >= 30,
+    }
+
+
+def test_graded_precision_is_reported_and_never_ranked_on(tmp_path, capsys):
+    """s2 grades perfectly on five rows and has the lower F1. The F1 decides;
+    the report marks s2's sample too small to compare."""
+    scores = {"s1": (0.80, 0.70, 0.88), "s2": (0.50, 0.38, 0.62)}
+    graded = {"s1": graded_number(0.2, 80, 80, 1000), "s2": graded_number(1.0, 5, 5, 100)}
+    code, _, text = decided(staged(tmp_path, scores, graded=graded), capsys, "s1,s2")
+    assert code == 0
+    assert "**Pick: s1.** separable from every other gated experiment" in text
+    assert "| 0.200 [0.100, 1.000] |" in text  # s1: weak, comparable
+    assert "| 1.000 [0.100, 1.000], too small (n=5) |" in text  # s2: perfect, too small
+    assert "Graded precision is reported and never ranked on" in text
+    # the pick does not move whether or not there are graded numbers
+    plain = staged(tmp_path / "plain", scores)
+    _, _, other = decided(plain, capsys, "s1,s2")
+    assert [line for line in text.splitlines() if line.startswith("**Pick")] == [
+        line for line in other.splitlines() if line.startswith("**Pick")
     ]
 
 

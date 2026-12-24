@@ -8,7 +8,7 @@ are in ``kgp.evaluation.cli``:
     score         strict and lenient P/R/F1 against the gold files
     stats         graph statistics of one experiment
     sanity        three questions on the RDF, checked against pandas
-    grading       one sheet for the union of the stacks' facts
+    grading       a seeded sample of each stack's facts, one sheet to grade
     decide        the pre-registered decision rule
 """
 

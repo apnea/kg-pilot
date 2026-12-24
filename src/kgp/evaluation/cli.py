@@ -112,9 +112,32 @@ def build_parser() -> argparse.ArgumentParser:
     _root(sub)
     sub.set_defaults(handler=cmd_sanity)
 
-    sub = commands.add_parser("grading", help="grading sheet for the union of experiments")
+    sub = commands.add_parser(
+        "grading", help="grading sheet: a seeded sample of each stack's facts"
+    )
     _exp(sub, many=True)
     sub.add_argument("--out", metavar="PATH", help="sheet path or directory")
+    sub.add_argument(
+        "--mapped-per-stack",
+        type=int,
+        default=grading.DEFAULT_MAPPED_PER_STACK,
+        metavar="N",
+        help="facts with a schema label to draw per stack; all of them when it holds "
+        "fewer (default %(default)s)",
+    )
+    sub.add_argument(
+        "--raw-per-stack",
+        type=int,
+        default=grading.DEFAULT_RAW_PER_STACK,
+        metavar="N",
+        help="raw edges to draw per stack; all of them when it holds fewer (default %(default)s)",
+    )
+    sub.add_argument(
+        "--seed",
+        type=int,
+        default=grading.DEFAULT_SEED,
+        help="seed of the draw: the same seed gives the same sheet (default %(default)s)",
+    )
     sub.add_argument("--force", action="store_true", help="replace a sheet that holds verdicts")
     _root(sub)
     sub.set_defaults(handler=cmd_grading)
@@ -166,9 +189,14 @@ def cmd_score(repo: Repo, args: argparse.Namespace) -> int:
     print(f"{repo.rel(experiment.out('scores.md'))}:")
     print(score.render_markdown(result))
     graded = result["graded_precision"]
-    if graded and graded["precision"]:
-        estimate = report.interval(graded["precision"])
-        print(f"graded precision: {estimate} over {graded['graded']} graded rows")
+    if graded and graded["precision"] is not None:
+        line = (
+            f"graded precision: {report.interval(graded['precision'])} over "
+            f"{graded['graded']} graded mapped rows"
+        )
+        if not graded["comparable"]:
+            line += " (too small to compare: fewer than 30)"
+        print(line)
     return 0
 
 
@@ -195,20 +223,33 @@ def cmd_sanity(repo: Repo, args: argparse.Namespace) -> int:
 
 def cmd_grading(repo: Repo, args: argparse.Namespace) -> int:
     names = experiment_names(args.exp)
-    result = grading.build(repo, names, _path(repo, args.out) if args.out else None, args.force)
+    result = grading.build(
+        repo,
+        names,
+        _path(repo, args.out) if args.out else None,
+        args.force,
+        args.mapped_per_stack,
+        args.raw_per_stack,
+        args.seed,
+    )
     for warning in result.warnings:
         print(f"warning: {warning}")
-    print(f"wrote {result.path} and {result.csv_path}")
-    print(f"facts: {len(result.rows)}")
-    for name, count in result.per_experiment.items():
-        note = (
-            f", {result.unlabeled[name]} without a label left out" if result.unlabeled[name] else ""
-        )
-        print(f"  {name}: {count} triples{note}")
+    print(f"wrote {result.path}, its .csv twin, {result.json_path.name} and {result.md_path.name}")
+    print(
+        f"seed {result.seed}: up to {result.mapped_per_stack} mapped facts and "
+        f"{result.raw_per_stack} raw edges per stack"
+    )
+    print(
+        f"rows: {len(result.rows)} ({result.rows_of('mapped')} mapped, {result.rows_of('raw')} raw)"
+    )
+    for stack, by_kind in result.draws.items():
+        left = result.unlabeled[stack]
+        note = f", {left} without a label left out" if left else ""
+        print(f"  {stack}: {result.per_experiment[stack]} distinct triples{note}")
+        for kind, taken in by_kind.items():
+            print(f"    {kind}: {len(taken.sample)} of {taken.frame}")
     for size in sorted(result.by_stacks):
         print(f"  found by {size} stack(s): {result.by_stacks[size]}")
-    if result.raw:
-        print(f"  with a raw predicate (raw/...), not a schema label: {result.raw}")
     return 0
 
 

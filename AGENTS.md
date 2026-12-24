@@ -1,8 +1,10 @@
 # kg-pilot
 
 A knowledge graph from 10 papers on permutation entropy, built without
-LLMs, and a measured comparison of three extraction stacks. Plan (read it
-first): `/home/pete/.opencode/plan/kg-pilot-no-llm.md`.
+LLMs, and a measured comparison of three extraction stacks. Read, in
+order: `docs/PLAN.md` (decisions), `docs/STEPS.md` (every step and its
+artifacts), `docs/ARCHITECTURE.md` (diagrams), `docs/PART_B.md` (the
+human's workbook), `contract/README.md` (the file formats).
 
 ## The one rule
 

@@ -7,7 +7,7 @@ to a result afterwards. Each ``kgp-eval`` command lives in its own module:
     score.py        ``score``: strict and lenient P/R/F1 against the gold files
     graph_stats.py  ``stats``: graph statistics from the parquet exports
     sanity.py       ``sanity``: three SPARQL questions, checked against pandas
-    grading.py      ``grading``: one sheet for the union of the stacks' triples
+    grading.py      ``grading``: a seeded sample of each stack's facts, to grade
     decision.py     ``decide``: the pre-registered decision rule as code
 
 ``matching.py`` and ``metrics.py`` hold the rules; ``stack_health.py`` reads

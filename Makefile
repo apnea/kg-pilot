@@ -79,7 +79,7 @@ stats: ## Graph statistics for an experiment
 score: ## Score an experiment against the gold files in gold/
 	uv run kgp-eval score --exp $(EXP)
 
-grading: ## One grading sheet for the union of experiments (EXPS=s1,s2,s3)
+grading: ## A seeded sample of each stack's facts, one sheet to grade (EXPS=s1,s2,s3)
 	uv run kgp-eval grading $(EXPS_ARG)
 
 sanity: ## The three sanity queries on an experiment's graph

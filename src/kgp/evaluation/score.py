@@ -35,8 +35,12 @@ off without guessing which gold label a false point belongs to.
 
 Graded precision. When a grading sheet (``out/grading/grading_sheet.xlsx``,
 else its ``.csv`` twin) holds verdicts, the experiment gets accepted over
-accepted plus rejected over the graded rows it is on; "unsure" and anything
-unreadable are counted and left out of the ratio.
+accepted plus rejected over its graded mapped rows, with the sample size and
+the frame the sample was drawn from. Raw edges are graded too, but their
+precision is kept apart as raw-edge precision and never mixed into graded
+precision. "Unsure" and anything unreadable are counted and left out of the
+ratio. A stack with fewer than ``MIN_GRADED_ROWS`` graded mapped rows is too
+small to compare: it is reported as such, and ``decide`` does not rank on it.
 """
 
 from __future__ import annotations
@@ -207,22 +211,83 @@ def load_system_side(
     return system
 
 
-def graded_precision(sheet_path: Path, experiment_name: str) -> dict[str, Any]:
-    """Accepted over accepted plus rejected for one experiment, over the
-    graded rows it is on."""
-    tally = Counter(
-        row.verdict for row in grading.read_verdicts(sheet_path) if experiment_name in row.stacks
-    )
+#: Fewer graded mapped rows than this: too small to compare a stack on.
+MIN_GRADED_ROWS = 30
+
+
+def precision_of(
+    rows: list[grading.VerdictRow], kind: str, sizes: dict[str, int] | None
+) -> dict[str, Any]:
+    """Accepted over accepted plus rejected over the rows of one ``kind``
+    attributed to the experiment, with the sample and the frame they were
+    drawn from (``sizes``; the rows themselves when that is unknown)."""
+    mine = [row for row in rows if row.kind == kind]
+    tally = Counter(row.verdict for row in mine)
     accepted, rejected = tally["accept"], tally["reject"]
+    graded = accepted + rejected
+    sizes = sizes or {}
     return {
-        "sheet": str(sheet_path),
-        "graded": accepted + rejected,
+        "rows": len(mine),
+        "graded": graded,
         "accepted": accepted,
         "rejected": rejected,
         "unsure": tally["unsure"],
         "unreadable": tally["invalid"],
-        "precision": metrics.ratio(accepted, accepted + rejected) if accepted + rejected else None,
+        "sample": sizes.get("sample") if sizes.get("sample") is not None else len(mine),
+        "frame": sizes.get("frame"),
+        "precision": metrics.ratio(accepted, graded),
     }
+
+
+def frames_from_triples(
+    repo: Repo, experiment: Experiment, aliases: contract.AliasTable, schema: contract.Schema
+) -> dict[str, dict[str, int | None]] | None:
+    """Both frames counted from the experiment's own triple table: what
+    ``score`` falls back to when the sheet has no sample file. ``None`` when
+    the table is not there either."""
+    path = experiment.out("triples.parquet")
+    if not path.is_file():
+        return None
+    table = tables.read_triples(path, aliases)
+    frames: dict[str, set[tuple[str, str, str]]] = {"mapped": set(), "raw": set()}
+    for triple in table.triples:
+        kind = grading.kind_of(triple.predicate, schema)
+        if kind:
+            frames[kind].add(triple.key)
+    return {kind: {"sample": None, "frame": len(keys)} for kind, keys in frames.items()}
+
+
+def graded_precisions(
+    repo: Repo,
+    experiment: Experiment,
+    sheet: Path,
+    aliases: contract.AliasTable,
+    schema: contract.Schema,
+) -> dict[str, Any]:
+    """Graded precision and raw-edge precision of one experiment, from the
+    sheet. The sizes come from the sheet's sample file; without one they are
+    counted from the experiment's triple table, and the report says so."""
+    rows = [row for row in grading.read_verdicts(sheet) if experiment.name in row.stacks]
+    sizes = grading.read_sizes(sheet)
+    if sizes is not None and experiment.name in sizes:
+        by_kind: dict[str, dict[str, int | None]] = sizes[experiment.name]
+        sizes_from = f"the sheet's sample file, {repo.rel(grading.sizes_path(sheet))}"
+    else:
+        by_kind = frames_from_triples(repo, experiment, aliases, schema) or {}
+        sizes_from = (
+            f"out/{experiment.name}/triples.parquet; the sheet has no sample file"
+            if by_kind
+            else "nowhere: the sheet has no sample file and the experiment has no triples.parquet"
+        )
+    result: dict[str, Any] = {}
+    graded = precision_of(rows, "mapped", by_kind.get("mapped"))
+    graded["minimum_rows"] = MIN_GRADED_ROWS
+    graded["comparable"] = graded["graded"] >= MIN_GRADED_ROWS
+    result["graded_precision"] = {"sheet": str(sheet), "sizes_from": sizes_from, **graded}
+    # raw edges have their own name and are never mixed into the number above
+    raw = precision_of(rows, "raw", by_kind.get("raw"))
+    result["raw_edge_precision"] = {"sheet": str(sheet), "sizes_from": sizes_from, **raw}
+    return result
 
 
 def score_experiment(
@@ -348,6 +413,7 @@ def score_experiment(
             "relation": _label_rows(relation_labels, known["relation"], with_accuracy=True),
         },
         "graded_precision": None,
+        "raw_edge_precision": None,
         "gold_ambiguities": {
             AMBIGUOUS: sum(1 for a in ambiguities if a.status == AMBIGUOUS),
             NOT_FOUND: sum(1 for a in ambiguities if a.status == NOT_FOUND),
@@ -357,7 +423,7 @@ def score_experiment(
     }
     sheet = grading.find_sheet(repo, grading_sheet)
     if sheet is not None:
-        result["graded_precision"] = graded_precision(sheet, experiment.name)
+        result.update(graded_precisions(repo, experiment, sheet, aliases, schema))
     return result, sides
 
 
@@ -518,17 +584,25 @@ def render_markdown(result: dict[str, Any]) -> str:
     graded = result["graded_precision"]
     if graded is None:
         lines.append("No grading sheet with verdicts found under out/grading/.")
-    elif graded["precision"] is None:
-        lines.append(
-            f"{graded['sheet']}: no graded row for {result['experiment']} "
-            f"(unsure: {graded['unsure']}, unreadable: {graded['unreadable']})."
-        )
     else:
-        lines.append(
-            f"{graded['sheet']}: accepted {graded['accepted']}, rejected {graded['rejected']}, "
-            f"unsure {graded['unsure']} (left out), unreadable {graded['unreadable']}: "
-            f"precision {report.interval(graded['precision'])} over {graded['graded']} graded rows."
+        line = _precision_line(
+            "Graded precision", result["experiment"], graded, "graded mapped rows only"
         )
+        if not graded["comparable"]:
+            line += " Too small to compare: fewer than 30 graded rows."
+        lines.append(line)
+        raw = result.get("raw_edge_precision")
+        if raw is not None:
+            lines += [
+                "",
+                _precision_line(
+                    "Raw-edge precision",
+                    result["experiment"],
+                    raw,
+                    "graded raw rows, kept apart from graded precision",
+                ),
+            ]
+        lines += ["", f"Sample and frame sizes come from {graded['sizes_from']}."]
 
     found = result["gold_ambiguities"]
     lines += [
@@ -549,6 +623,21 @@ def render_markdown(result: dict[str, Any]) -> str:
         lines += ["", "## Warnings", ""]
         lines.extend(f"- {warning}" for warning in result["warnings"])
     return "\n".join(lines) + "\n"
+
+
+def _precision_line(title: str, name: str, numbers: dict[str, Any], what: str) -> str:
+    """One precision with its counts and where its rows came from."""
+    counts = (
+        f"accepted {numbers['accepted']}, rejected {numbers['rejected']}, "
+        f"unsure {numbers['unsure']} (left out), unreadable {numbers['unreadable']}"
+    )
+    frame = numbers["frame"] if numbers["frame"] is not None else "unknown size"
+    drawn = (
+        f"graded {numbers['graded']} of a sample of {numbers['sample']}, from a frame of {frame}"
+    )
+    if numbers["precision"] is None:
+        return f"{title} ({what}): no graded row for {name} ({counts}); {drawn}."
+    return f"{title} ({what}): {counts}: {report.interval(numbers['precision'])}; {drawn}."
 
 
 def write_outputs(

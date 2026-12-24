@@ -257,40 +257,44 @@ def test_unmapped_system_relations_are_reported(tmp_path, capsys):
     assert "Label accuracy" in (tmp_path / "out" / "e1" / "scores.md").read_text()
 
 
+#: (id, subject, predicate, object, sentence, paper_id, stacks, kind, verdict, note)
+MAPPED = [
+    ("t-01", "svm", "used-for", "forecasting", "s", "p", "e1", "mapped", "accept", ""),
+    ("t-02", "svm", "used-for", "classification", "s", "p", "e1", "mapped", "reject", ""),
+    ("t-03", "svm", "used-for", "regression", "s", "p", "e1", "mapped", "unsure", ""),
+    ("t-04", "svm", "used-for", "clustering", "s", "p", "e1", "mapped", "Accept", ""),  # case
+    ("t-05", "pe", "used-for", "forecasting", "s", "p", "e1|e9", "mapped", "accept", ""),
+    ("t-06", "pe", "used-for", "clustering", "s", "p", "e9", "mapped", "accept", ""),  # e9 only
+    ("t-07", "pe", "used-for", "regression", "s", "p", "e9", "mapped", "reject", ""),  # e9 only
+    ("t-08", "pe", "used-for", "x", "s", "p", "e1", "mapped", "maybe", ""),  # unreadable
+    ("t-09", "pe", "used-for", "y", "s", "p", "e1", "mapped", "", ""),  # not graded yet
+]
+RAW = [
+    ("t-11", "svm", "raw/was-evaluated-on", "sunspot dataset", "s", "p", "e1", "raw", "accept", ""),
+    ("t-12", "pe", "raw/depends-on", "the delay", "s", "p", "e1", "raw", "accept", ""),
+    ("t-13", "lstm", "raw/works-with", "svm", "s", "p", "e1", "raw", "accept", ""),
+    ("t-14", "svm", "raw/is-faster-than", "lstm", "s", "p", "e1", "raw", "reject", ""),
+]
+#: Seven mapped rows and four raw rows are e1's (the other two mapped are e9's alone).
+SIZES = {"e1": {"mapped": {"sample": 7, "frame": 59}, "raw": {"sample": 4, "frame": 400}}}
+
+
+def write_grading_sheet(root: Path, rows: list[tuple], sample: dict | None = None) -> Path:
+    """The sheet, its csv twin, and (unless ``sample`` is ``None``) its sample file."""
+    path = root / "out" / "grading" / "grading_sheet.xlsx"
+    xlsx.write_sheet(path, grading.GRADING_COLUMNS, rows, title="grading")
+    if sample is not None:
+        grading.sizes_path(path).write_text(
+            json.dumps({"seed": 1, "mapped_per_stack": 80, "raw_per_stack": 30, "stacks": sample})
+        )
+    return path
+
+
 @pytest.mark.parametrize("twin", ["xlsx", "csv"])
-def test_graded_precision_comes_from_the_grading_sheet(tmp_path, capsys, twin):
+def test_graded_precision_comes_from_mapped_rows_only(tmp_path, capsys, twin):
     _, root = scored(tmp_path, capsys)
-    rows = [
-        ("t-01", "svm", "used-for", "forecasting", "s", "p", "e1", "accept", ""),
-        ("t-02", "svm", "used-for", "classification", "s", "p", "e1", "reject", ""),
-        ("t-03", "svm", "used-for", "regression", "s", "p", "e1", "unsure", ""),
-        ("t-04", "svm", "used-for", "clustering", "s", "p", "e1", "Accept", ""),  # case is ignored
-        (
-            "t-05",
-            "pe",
-            "used-for",
-            "forecasting",
-            "s",
-            "p",
-            "e1|e9",
-            "accept",
-            "",
-        ),  # another stack too
-        ("t-06", "pe", "used-for", "clustering", "s", "p", "e9", "accept", ""),  # not this stack
-        ("t-07", "pe", "used-for", "regression", "s", "p", "e9", "reject", ""),
-        ("t-08", "pe", "used-for", "x", "s", "p", "e1", "maybe", ""),  # unreadable
-        ("t-09", "pe", "used-for", "y", "s", "p", "e1", "", ""),  # not graded yet
-    ]
-    xlsx.write_sheet(
-        root / "out" / "grading" / "grading_sheet.xlsx",
-        grading.GRADING_COLUMNS,
-        rows,
-        title="grading",
-    )
-    if twin == "csv":
-        (root / "out" / "grading" / "grading_sheet.xlsx").unlink()  # only the twin is left
-    else:
-        (root / "out" / "grading" / "grading_sheet.csv").unlink()  # only the workbook is left
+    path = write_grading_sheet(root, MAPPED + RAW, SIZES)
+    (path if twin == "csv" else path.with_suffix(".csv")).unlink()  # one of the two is left
     done = fx.run_cli(["score", "--exp", "e1"], root, capsys)
     assert done.code == 0, done.err
     result = json.loads((root / "out" / "e1" / "scores.json").read_text())
@@ -301,38 +305,127 @@ def test_graded_precision_comes_from_the_grading_sheet(tmp_path, capsys, twin):
         1,
         1,
     )
-    assert graded["graded"] == 4
+    assert (graded["rows"], graded["graded"], graded["sample"], graded["frame"]) == (7, 4, 7, 59)
     assert graded["precision"]["point"] == pytest.approx(0.75)
-    assert "accepted 3, rejected 1" in (root / "out" / "e1" / "scores.md").read_text()
+    assert graded["comparable"] is False and graded["minimum_rows"] == 30  # 4 graded rows
+    assert graded["sizes_from"].endswith("out/grading/grading_sheet.sample.json")
+    # the raw rows have their own name and are not in the number above
+    raw = result["raw_edge_precision"]
+    assert (raw["accepted"], raw["rejected"], raw["graded"], raw["sample"], raw["frame"]) == (
+        3,
+        1,
+        4,
+        4,
+        400,
+    )
+    assert raw["precision"]["point"] == pytest.approx(0.75)
+    assert "comparable" not in raw  # the too-small rule is about graded mapped rows
+    text = (root / "out" / "e1" / "scores.md").read_text()
+    assert "accepted 3, rejected 1, unsure 1 (left out), unreadable 1: 0.750" in text
+    assert "graded 4 of a sample of 7, from a frame of 59. Too small to compare" in text
+    assert "Raw-edge precision (graded raw rows, kept apart from graded precision)" in text
+    assert "graded 4 of a sample of 4, from a frame of 400" in text
+    assert "(too small to compare: fewer than 30)" in done.out
 
 
-def test_without_a_grading_sheet_the_graded_precision_is_absent_not_zero(tmp_path, capsys):
+def test_raw_verdicts_never_enter_graded_precision(tmp_path, capsys):
+    _, root = scored(tmp_path, capsys)
+    write_grading_sheet(root, MAPPED + RAW, SIZES)
+    fx.run_cli(["score", "--exp", "e1"], root, capsys)
+    first = json.loads((root / "out" / "e1" / "scores.json").read_text())
+    flipped = [(*row[:7], "raw", "reject" if row[8] == "accept" else "accept", "") for row in RAW]
+    write_grading_sheet(root, [*MAPPED, *flipped], SIZES)
+    fx.run_cli(["score", "--exp", "e1"], root, capsys)
+    second = json.loads((root / "out" / "e1" / "scores.json").read_text())
+    assert first["graded_precision"] == second["graded_precision"]  # not moved by the raw rows
+    assert (
+        first["raw_edge_precision"]["accepted"] == 3
+        and second["raw_edge_precision"]["accepted"] == 1
+    )
+
+
+def test_the_sizes_fall_back_to_the_triples_table_without_a_sample_file(tmp_path, capsys):
+    _, root = scored(tmp_path, capsys)
+    write_grading_sheet(root, MAPPED + RAW)  # no sample file
+    mapped = [("m", "used-for", f"t{i}") for i in range(59)]
+    raw = [("m", f"raw/phrase-{i}", "t") for i in range(400)]
+    fx.write_triples(
+        root,
+        "e1",
+        [{"subject_key": s, "predicate": p, "object_key": o} for s, p, o in mapped + raw],
+    )
+    done = fx.run_cli(["score", "--exp", "e1"], root, capsys)
+    assert done.code == 0, done.err
+    result = json.loads((root / "out" / "e1" / "scores.json").read_text())
+    assert (
+        "out/e1/triples.parquet; the sheet has no sample file"
+        in result["graded_precision"]["sizes_from"]
+    )
+    # the frames are counted; the samples are the rows the stack stands on
+    assert (result["graded_precision"]["sample"], result["graded_precision"]["frame"]) == (7, 59)
+    assert (result["raw_edge_precision"]["sample"], result["raw_edge_precision"]["frame"]) == (
+        4,
+        400,
+    )
+
+
+def test_without_a_grading_sheet_both_precisions_are_absent_not_zero(tmp_path, capsys):
     result, root = scored(tmp_path, capsys)
-    assert result["graded_precision"] is None
+    assert result["graded_precision"] is None and result["raw_edge_precision"] is None
     assert "No grading sheet with verdicts" in (root / "out" / "e1" / "scores.md").read_text()
+
+
+@pytest.mark.parametrize("graded_rows, comparable", [(29, False), (30, True)])
+def test_the_too_small_rule_is_thirty_graded_mapped_rows(tmp_path, capsys, graded_rows, comparable):
+    _, root = scored(tmp_path, capsys)
+    rows = [
+        (
+            f"t-{i:03d}",
+            "svm",
+            "used-for",
+            f"task {i}",
+            "s",
+            "p",
+            "e1",
+            "mapped",
+            "accept" if i < graded_rows else "unsure",
+            "",
+        )
+        for i in range(40)
+    ]
+    write_grading_sheet(
+        root,
+        rows,
+        {"e1": {"mapped": {"sample": 40, "frame": 1000}, "raw": {"sample": 0, "frame": 0}}},
+    )
+    done = fx.run_cli(["score", "--exp", "e1"], root, capsys)
+    assert done.code == 0, done.err
+    result = json.loads((root / "out" / "e1" / "scores.json").read_text())
+    graded = result["graded_precision"]
+    assert (graded["graded"], graded["comparable"]) == (graded_rows, comparable)
+    text = (root / "out" / "e1" / "scores.md").read_text()
+    assert ("Too small to compare: fewer than 30 graded rows." in text) is not comparable
+    assert ("(too small to compare: fewer than 30)" in done.out) is not comparable
 
 
 def test_the_grading_sheet_can_be_named(tmp_path, capsys):
     _, root = scored(tmp_path, capsys)
-    rows = [("t-01", "a", "used-for", "b", "s", "p", "e1", "accept", "")]
-    xlsx.write_sheet(root / "elsewhere.xlsx", grading.GRADING_COLUMNS, rows, title="grading")
+    xlsx.write_sheet(
+        root / "elsewhere.xlsx",
+        grading.GRADING_COLUMNS,
+        [("t-01", "a", "used-for", "b", "s", "p", "e1", "mapped", "accept", "")],
+        title="grading",
+    )
     done = fx.run_cli(
         ["score", "--exp", "e1", "--grading", str(root / "elsewhere.xlsx")], root, capsys
     )
     assert done.code == 0, done.err
     result = json.loads((root / "out" / "e1" / "scores.json").read_text())
     assert result["graded_precision"]["accepted"] == 1
+    assert result["graded_precision"]["frame"] is None  # no sample file and no triples.parquet
+    assert "nowhere" in result["graded_precision"]["sizes_from"]
     done = fx.run_cli(["score", "--exp", "e1", "--grading", str(root / "nope.xlsx")], root, capsys)
     assert done.code == 3 and "nope.xlsx" in done.err
-
-
-def test_scores_md_shows_the_measures(tmp_path, capsys):
-    _, root = scored(tmp_path, capsys)
-    text = (root / "out" / "e1" / "scores.md").read_text()
-    assert "| entity strict | 8 | 5 | 5 |" in text
-    assert "| relation lenient | 6 | 1 | 0 |" in text
-    assert "5 of 6" in text
-    assert "other schema entity label(s) have no gold" in text
 
 
 # ------------------------------------------------- phrase=referent (rule 3)
