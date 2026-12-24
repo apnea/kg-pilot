@@ -276,6 +276,16 @@ def test_alias_table_follows_chains_and_stops_at_cycles(tmp_path):
     assert c.AliasTable().key("anything") == "anything"
 
 
+def test_identity_row_only_sets_the_display_form():
+    table = c.AliasTable(
+        {"root-mean-square error": "root mean square error", "rmse": "root mean square error"}
+    )
+    assert len(table) == 1  # the identity row is not an alias
+    assert table.key("RMSE") == "root mean square error"  # the chain does not stop on it
+    assert table.key("Root-Mean-Square Error") == "root mean square error"
+    assert table.display("root mean square error") == "root mean square error"
+
+
 def test_alias_table_from_csv(tmp_path):
     table = c.AliasTable.from_csv(fixture_path("aliases.csv"))
     assert len(table) == 3

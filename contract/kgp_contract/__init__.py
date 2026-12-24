@@ -6,7 +6,7 @@ job containers. The normative text is ``contract/README.md``.
 
 from __future__ import annotations
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 from .assertions import (
     RECORD_TYPES,

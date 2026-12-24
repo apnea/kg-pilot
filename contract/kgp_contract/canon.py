@@ -58,12 +58,15 @@ class AliasTable:
             self.add(alias, canonical)
 
     def add(self, alias: str, canonical: str) -> None:
+        """Add one row. A row whose alias and canonical normalise to the same
+        key only fixes the display form; it is not an alias."""
         if not normalize(alias) or not normalize(canonical):
             raise ContractError(
                 f"alias and canonical must not be empty: {alias!r} -> {canonical!r}"
             )
-        self._alias_to_display[normalize(alias)] = canonical
         self._key_to_display.setdefault(normalize(canonical), canonical)
+        if normalize(alias) != normalize(canonical):
+            self._alias_to_display[normalize(alias)] = canonical
 
     @classmethod
     def from_csv(cls, path: str) -> AliasTable:
