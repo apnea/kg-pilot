@@ -1,0 +1,5 @@
+paper_id,sent_id,subject,subject_type,relation,object,object_type,note
+standin_00,S0002,permutation entropy,Concept,applied-to,time series data,Domain,example row: one relation per row; both entities exist in the sentence
+standin_00,S0005,embedding dimension,Parameter,parameter-of,permutation entropy,Concept,example row: the direction comes from the relation's definition
+standin_00,S0006,method,Method,,,,example row: an entity with no relation keeps relation and object empty
+standin_00,S0007,it=permutation entropy,Concept,evaluated-on,logistic maps,Dataset,example row: a reference is written as phrase=referent
