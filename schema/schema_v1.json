@@ -1,0 +1,55 @@
+{
+ "schema_id": "v1",
+ "entities": {
+  "Concept": "A scientific idea, quantity or measure that the paper defines or studies, such as permutation entropy or an ordinal pattern.",
+  "Dataset": "A named collection of data that experiments run on, such as sunspot numbers or a financial series.",
+  "Domain": "A field or kind of system or signal the work applies to, such as financial time series or biomedical signals.",
+  "Method": "A named technique, algorithm, model or procedure that computes or processes something, such as an LSTM.",
+  "Metric": "A named quantity that scores a result, such as RMSE or accuracy.",
+  "Parameter": "A setting that a method or measure is defined by, such as the embedding dimension or the time delay.",
+  "Software": "A named tool, library or package, such as Python or scikit-learn.",
+  "Task": "A problem that a method is applied to, such as forecasting or anomaly detection."
+ },
+ "relations": {
+  "applied-to": {
+   "description": "A method or measure is applied to a domain or a kind of data, without a quantitative result being reported on it.",
+   "subject": ["Concept", "Method"],
+   "object": ["Dataset", "Domain"]
+  },
+  "compared-with": {
+   "description": "A method or measure is compared with another method or measure.",
+   "subject": ["Concept", "Method"],
+   "object": ["Concept", "Method"]
+  },
+  "evaluated-on": {
+   "description": "A method or measure is tested on a dataset, with a result reported.",
+   "subject": ["Concept", "Method"],
+   "object": ["Dataset"]
+  },
+  "measured-by": {
+   "description": "The performance of a method or measure is scored with a metric.",
+   "subject": ["Concept", "Method"],
+   "object": ["Metric"]
+  },
+  "parameter-of": {
+   "description": "A parameter that a method or measure is defined by.",
+   "subject": ["Parameter"],
+   "object": ["Concept", "Method"]
+  },
+  "uses": {
+   "description": "A method uses a concept, method, metric, dataset or software as an ingredient.",
+   "subject": ["Method"],
+   "object": ["Concept", "Dataset", "Method", "Metric", "Software"]
+  },
+  "used-for": {
+   "description": "A method or measure is applied to a task.",
+   "subject": ["Concept", "Method"],
+   "object": ["Task"]
+  },
+  "variant-of": {
+   "description": "A variant or extension of a method or measure.",
+   "subject": ["Concept", "Method"],
+   "object": ["Concept", "Method"]
+  }
+ }
+}

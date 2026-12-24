@@ -1,0 +1,12 @@
+alias,canonical
+pe,permutation entropy
+permutation entropies,permutation entropy
+ordinal pattern,ordinal patterns
+ordinal-pattern,ordinal patterns
+root-mean-square error,root mean square error
+rmse,root mean square error
+mse,mean squared error
+mae,mean absolute error
+mlp,multilayer perceptron
+lstm,long short-term memory
+auto encoder,autoencoder
