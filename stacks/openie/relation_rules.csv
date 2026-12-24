@@ -1,0 +1,23 @@
+pattern,label
+# OpenIE relation phrase -> schema label. First match wins. A pattern is a
+# case-insensitive regular expression, searched in kgp_contract.normalize(phrase).
+# CoreNLP 4.6.0 returns the words as they stand ("was evaluated on"); patterns
+# also match lemma forms ("be evaluate on") should a server send those.
+# A label the schema lacks is counted and left empty at row time.
+\b(?:measur\w*|quantif\w*|assess\w*|evaluat\w*|score\w*|gaug\w*) (?:by|with|using|via|through|in terms of)\b,measured-by
+\b(?:evaluat\w*|test\w*|validat\w*|benchmark\w*|experiment\w*) (?:on|upon|against)\b,evaluated-on
+\bcompar\w* (?:with|to|against)\b,compared-with
+\bversus\b|\bvs\b,compared-with
+\b(?:outperform\w*|underperform\w*|surpass\w*)\b,compared-with
+\bcontrast\w* (?:with|to)\b,compared-with
+\b(?:variant|version|extension|generalization|generalisation|modification|adaption|adaptation|special case) of\b,variant-of
+\b(?:based|built|derived) (?:on|from)\b,variant-of
+\bextends\b,variant-of
+\b(?:parameter|setting|hyperparameter)s? of\b,parameter-of
+\bparameteri[sz]\w*\b,parameter-of
+\bappl(?:y|ies|ied|ying) (?:to|in|on)\b,applied-to
+\bus\w* in\b,applied-to
+\b(?:us\w*|employ\w*|utili[sz]\w*|design\w*|intend\w*|meant) (?:for|to)\b,used-for
+\b(?:implemented|written|coded|programmed) in\b,uses
+\b(?:uses?|employs?|utili[sz]\w*|relies on)\b,uses
+^(?:we |they |the authors |this paper |it )?(?:propos\w*|introduc\w*|present\w*)\b,proposes
