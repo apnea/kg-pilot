@@ -8,6 +8,9 @@ COMPOSE_ENV   := $(if $(wildcard .env),--env-file .env,)
 PAPERS_ARG    := $(if $(PAPERS),--papers $(PAPERS),)
 GPUS_ARG      := $(if $(GPUS),--gpus,)
 EXPS_ARG      := $(if $(EXPS),--exp $(EXPS),)
+PAPER         ?=
+SHEET         ?=
+PAPER_ARG     := $(if $(PAPER),--paper $(PAPER),)
 
 # Images we build. Bump the tag when the Dockerfile or its pins change.
 CORENLP_IMAGE ?= kgp/corenlp:4.6.0
@@ -15,7 +18,8 @@ GLINER_IMAGE  ?= kgp/gliner:0.1.0
 DYGIEPP_IMAGE ?= kgp/dygiepp:0.1.0
 
 .PHONY: help env test lint format setup services-up services-down services-ps images \
-        warmup parse run graph stats score grading sanity decide smoke clean-cache
+        warmup parse run graph stats score grading sanity decide smoke clean-cache \
+        scope gold-import
 
 help: ## List targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -62,6 +66,12 @@ run: ## One experiment end to end: make run EXP=s1 [PAPERS=a,b] [GPUS=1]
 
 graph: ## Build the graph files for an experiment
 	uv run kgp graph --exp $(EXP) $(PAPERS_ARG)
+
+scope: ## Scope file and marking sheet for one paper (PAPER=<id>)
+	uv run kgp-eval scope $(PAPER_ARG)
+
+gold-import: ## Check a filled sheet and write gold/<id>.gold.csv (SHEET=path)
+	uv run kgp-eval gold-import --sheet $(SHEET)
 
 stats: ## Graph statistics for an experiment
 	uv run kgp-eval stats --exp $(EXP)
