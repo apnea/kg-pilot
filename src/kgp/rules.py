@@ -7,6 +7,11 @@ phrase (``kgp_contract.normalize``). The first rule that matches wins.
 A rule may name a label the experiment's schema does not have.
 ``kgp.openie`` then writes ``""`` for ``predicate`` and counts it, so a row
 can never carry a label outside the schema.
+
+One label is reserved: ``drop``. A rule with that label makes ``kgp.openie``
+discard the triple and count it as dropped. It is for phrases that state no
+relation in any schema, such as a bare copula. Drop rules come first in the
+table, because the first match wins.
 """
 
 from __future__ import annotations
@@ -23,6 +28,8 @@ from kgp.errors import HarnessError
 
 HEADER = ("pattern", "label")
 DEFAULT_RULES = "stacks/openie/relation_rules.csv"
+#: The reserved label: the triple is dropped, not mapped.
+DROP = "drop"
 
 
 @dataclass(frozen=True)
@@ -86,3 +93,12 @@ class RuleTable:
             if rule.label not in seen:
                 seen.append(rule.label)
         return seen
+
+    @property
+    def drop_rules_first(self) -> bool:
+        """Whether every drop rule comes before every rule that maps."""
+        last_drop = max((i for i, rule in enumerate(self.rules) if rule.label == DROP), default=-1)
+        first_map = min(
+            (i for i, rule in enumerate(self.rules) if rule.label != DROP), default=len(self.rules)
+        )
+        return last_drop < first_map

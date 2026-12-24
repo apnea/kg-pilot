@@ -286,7 +286,16 @@ def test_each_stage_gets_the_files_of_the_roles_it_reads(fake_docker, docker, re
 
 def test_a_service_stage_runs_on_the_host(fake_docker, docker, repo, lines):
     def callback(request):
-        return 200, {}, json.dumps({"sentences": [{"index": 0, "tokens": [], "openie": []}]})
+        # one bare copula per sentence: dropped, so no row comes out of it
+        triple = {
+            "subject": "x",
+            "subjectSpan": [0, 1],
+            "relation": "is",
+            "relationSpan": [0, 1],
+            "object": "x",
+            "objectSpan": [0, 1],
+        }
+        return 200, {}, json.dumps({"sentences": [{"index": 0, "tokens": [], "openie": [triple]}]})
 
     with responses.RequestsMock(assert_all_requests_are_fired=False) as mock:
         mock.get(READY, body="ready")
@@ -295,16 +304,23 @@ def test_a_service_stage_runs_on_the_host(fake_docker, docker, repo, lines):
     assert records_of(repo, "s2") == [("gliner-ner", "ok", None), ("openie", "ok", None)]
     service = report_of(repo, "s2")["records"][1]
     assert service["kind"] == "service" and service["exit_code"] == 0 and service["rows"] == 0
-    assert (
-        service["details"]["sentences"] == 6
-        and service["details"]["rules"] == "stacks/openie/relation_rules.csv"
+    details = service["details"]
+    assert details["sentences"] == 6 and details["rules"] == "stacks/openie/relation_rules.csv"
+    assert (details["triples"], details["mapped"], details["unmapped"], details["dropped"]) == (
+        6,
+        0,
+        0,
+        6,
     )
+    assert details["unmapped_phrases"] == []
     assert service["cache_dir"].startswith("cache/openie/") and service["version"].startswith(
         "cccccccccccc-"
     )
     assert len(fake_docker.run_calls()) == 1  # only the ner job went through Docker
     assert (repo.cache_root() / "openie").is_dir()
     assert kc.read_assertions(str(repo.path(service["cache_dir"], "assertions.jsonl"))) == []
+    line = next(line for line in lines if line.startswith("  openie"))
+    assert line.endswith("0 rows  (0 mapped, 0 unmapped, 6 dropped)")
 
 
 def test_a_down_service_is_a_recorded_failure(fake_docker, docker, repo, lines, monkeypatch):

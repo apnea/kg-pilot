@@ -4,6 +4,12 @@ pattern,label
 # CoreNLP 4.6.0 returns the words as they stand ("was evaluated on"); patterns
 # also match lemma forms ("be evaluate on") should a server send those.
 # A label the schema lacks is counted and left empty at row time.
+#
+# "drop" is reserved: the triple is discarded and counted. A bare copula with at
+# most one function word ("is", "are", "is in", "has") states no relation in any
+# schema; left in, each one became a raw/ edge and a row to grade by hand (on
+# paper 2312.00964v3: 400 of the 1,621 triples). Drop rules come first.
+^(?:be|is|are|was|were|been|being|has|have|had|do|does|did)(?: (?:a|an|the|in|of|on|to|by|with|for|as|at|from|and|or|not|also))?$,drop
 \b(?:measur\w*|quantif\w*|assess\w*|evaluat\w*|score\w*|gaug\w*) (?:by|with|using|via|through|in terms of)\b,measured-by
 \b(?:evaluat\w*|test\w*|validat\w*|benchmark\w*|experiment\w*) (?:on|upon|against)\b,evaluated-on
 \bcompar\w* (?:with|to|against)\b,compared-with
@@ -20,4 +26,3 @@ pattern,label
 \b(?:us\w*|employ\w*|utili[sz]\w*|design\w*|intend\w*|meant) (?:for|to)\b,used-for
 \b(?:implemented|written|coded|programmed) in\b,uses
 \b(?:uses?|employs?|utili[sz]\w*|relies on)\b,uses
-^(?:we |they |the authors |this paper |it )?(?:propos\w*|introduc\w*|present\w*)\b,proposes

@@ -150,6 +150,11 @@ class StageRecord:
             parts.append(f"gpu {gpu:+6d} MiB")
         if self.rows is not None:
             parts.append(f"{self.rows} rows")
+        if {"mapped", "unmapped", "dropped"} <= self.details.keys():
+            parts.append(
+                f"({self.details['mapped']} mapped, {self.details['unmapped']} unmapped, "
+                f"{self.details['dropped']} dropped)"
+            )
         if self.failed:
             parts.append(f"{self.outcome}: {self.error}")
         return "  ".join(parts)

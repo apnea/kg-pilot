@@ -302,7 +302,9 @@ def test_the_sanity_queries_agree_between_rdf_and_the_table():
         )
         for t in triples
     ]
-    from_rdf = sanity.sparql_answers(graph, labels)
+    made = sanity.plan(graph, labels)  # the evaluation reads the shape before it asks
+    assert made.notes == ()  # my RDF offers a branch for each of the three questions
+    from_rdf = sanity.sparql_answers(graph, made)
     from_table, _ = sanity.pandas_answers(as_objects, labels)
     assert from_rdf == from_table
     assert from_rdf["a"] == {("permutation entropy", "evaluated-on", "logistic maps")}

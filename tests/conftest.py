@@ -175,13 +175,37 @@ def mounts_of(argv: list[str]) -> dict[str, str]:
     return mounts
 
 
+#: Options of ``docker run`` that take a value.
+OPTIONS_WITH_VALUE = {
+    "--name",
+    "--user",
+    "--network",
+    "--entrypoint",
+    "-v",
+    "--gpus",
+    "--env",
+    "-e",
+    "-w",
+}
+
+
 def image_of(argv: list[str]) -> str:
-    """The image a ``docker run`` command line runs."""
-    return argv[argv.index("python") - 1]
+    """The image a ``docker run`` command line runs: the first word after the
+    options that is neither a flag nor the value of one."""
+    tokens = iter(argv[2:])
+    for token in tokens:
+        if token in OPTIONS_WITH_VALUE:
+            next(tokens)
+        elif not token.startswith("-"):
+            return token
+    raise AssertionError(f"no image in {argv}")
 
 
 def script_of(argv: list[str]) -> str:
-    """The script a ``docker run`` command line runs, as ``/work/<script>``."""
+    """The script a ``docker run`` command line runs, as ``/work/<script>``.
+    The volume handover (``--entrypoint python -c``) shows as ``-c``."""
+    if "--entrypoint" in argv:
+        return "-c"
     return argv[argv.index("python") + 1]
 
 
@@ -201,6 +225,10 @@ class FakeDocker:
             str, Callable[[dict[str, str], Path], subprocess.CompletedProcess]
         ] = {}
         self.removed: list[str] = []
+        #: The volume handovers seen (``--entrypoint python ... -c``) and the
+        #: exit code the next one returns.
+        self.handovers: list[list[str]] = []
+        self.handover_exit = 0
 
     def run_calls(self) -> list[list[str]]:
         return [argv for argv in self.calls if argv[:2] == ["docker", "run"]]
@@ -225,6 +253,13 @@ class FakeDocker:
             return subprocess.CompletedProcess(
                 argv, 125, stdout="", stderr=f"docker: Unable to find image '{image}' locally\n"
             )
+        if "--entrypoint" in argv:
+            self.handovers.append(list(argv))
+            if self.handover_exit != 0:
+                return subprocess.CompletedProcess(
+                    argv, self.handover_exit, stdout="", stderr="os.chown: Operation not permitted"
+                )
+            return subprocess.CompletedProcess(argv, 0, stdout="3\n", stderr="")
         mounts = mounts_of(argv)
         script = script_of(argv)
         # a warm-up script has no /output: hand it a path that is never used

@@ -16,7 +16,7 @@ from conftest import FIXTURES, fixture_rows_for
 from kgp import openie
 from kgp.errors import HarnessError, ServiceError
 from kgp.openie import java_substring, parse_span, rows_for_sentence, span_to_offsets, type_at
-from kgp.rules import DEFAULT_RULES, RuleTable
+from kgp.rules import DEFAULT_RULES, DROP, RuleTable
 from kgp.services import CoreNlpClient
 from kgp.stage import StageOptions, run_openie
 
@@ -75,6 +75,14 @@ TRIPLES = [
         "subjectSpan": [0, 1],
         "relation": "was evaluated on",
         "relationSpan": [1, 3],
+        "object": "noisy sinusoids",
+        "objectSpan": [8, 10],
+    },
+    {
+        "subject": "It",
+        "subjectSpan": [0, 1],
+        "relation": "is characterized by",  # three words after the copula: kept
+        "relationSpan": [1, 2],
         "object": "noisy sinusoids",
         "objectSpan": [8, 10],
     },
@@ -143,16 +151,19 @@ def test_a_span_with_surrounding_spaces_is_trimmed(monkeypatch):
 
 
 def test_rows_for_one_sentence():
+    """Three classes side by side: the copula is dropped, "was evaluated on" is
+    mapped, "is characterized by" is kept with no label."""
     rows, counts = rows_for_sentence("standin_00", SENT_ID, TEXT, ANSWER, [], RULES, SCHEMA)
     assert len(rows) == 3
-    assert counts == {"triples": 3, "mapped": 2, "unmapped": 1}
+    assert counts == {"triples": 4, "mapped": 2, "unmapped": 1, "dropped": 1}
     by_relation = {row["raw_predicate"]: row for row in rows}
     evaluated = by_relation["was evaluated on"]
     assert evaluated["predicate"] == "evaluated-on"
     assert evaluated["object"] == "noisy sinusoids"
     assert (evaluated["object_start"], evaluated["object_end"]) == (38, 53)
-    copula = by_relation["was"]
-    assert copula["predicate"] == "" and copula["object"] == TEXT[7:75]
+    assert "was" not in by_relation  # (It; was; evaluated on maps ...) is not a relation
+    kept = by_relation["is characterized by"]
+    assert kept["predicate"] == "" and kept["object"] == "noisy sinusoids"
     assert all(
         row["subject"] == "It" and row["subject_start"] == 0 and row["subject_end"] == 2
         for row in rows
@@ -202,7 +213,7 @@ def test_repeated_and_unresolvable_triples():
     loose = {
         "subject": "It",
         "subjectSpan": [0, 1],
-        "relation": "was",
+        "relation": "shows",  # kept, but its object span is out of range
         "relationSpan": [1, 2],
         "object": "x",
         "objectSpan": [5, 99],
@@ -225,6 +236,20 @@ def test_repeated_and_unresolvable_triples():
     assert (
         counts["duplicate"] == 1 and counts["span_unresolved"] == 1 and counts["no_relation"] == 1
     )
+
+
+def test_a_dropped_triple_is_decided_before_its_span_is_looked_at():
+    loose = {
+        "subject": "It",
+        "subjectSpan": [0, 1],
+        "relation": "are",
+        "relationSpan": [1, 2],
+        "object": "x",
+        "objectSpan": [5, 99],
+    }
+    answer = {"sentences": [{"index": 0, "tokens": [], "openie": [TRIPLES[0], loose]}]}
+    rows, counts = rows_for_sentence("standin_00", SENT_ID, TEXT, answer, [], RULES, SCHEMA)
+    assert rows == [] and counts == {"triples": 2, "dropped": 2}
 
 
 def test_an_answer_without_openie_gives_no_rows():
@@ -309,6 +334,62 @@ def test_extract_honours_the_rules_and_workers_parameters(repo, doc, tmp_path):
         params = {"rules": str(rules), "workers": 2}
         rows, stats = openie.extract(repo, doc, {}, params, SCHEMA, CoreNlpClient())
     assert rows[0]["predicate"] == "compared-with" and stats["workers"] == 2
+
+
+def test_extract_counts_dropped_next_to_mapped_and_unmapped(repo, doc):
+    """Every sentence gets a copula triple and a "shows" triple; one also gets
+    a mapped one. The counts sit side by side and the unmapped phrases are
+    listed by frequency."""
+    asked = []
+
+    def callback(request):
+        text = request.body.decode("utf-8")
+        asked.append(text)
+        span = [0, 1]
+        triples = [
+            {
+                "subject": "x",
+                "subjectSpan": span,
+                "relation": "is",
+                "relationSpan": span,
+                "object": "x",
+                "objectSpan": span,
+            },
+            {
+                "subject": "x",
+                "subjectSpan": span,
+                "relation": "shows",
+                "relationSpan": span,
+                "object": "x",
+                "objectSpan": span,
+            },
+        ]
+        if text.startswith("It was evaluated on"):
+            triples.append(
+                {
+                    "subject": "It",
+                    "subjectSpan": [0, 1],
+                    "relation": "was evaluated on",
+                    "relationSpan": [1, 4],
+                    "object": "logistic maps",
+                    "objectSpan": [4, 6],
+                }
+            )
+        return (
+            200,
+            {},
+            json.dumps({"sentences": [{"index": 0, "tokens": tokens_of(text), "openie": triples}]}),
+        )
+
+    with responses.RequestsMock(assert_all_requests_are_fired=False) as mock:
+        corenlp(mock, callback)
+        rows, stats = openie.extract(repo, doc, {}, {}, SCHEMA, CoreNlpClient())
+    assert len(asked) == 6
+    assert (stats["triples"], stats["mapped"], stats["unmapped"], stats["dropped"]) == (13, 1, 6, 6)
+    assert stats["rows"] == 7 and stats["by_label"] == {"evaluated-on": 1}
+    assert stats["unmapped_phrases"] == [["shows", 6]]
+    assert all(row["raw_predicate"] != "is" for row in rows)
+    assert kc.validate_rows(rows, kc.sentence_index(doc), SCHEMA) == []
 
 
 def test_the_stage_fails_when_corenlp_is_not_ready(repo, doc):
@@ -396,14 +477,93 @@ EXAMPLES = {
     "applied-to": ["is applied to", "applied in", "was used in"],
     "used-for": ["is used for", "was used to", "is designed for", "be use for", "is meant to"],
     "uses": ["is implemented in", "was written in", "uses", "employs", "utilized", "relies on"],
-    "proposes": ["proposed", "we introduce", "presents", "introduced"],
 }
+#: A bare copula, with at most one function word after it, states no relation.
+DROPPED = [
+    "be",
+    "is",
+    "are",
+    "was",
+    "were",
+    "been",
+    "being",
+    "has",
+    "have",
+    "had",
+    "do",
+    "does",
+    "did",
+    "is in",
+    "are not",
+    "was also",
+    "does not",
+    "is a",
+    "Is  IN",
+    "was—",  # normalised to "was"
+]
+KEPT_UNMAPPED = [
+    "shows",
+    "denotes",
+    "is intended",
+    "is characterized by",
+    "has three parameters",
+    "is a measure of",
+    "was introduced in",
+    "was proposed by",  # no rule for the plan's `proposes`: schema v1 replaced it
+    "proposed",
+    "we introduce",
+    "depends on",
+    "is controlled by",
+    "with",
+    "",
+    "   ",
+]
 
 
 def test_the_default_table_is_the_one_the_experiment_points_at():
     assert DEFAULT_RULES == "stacks/openie/relation_rules.csv"
     assert RULES.source is not None and RULES.source.name == "relation_rules.csv"
-    assert set(RULES.labels()) == set(EXAMPLES)
+    assert set(RULES.labels()) == {*EXAMPLES, DROP}
+
+
+@pytest.mark.parametrize("phrase", DROPPED)
+def test_a_bare_copula_is_dropped(phrase):
+    assert RULES.lookup(phrase) == DROP
+
+
+@pytest.mark.parametrize("phrase", KEPT_UNMAPPED)
+def test_other_phrases_are_kept_without_a_label(phrase):
+    assert RULES.lookup(phrase) is None
+
+
+def test_the_mapping_examples_are_kept_and_mapped():
+    """No mapping example falls to the drop rule: "is a variant of" and the
+    like keep their label."""
+    for label, phrases in EXAMPLES.items():
+        for phrase in phrases:
+            assert RULES.lookup(phrase) == label, phrase
+    assert "proposes" not in RULES.labels()
+
+
+def test_drop_rules_precede_every_mapping_rule():
+    assert RULES.drop_rules_first
+    drops = [rule for rule in RULES.rules if rule.label == DROP]
+    assert len(drops) == 1 and RULES.rules[0] is drops[0]
+    for rule in drops:
+        assert rule.pattern.startswith("^") and rule.pattern.endswith("$")  # the whole phrase
+    path = REPO_ROOT / "stacks" / "openie" / "relation_rules.csv"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    rules = [line for line in lines if line and not line.startswith("#")]
+    assert rules[0] == "pattern,label" and rules[1].endswith(",drop")  # first after the header
+    assert "proposes" not in path.read_text(encoding="utf-8")
+
+
+def test_drop_rules_first_is_false_for_a_misordered_table(tmp_path):
+    path = tmp_path / "rules.csv"
+    path.write_text("pattern,label\n.*,used-for\n^is$,drop\n", encoding="utf-8")
+    table = RuleTable.from_csv(path)
+    assert table.drop_rules_first is False
+    assert table.lookup("is") == "used-for"  # the first match wins, even over a drop rule
 
 
 @pytest.mark.parametrize("label", sorted(EXAMPLES))
@@ -414,17 +574,8 @@ def test_each_label_maps_at_least_one_phrase(label):
 def test_every_rule_is_reached_by_some_phrase():
     """A rule that no phrase can reach is dead: an earlier rule shadows it."""
     for rule in RULES.rules:
-        assert any(RULES.lookup(phrase) == rule.label for phrase in EXAMPLES[rule.label]), (
-            rule.pattern
-        )
-
-
-@pytest.mark.parametrize(
-    "phrase",
-    ["was proposed by", "has", "depends on", "is controlled by", "with", "is", "was", "", "   "],
-)
-def test_phrases_that_name_no_label_stay_unmapped(phrase):
-    assert RULES.lookup(phrase) is None
+        phrases = DROPPED if rule.label == DROP else EXAMPLES[rule.label]
+        assert any(RULES.lookup(phrase) == rule.label for phrase in phrases), rule.pattern
 
 
 def test_lookup_normalises_and_matches_case_insensitively(tmp_path):

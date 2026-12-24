@@ -9,6 +9,9 @@ One ``relation`` row comes back per OpenIE triple:
 - ``raw_predicate`` is OpenIE's relation phrase;
 - ``predicate`` is the label the rule table gives that phrase, or ``""``
   when no rule matches or the label is not in the schema;
+- a triple whose phrase a ``drop`` rule matches is not written at all. A bare
+  copula ("is", "are", "is in") states no relation; it would only become a
+  ``raw/`` edge and a row to grade by hand. It is counted as dropped;
 - the entity types come from the upstream ``ner`` rows that overlap the
   arguments, when the stack has any;
 - ``score`` is null: CoreNLP's JSON output carries no confidence.
@@ -32,7 +35,7 @@ import kgp_contract as kc
 
 from kgp.errors import ServiceError
 from kgp.paths import Repo
-from kgp.rules import DEFAULT_RULES, RuleTable
+from kgp.rules import DEFAULT_RULES, DROP, RuleTable
 from kgp.services import CoreNlpClient
 
 COMPONENT = "openie"
@@ -40,6 +43,8 @@ COMPONENT = "openie"
 #: tokens' offsets. ``char``: spans are character offsets into the sentence.
 SPAN_MODE = "token"
 DEFAULT_WORKERS = 4
+#: How many of the most frequent unmapped phrases the report lists.
+MAX_PHRASES = 10
 ATTEMPTS = 3
 RETRY_PAUSE = 1.0
 
@@ -153,6 +158,10 @@ def rows_for_sentence(
             if not isinstance(relation, str) or not relation.strip():
                 counts["no_relation"] += 1
                 continue
+            label = rules.lookup(relation) or ""
+            if label == DROP:
+                counts["dropped"] += 1  # decided before any span work
+                continue
             subject = span_to_offsets(triple.get("subjectSpan"), tokens, text)
             obj = span_to_offsets(triple.get("objectSpan"), tokens, text)
             if subject is None or obj is None:
@@ -163,7 +172,6 @@ def rows_for_sentence(
                 counts["duplicate"] += 1
                 continue
             seen.add(identity)
-            label = rules.lookup(relation) or ""
             if not label:
                 counts["unmapped"] += 1
             elif not schema.is_relation(label):
@@ -253,6 +261,7 @@ def extract(
     rows: list[Row] = []
     counts: Counter[str] = Counter()
     by_label: Counter[str] = Counter()
+    unmapped_phrases: Counter[str] = Counter()
     for sent_id, answer, _ in answers:
         found, tally = rows_for_sentence(
             doc["paper_id"],
@@ -268,6 +277,8 @@ def extract(
         for row in found:
             if row["predicate"]:
                 by_label[row["predicate"]] += 1
+            elif rules.lookup(row["raw_predicate"]) is None:  # not a label outside the schema
+                unmapped_phrases[row["raw_predicate"]] += 1
             counts["typed_subject"] += bool(row["subject_type"])
             counts["typed_object"] += bool(row["object_type"])
     stats: dict[str, Any] = {
@@ -276,6 +287,7 @@ def extract(
         "triples": counts["triples"],
         "mapped": counts["mapped"],
         "unmapped": counts["unmapped"],
+        "dropped": counts["dropped"],
         "label_outside_schema": counts["label_outside_schema"],
         "span_unresolved": counts["span_unresolved"],
         "no_relation": counts["no_relation"],
@@ -283,6 +295,7 @@ def extract(
         "typed_subjects": counts["typed_subject"],
         "typed_objects": counts["typed_object"],
         "by_label": dict(sorted(by_label.items())),
+        "unmapped_phrases": [list(pair) for pair in unmapped_phrases.most_common(MAX_PHRASES)],
         "http_seconds": round(time.perf_counter() - started, 3),
         "rules": repo.rel(rules_path),
         "workers": workers,

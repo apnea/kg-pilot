@@ -7,7 +7,8 @@ which downloads weights, gets a network.
 
 Docker on this host is rootful, so a job runs as the harness user
 (``--user uid:gid``). Otherwise the files it writes to ``/output`` belong to
-root and the harness cannot replace them.
+root and the harness cannot replace them. The one container that runs as root
+is the handover of a cache volume (``kgp.warmup.prepare_volume``).
 
 ``Docker`` takes the function that starts a process, so tests can hand in a
 fake that answers like the Docker client.
@@ -107,9 +108,9 @@ def job_command(
     """``docker run`` for one container.
 
     ``network`` is False for a job (``--network none``) and True for warm-up.
-    ``user`` is the ``--user`` flag: a job gets the harness user, so its files
-    do not come out owned by root. Warm-up gets none: it fills the image's
-    cache volume, which a fresh volume only lets root write.
+    ``user`` is the ``--user`` flag: a job and a warm-up script get the harness
+    user, so their files do not come out owned by root. Without ``user`` the
+    container runs as the image's own user, root.
     """
     argv = [DOCKER, "run", "--rm"]
     if name:

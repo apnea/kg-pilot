@@ -77,6 +77,12 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="SECONDS",
         help="limit for one container",
     )
+    warm.add_argument(
+        "--user",
+        default=host_user(),
+        metavar="UID:GID",
+        help="the user the cache volume is handed to and warm-up runs as (default: this user)",
+    )
     warm.set_defaults(func=_warmup)
 
     parse = commands.add_parser("parse", help="PDFs to sentences.json through GROBID")
