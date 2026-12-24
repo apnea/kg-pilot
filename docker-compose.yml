@@ -1,0 +1,46 @@
+# The two long-lived services the harness calls over HTTP (contract/README.md, section 7).
+#
+#   make services-up      start both (docker compose up -d)
+#   make services-down    stop both (docker compose down)
+#
+# Published ports come from GROBID_PORT and CORENLP_PORT (see .env.example) and are
+# published on 127.0.0.1 only: the harness is the only client. No bind mounts.
+name: kgpilot
+
+services:
+  grobid:
+    # Upstream image, CRF models only. Sentences need segmentSentences=1 (services/README.md).
+    image: grobid/grobid:0.9.1-crf
+    container_name: kgpilot-grobid
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${GROBID_PORT:-8070}:8070"
+    environment:
+      # The image sets no heap size, so the JVM would take a quarter of the host RAM.
+      # Upstream recommends 4 GB for full-text requests and 6-8 GB for parallel batches.
+      JAVA_OPTS: -Xmx8g
+    ulimits:
+      # Upstream recommendation: no core dumps when the native PDF parser crashes.
+      core: 0
+    healthcheck:
+      # 200 once the models are loaded; 503 before that.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:8070/api/isalive"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 120s
+
+  corenlp:
+    # Built from images/corenlp: make images
+    image: kgp/corenlp:4.6.0
+    container_name: kgpilot-corenlp
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CORENLP_PORT:-9000}:9000"
+    healthcheck:
+      # 200 once every preloaded annotator is in memory.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost:9000/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 120s

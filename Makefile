@@ -10,7 +10,7 @@ GPUS_ARG      := $(if $(GPUS),--gpus,)
 EXPS_ARG      := $(if $(EXPS),--exp $(EXPS),)
 
 # Images we build. Bump the tag when the Dockerfile or its pins change.
-CORENLP_IMAGE ?= kgp/corenlp:4.5.7
+CORENLP_IMAGE ?= kgp/corenlp:4.6.0
 GLINER_IMAGE  ?= kgp/gliner:0.1.0
 DYGIEPP_IMAGE ?= kgp/dygiepp:0.1.0
 

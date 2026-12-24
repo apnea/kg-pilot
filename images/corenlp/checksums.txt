@@ -1,0 +1,78 @@
+# Checksums behind images/corenlp/Dockerfile, recorded 2026-12-24.
+#
+# Every jar the image is built from is a Maven Central artifact. For each: the sha256
+# the Dockerfile pins, and the sha1 Maven Central publishes next to the artifact
+# (https://repo1.maven.org/maven2/<path>.sha1). sha256sum -c ignores the comment lines:
+#
+#   grep -v '^#' images/corenlp/checksums.txt > /tmp/c.txt && (cd <dir with the jars> && sha256sum -c /tmp/c.txt)
+#
+# Base image (docker buildx imagetools inspect):
+#   eclipse-temurin:21.0.11_10-jre-noble
+#   index  sha256:b251c6e60516a48d6511a33b9afc2f8b1a427e53a598b16c1f29390c9bf916bd
+#   amd64  sha256:e5050bc6d3b25ec8a568eb93f3e8a05d5a708e9fe08e6321645c400f85f8ee8c
+#
+# Where the download page sends you, and what this host could reach:
+#   https://nlp.stanford.edu/software/stanford-corenlp-4.6.0.zip refused connections (2026-12-24).
+#   https://repo1.maven.org/maven2 answered; Maven Central publishes .md5 and .sha1, no sha256.
+#   The official zip is also mirrored at https://huggingface.co/stanfordnlp/CoreNLP (tag v4.6.0,
+#   file stanford-corenlp-latest.zip, 511091408 bytes, LFS sha256
+#   761ed3020fcfd3e05222848d4240fa7029459e7efcf01f1c01e381cc0a3be597). Its 18 runtime jars are the
+#   18 below; 14 are byte-identical to Maven Central, the 3 ejml jars and jaxb-impl differ only
+#   in packaging or build metadata (ejml-core: the EjmlVersion class embeds a build date).
+#   The image is not built from that zip.
+#
+# stanford-corenlp-4.6.0.jar  9225639 bytes  https://repo1.maven.org/maven2/edu/stanford/nlp/stanford-corenlp/4.6.0/stanford-corenlp-4.6.0.jar
+#   maven central sha1 fa582f29b40ca7cb0a631623b32393ce4ccb9237
+277e42b16199e22e023d6b53335b2d633cecb740e0ebc9bedb9d36baf6db5431  stanford-corenlp-4.6.0.jar
+# stanford-corenlp-4.6.0-models.jar  474409584 bytes  https://repo1.maven.org/maven2/edu/stanford/nlp/stanford-corenlp/4.6.0/stanford-corenlp-4.6.0-models.jar
+#   maven central sha1 e0989ce9d764061975cfad3bd5d1bc29a038fc3b
+b3ff73020ea5b764bae94a3f4ff727e913df5c0ce998bf4506e9bb569a8b2e60  stanford-corenlp-4.6.0-models.jar
+# ejml-core-0.39.jar  199222 bytes  https://repo1.maven.org/maven2/org/ejml/ejml-core/0.39/ejml-core-0.39.jar
+#   maven central sha1 26cb3a9a456fa8bb4c292b6031cfdcfebf64255c
+937fb1b1a0859d88e76b5cf0b2ddc62d03198120fbf213b5cdf2d6c950abc995  ejml-core-0.39.jar
+# ejml-ddense-0.39.jar  335068 bytes  https://repo1.maven.org/maven2/org/ejml/ejml-ddense/0.39/ejml-ddense-0.39.jar
+#   maven central sha1 01ea52701a46f9a9005f4b24a9d41c4813c36412
+28bb9c06901211de146d80ef4ef0299c5dae468a8f9d585d016c19479ed93ef2  ejml-ddense-0.39.jar
+# ejml-simple-0.39.jar  178321 bytes  https://repo1.maven.org/maven2/org/ejml/ejml-simple/0.39/ejml-simple-0.39.jar
+#   maven central sha1 e355bf277f877ba8eefd3947b9c246fdf921d21b
+7639609431b267091f81362c70897768a3b8193836206d344c08b2004934d2ef  ejml-simple-0.39.jar
+# istack-commons-runtime-3.0.7.jar  25523 bytes  https://repo1.maven.org/maven2/com/sun/istack/istack-commons-runtime/3.0.7/istack-commons-runtime-3.0.7.jar
+#   maven central sha1 c197c86ceec7318b1284bffb49b54226ca774003
+6443e10ba2e259fb821d9b6becf10db5316285fc30c53cec9d7b19a3877e7fdf  istack-commons-runtime-3.0.7.jar
+# jakarta.json-1.1.6.jar  140425 bytes  https://repo1.maven.org/maven2/org/glassfish/jakarta.json/1.1.6/jakarta.json-1.1.6.jar
+#   maven central sha1 a39aba0ef0a70c3f54a44a2c539a4f11c9bb07e8
+4e1414edc1d6c7dc0747d187c94b451515ed340a9b735156daa91fcefc6aa1b0  jakarta.json-1.1.6.jar
+# jakarta.servlet-api-4.0.4.jar  82973 bytes  https://repo1.maven.org/maven2/jakarta/servlet/jakarta.servlet-api/4.0.4/jakarta.servlet-api-4.0.4.jar
+#   maven central sha1 b8a1142e04838fe54194049c6e7a18dae8f9b960
+586e27706c21258f5882f43be06904f49b02db9ac54e345d393fe4a32494d127  jakarta.servlet-api-4.0.4.jar
+# javax.activation-api-1.2.0.jar  56674 bytes  https://repo1.maven.org/maven2/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0.jar
+#   maven central sha1 85262acf3ca9816f9537ca47d5adeabaead7cb16
+43fdef0b5b6ceb31b0424b208b930c74ab58fac2ceeb7b3f6fd3aeb8b5ca4393  javax.activation-api-1.2.0.jar
+# jaxb-api-2.4.0-b180830.0359.jar  128032 bytes  https://repo1.maven.org/maven2/javax/xml/bind/jaxb-api/2.4.0-b180830.0359/jaxb-api-2.4.0-b180830.0359.jar
+#   maven central sha1 b54184b7dcab2031add3f525550c7f1b7e12209d
+56b9e9702753763007435162ea788055efcfefc86ab920f032c0411dc547b836  jaxb-api-2.4.0-b180830.0359.jar
+# jaxb-impl-2.4.0-b180830.0438.jar  1099271 bytes  https://repo1.maven.org/maven2/com/sun/xml/bind/jaxb-impl/2.4.0-b180830.0438/jaxb-impl-2.4.0-b180830.0438.jar
+#   maven central sha1 2438640218a5ff06411836bde7d872bb89736512
+4e4e4876368f5e1d088839a4ac37cfd419b6d1792518919116650a61a99f6a7a  jaxb-impl-2.4.0-b180830.0438.jar
+# joda-time-2.14.0.jar  639779 bytes  https://repo1.maven.org/maven2/joda-time/joda-time/2.14.0/joda-time-2.14.0.jar
+#   maven central sha1 1fa665c1ce64a2c8c94f63fc5c1ee7bd742d2022
+1e2da6f9eb65f20a25d9a3186831ed2b3fb14f7a48e1ef8206135ee58cb143d3  joda-time-2.14.0.jar
+# jollyday-0.5.10.jar  229231 bytes  https://repo1.maven.org/maven2/de/jollyday/jollyday/0.5.10/jollyday-0.5.10.jar
+#   maven central sha1 9febc4320f9f1c20f0f72193f544051a71589d61
+587a429686131844738f319d860d88c46882d2ab70650a7b8c34e12491cc57b9  jollyday-0.5.10.jar
+# slf4j-api-1.7.12.jar  32127 bytes  https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.12/slf4j-api-1.7.12.jar
+#   maven central sha1 8e20852d05222dc286bf1c71d78d0531e177c317
+0aee9a77a4940d72932b0d0d9557793f872e66a03f598e473f45e7efecdccf99  slf4j-api-1.7.12.jar
+# slf4j-simple-1.7.12.jar  10712 bytes  https://repo1.maven.org/maven2/org/slf4j/slf4j-simple/1.7.12/slf4j-simple-1.7.12.jar
+#   maven central sha1 42db62298b899818ff17352cbc00050e940bbfb0
+ff15e390d71e9852c296fb63986995609dc8c6681f9eff45ef65281a94649acd  slf4j-simple-1.7.12.jar
+# protobuf-java-3.25.5.jar  1875414 bytes  https://repo1.maven.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.jar
+#   maven central sha1 5ae5c9ec39930ae9b5a61b32b93288818ec05ec1
+8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753  protobuf-java-3.25.5.jar
+# threeten-extra-1.10.0.jar  289408 bytes  https://repo1.maven.org/maven2/org/threeten/threeten-extra/1.10.0/threeten-extra-1.10.0.jar
+#   maven central sha1 74c202e2b8893b8314ceae84f71223f8a6765771
+861ea99147f158214950955c82fd2ebc4d7b020c0422945a1086e0686cadb10d  threeten-extra-1.10.0.jar
+# xom-1.4.1.jar  327584 bytes  https://repo1.maven.org/maven2/xom/xom/1.4.1/xom-1.4.1.jar
+#   maven central sha1 cfb8caa5d266fe12624998ac65d183696958ee8e
+a14c97f9669a6798821024d6182b63ca3fdb1d2853a788f7f77288e066dad8ba  xom-1.4.1.jar
+# total 489284987 bytes in 18 jars
