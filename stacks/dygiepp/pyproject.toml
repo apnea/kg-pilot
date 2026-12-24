@@ -1,0 +1,3 @@
+# The job script runs inside kgp/dygiepp:<tag> on Python 3.8, so it is linted for 3.8.
+[tool.ruff]
+target-version = "py38"

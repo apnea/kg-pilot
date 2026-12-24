@@ -49,7 +49,7 @@ services-ps: ## Show the service containers
 images: ## Build the three images we own (GROBID is pulled, not built)
 	docker build -t $(CORENLP_IMAGE) images/corenlp
 	docker build -t $(GLINER_IMAGE) images/gliner
-	docker build -t $(DYGIEPP_IMAGE) images/dygiepp
+	docker build -t $(DYGIEPP_IMAGE) -f images/dygiepp/Dockerfile .
 
 warmup: ## Download model weights once into their volume
 	uv run kgp warmup
