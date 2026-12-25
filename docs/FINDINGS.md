@@ -68,26 +68,89 @@ approaches get their results almost for free.
 - Cost profile: 5-21 min per stack per ten papers, peak 4.5 GiB VRAM,
   CPU-only for two of three stacks.
 
-## Future work: hybrid LLM steps
+## Future work: layered follow-up
 
-Scoped to exactly the stages where the non-LLM approach failed. The
-extraction pipeline stays deterministic and LLM-free; the LLM touches only
-auxiliary steps, with token cost measured against the current zero-token
-baseline.
+The pilot failed at two layers, not everywhere: concept identity (mentions
+never merge into canonical nodes) and relation normalization (thousands of
+one-off OpenIE phrases). The follow-up is layered the same way: ontology and
+deterministic methods first, LLM assistance only for the measured residual.
+It also includes a research pass over the resource space the earlier rounds
+covered only partially.
 
-1. **Concept identity (highest leverage).** An LLM proposes canonical names
-   and merge decisions for the top-supported ambiguous entities
-   (~1,000 candidates); the human approves in bulk. Turns the bag of
-   surface variants into real cross-paper hubs.
-2. **Relation normalization.** An LLM maps the ~500 distinct raw OpenIE
-   phrases to the six schema labels in one batch pass, replacing the hand
-   rule table that currently covers 685 of 18,171 edges.
-3. **Schema induction (v2).** With a corrected gold in hand, an LLM proposes
-   the type and relation refinement (the deferred Concept/Parameter split)
-   - now measurable: does v2 improve strict matching over v1?
-4. **Guardrail.** Provenance for every LLM-assisted step is recorded
-   (prompt, model, cost), and extraction results remain reproducible from
-   the cached stage outputs alone.
+### 1. Entity linking and concept identity (the largest gap)
+
+Ontology first. Adopt a pre-existing ontology as the node vocabulary, the
+type inventory and the hierarchy source:
+
+- CSO (Computer Science Ontology, cso.kmi.open.ac.uk): ~20k research topics
+  with a broader/narrower hierarchy, API and SPARQL endpoint. Covers the
+  machine-learning side of the corpus (forecasting, LSTM, volatility
+  prediction) well.
+- Lexical-semantic and general families for what CSO misses: WordNet,
+  BabelNet, Wikidata, YAGO; UMLS if biomedical material appears.
+- Domain inventories already surveyed with usable types: MatScholar and MPTC
+  (materials science - the Condition-Unit precedent for settings), astroECR
+  Physical Properties, ClimateIE Variable, FiNER-139 quantity tags.
+  Recorded absence: no econophysics/permutation-entropy ontology was found.
+
+Deterministic linking chain, measured before any LLM is considered:
+
+1. Parenthetical-definition extraction ("permutation entropy (PE)") -
+   classic, high-precision.
+2. Normalized dictionary match against ontology preferred terms and
+   synonyms.
+3. Fuzzy match for misspellings (the corpus contains "pattern probabilties"
+   and "pysionet").
+4. Embedding similarity between mention and ontology class label (a
+   SBERT-class encoder, not a generative LLM).
+
+Report the unresolved residual per paper. An LLM is a fallback only for
+that residual, if it justifies its cost.
+
+Useful artifacts hidden inside implementations, some already in use, some
+to chase: DyGIE++ checkpoint vocabulary files (a machine-readable SciERC
+schema - extracted during the bench); the SciERC annotation guideline PDF;
+SciREX annotation guidelines inside the allenai/SciREX repository; CSO's
+Klink-2 ontology-learning implementation; MatScholar's type inventory and
+examples (ACS supplementary information, currently inaccessible); the
+Knowledgator HF model cards and label vocabularies; the WIESP2022-NER and
+DEAL datasets (CC-BY, HuggingFace) from astronomy IE.
+
+### 2. Relation normalization
+
+The rule table maps 685 of s2's 18,171 edges; the tail is thousands of
+one-off OpenIE phrases ("denotes", "serves as", "is measured by").
+Deterministic first: cluster the distinct raw phrases by embedding
+similarity, map each cluster representative once - by rule, then by an LLM
+batch if needed - and propagate the label to the whole cluster. Measure
+the phrases still unmapped after normalization; an LLM batch pass is
+justified only for that residual.
+
+### 3. Schema revision (v2)
+
+Decide on the corrected gold and the marking evidence: whether the
+Concept/Parameter split improves strict matching over
+OtherScientificTerm-as-catch-all; whether `compare` needs opening to
+Metric/Material endpoints (gold B's metric-vs-metric comparisons currently
+have no relation); whether evaluate-for's endpoint constraints are right.
+
+### 4. LLM-assisted steps and the guardrail
+
+Where the deterministic chain leaves a residual: the entity-linking cases,
+the cluster representatives no rule covers, and schema-induction proposals
+for v2. The guardrail stays: provenance (prompt, model, cost) recorded per
+step; extraction and caching stay deterministic and reproducible.
+
+### 5. Follow-up research
+
+- Ontologies for econophysics/quantitative finance: none found in the
+  earlier round; a targeted second pass over quantitative-finance and
+  digital-humanities vocabularies.
+- SciERC-style schema adaptations in other fields since 2018: the domain
+  survey answered the quantity-type question but not the full adaptation
+  landscape.
+- The lexical-semantic families beyond CSO: WordNet, BabelNet, Wikidata,
+  YAGO, UMLS.
 
 ## Post-experiment note: GLiFormer (2026-12-25)
 
