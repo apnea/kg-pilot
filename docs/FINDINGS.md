@@ -89,6 +89,29 @@ baseline.
    (prompt, model, cost), and extraction results remain reproducible from
    the cached stage outputs alone.
 
+## Post-experiment note: GLiFormer (2026-12-25)
+
+Read after the pilot closed (local PDF, `~/Documents/papers/gliformer.pdf`,
+23 pp., Stepanov et al., Knowledgator Engineering — the same vendor as the
+s1 stack). GLiFormer is a schema-conditioned encoder that unifies NER,
+relation extraction, classification and hierarchical record structuring in
+one model: runtime schema labels are matched against learned anchors, and
+structured records are assembled deterministically, without autoregressive
+generation. Base: 264M parameters (DeBERTa backbone, 100B-token continued
+pretraining); large: 575.6M. On the paper's own benchmarks, large scores
+91.10 F1 on a 500-example multilevel structuring test versus 91.96 for
+"GPT-5.6-luna"; base runs at 69 ms GPU / 547 ms CPU per example. Relation
+extraction stays the weaker area (base 18.94 / large 21.33 avg micro-F1 on
+four benchmarks, versus 22.1 for GPT-5-mini).
+
+Relevance to this pilot: a single-component successor to the s1 stack
+(replaces gliner-ner plus gliner-relex), and the hierarchical-records mode
+targets exactly the experiment-settings extraction that sentence-level
+triples could not represent. Not evaluated here: the paper benchmarks AI
+and news domains, not finance or econophysics; comparisons against GPT-5.6
+are vendor-run; no licence is stated in the paper. A GLiFormer stack is
+the natural first candidate for a v2 revision.
+
 ## Where everything is
 
 - Branch `scierc-schema` (pushed): pipeline, SciERC schema, harness,
