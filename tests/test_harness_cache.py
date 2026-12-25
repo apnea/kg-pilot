@@ -76,7 +76,7 @@ def test_harness_code_hash_covers_the_modules_not_the_evaluation(repo, tmp_path)
 
 
 def test_config_digest_covers_params_schema_and_named_files(repo):
-    schema = repo.path("schema", "schema_v1.json")
+    schema = repo.path("schema", "scierc.json")
     rules = repo.path("stacks", "openie", "relation_rules.csv")
     base = config_digest(repo, {"rules": "stacks/openie/relation_rules.csv"}, schema, {})
     assert base == config_digest(repo, {"rules": "stacks/openie/relation_rules.csv"}, schema, {})
@@ -156,7 +156,7 @@ def test_a_changed_parameter_misses_for_that_stage_only(fake_docker, docker, rep
 
 def test_a_changed_schema_misses_everywhere(fake_docker, docker, repo, lines):
     run(repo, docker, lines)
-    schema = repo.path("schema", "schema_v1.json")
+    schema = repo.path("schema", "scierc.json")
     schema.write_text(schema.read_text(encoding="utf-8") + "\n", encoding="utf-8")
     run(repo, docker, lines)
     assert [status for _, status, _ in statuses(repo)] == ["ok", "ok", "ok"]

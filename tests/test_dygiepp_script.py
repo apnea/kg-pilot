@@ -97,17 +97,19 @@ def test_every_checkpoint_label_has_an_entry(labels):
     # The schema labels the map aims at.
     assert set(labels["entities"].values()) == {
         "",
-        "Concept",
-        "Dataset",
+        "Material",
         "Method",
         "Metric",
+        "OtherScientificTerm",
         "Task",
     }
     assert predicates(labels["relations"]) == {
         "",
-        "compared-with",
-        "evaluated-on",
-        "measured-by",
+        "compare",
+        "evaluate-for",
+        "feature-of",
+        "hyponym-of",
+        "part-of",
         "used-for",
     }
 
@@ -136,7 +138,7 @@ def test_relation_entry_accepts_a_string_or_a_full_entry(extract, tmp_path):
 def test_mapped_label_follows_the_map_and_the_schema(extract, labels, schema):
     entities = labels["entities"]
 
-    assert extract.mapped_label("Material", entities, schema, "entities") == "Dataset"
+    assert extract.mapped_label("Material", entities, schema, "entities") == "Material"
     # Mapped to "" on purpose.
     assert extract.mapped_label("Generic", entities, schema, "entities") == ""
     # Not in the map at all.
@@ -150,16 +152,15 @@ def test_relation_direction_from_the_label_map(extract, labels, schema):
 
     # The model's order, and a label this schema has.
     assert extract.relation_direction(relations["USED-FOR"], "", schema) == ("used-for", False)
-    # Symmetric, so the order stays; this schema has no such label.
-    assert extract.relation_direction(relations["COMPARE"], "", schema) == ("", False)
-    assert extract.relation_direction(relations["COMPARE"], "", None) == ("compared-with", False)
-    # EVALUATE-FOR has the method second in SciERC, so the row is reversed.
+    # Symmetric, and the schema adopts SciERC's label.
+    assert extract.relation_direction(relations["COMPARE"], "", schema) == ("compare", False)
+    assert extract.relation_direction(relations["COMPARE"], "", None) == ("compare", False)
+    # EVALUATE-FOR maps plainly: no reversal in the adopted label map.
     evaluate = relations["EVALUATE-FOR"]
-    assert extract.relation_direction(evaluate, "Material", schema) == ("evaluated-on", True)
-    assert extract.relation_direction(evaluate, "", None) == ("evaluated-on", True)
-    # A metric in front makes it measured-by, which this schema does not have.
-    assert extract.relation_direction(evaluate, "Metric", schema) == ("", True)
-    assert extract.relation_direction(evaluate, "Metric", None) == ("measured-by", True)
+    assert extract.relation_direction(evaluate, "Material", schema) == ("evaluate-for", False)
+    assert extract.relation_direction(evaluate, "", None) == ("evaluate-for", False)
+    assert extract.relation_direction(evaluate, "Metric", schema) == ("evaluate-for", False)
+    assert extract.relation_direction(evaluate, "Metric", None) == ("evaluate-for", False)
     # A label the map does not know.
     assert extract.relation_direction(extract.EMPTY_RELATION, "Metric", None) == ("", False)
 
@@ -297,7 +298,7 @@ def fake_prediction(base):
                 ],
                 # An argument that is not a predicted entity: its type stays empty.
                 [base + 12, base + 12, base + 3, base + 3, "COMPARE", 1.5, 0.33],
-                # EVALUATE-FOR with a non-metric in front: reversed, evaluated-on.
+                # EVALUATE-FOR with a non-metric in front: plain, evaluate-for.
                 [
                     permutation_entropy[0],
                     permutation_entropy[1],
@@ -307,7 +308,7 @@ def fake_prediction(base):
                     1.0,
                     0.6,
                 ],
-                # EVALUATE-FOR with a metric in front: reversed, measured-by.
+                # EVALUATE-FOR with a metric in front: plain, evaluate-for.
                 [
                     m[0],
                     m[1],
@@ -368,14 +369,20 @@ def test_rows_from_prediction_pass_the_contract(extract, doc, schema, labels, pr
     assert all(list(row) == list(c.ROW_KEYS) for row in written)
     assert written == rows
 
-    entropy, dimension, m, used_for, compare, evaluated, measured = rows
+    entropy, dimension, m, used_for, compare, evaluated, _measured = rows
 
-    assert (entropy["subject"], entropy["subject_type"]) == ("permutation entropy", "Concept")
+    assert (entropy["subject"], entropy["subject_type"]) == (
+        "permutation entropy",
+        "OtherScientificTerm",
+    )
     assert (entropy["subject_start"], entropy["subject_end"]) == (27, 46)
     assert entropy["sent_id"] == "standin_00-S0005"
     assert entropy["paper_id"] == "standin_00"
     assert entropy["score"] == pytest.approx(0.71)
-    assert (dimension["subject"], dimension["subject_type"]) == ("embedding dimension", "Concept")
+    assert (dimension["subject"], dimension["subject_type"]) == (
+        "embedding dimension",
+        "OtherScientificTerm",
+    )
     assert (m["subject"], m["subject_type"], m["score"]) == ("m", "Metric", pytest.approx(0.9))
 
     # USED-FOR keeps the order of the model.
@@ -383,7 +390,10 @@ def test_rows_from_prediction_pass_the_contract(extract, doc, schema, labels, pr
         "embedding dimension",
         "permutation entropy",
     )
-    assert (used_for["subject_type"], used_for["object_type"]) == ("Concept", "Concept")
+    assert (used_for["subject_type"], used_for["object_type"]) == (
+        "OtherScientificTerm",
+        "OtherScientificTerm",
+    )
     assert (used_for["predicate"], used_for["raw_predicate"]) == ("used-for", "USED-FOR")
     assert (used_for["subject_start"], used_for["subject_end"]) == (52, 71)
     assert (used_for["object_start"], used_for["object_end"]) == (27, 46)
@@ -394,44 +404,38 @@ def test_rows_from_prediction_pass_the_contract(extract, doc, schema, labels, pr
     # COMPARE maps to a label this schema does not have: predicate left empty,
     # and the order is the model's.
     assert (compare["subject"], compare["object"]) == ("tau.", "introduced")
-    assert (compare["predicate"], compare["raw_predicate"]) == ("", "COMPARE")
+    assert (compare["predicate"], compare["raw_predicate"]) == ("compare", "COMPARE")
     assert (compare["subject_type"], compare["object_type"]) == ("", "")
 
-    # EVALUATE-FOR is reversed: what the model put first becomes the object.
+    # EVALUATE-FOR keeps the model's order: the first span is the subject.
     assert (evaluated["subject"], evaluated["predicate"]) == (
-        "embedding dimension",
-        "evaluated-on",
+        "permutation entropy",
+        "evaluate-for",
     )
     assert (evaluated["object"], evaluated["raw_predicate"]) == (
-        "permutation entropy",
+        "embedding dimension",
         "EVALUATE-FOR",
     )
-    assert (evaluated["subject_start"], evaluated["object_start"]) == (52, 27)
-
-    # With a metric in front the predicate is measured-by, which this schema
-    # lacks, so it is left empty. The row is still reversed.
-    assert (measured["subject"], measured["object"]) == ("embedding dimension", "m")
-    assert (measured["predicate"], measured["raw_predicate"]) == ("", "EVALUATE-FOR")
-    assert (measured["subject_type"], measured["object_type"]) == ("Concept", "Metric")
+    assert (evaluated["subject_start"], evaluated["object_start"]) == (27, 52)
+    assert (evaluated["subject_type"], evaluated["object_type"]) == (
+        "OtherScientificTerm",
+        "OtherScientificTerm",
+    )
 
 
-def test_measured_by_appears_when_the_schema_has_it(extract, doc, labels, predicted, schema):
+def test_evaluate_for_keeps_the_model_order_with_a_metric_first(
+    extract, doc, labels, predicted, schema
+):
     sents, prediction = predicted
-    wider = c.Schema(
-        "wider",
-        schema.entities,
-        {**schema.relations, "measured-by": {"description": "A method is scored by a metric."}},
+    rows = extract.rows_from_prediction(prediction, sents, labels, schema, doc["paper_id"])
+    metric_first = next(
+        row for row in rows if row["raw_predicate"] == "EVALUATE-FOR" and row["subject"] == "m"
     )
-    rows = extract.rows_from_prediction(prediction, sents, labels, wider, doc["paper_id"])
-    measured = [
-        row for row in rows if row["raw_predicate"] == "EVALUATE-FOR" and row["object"] == "m"
-    ]
-    assert len(measured) == 1
-    assert (measured[0]["subject"], measured[0]["predicate"]) == (
-        "embedding dimension",
-        "measured-by",
-    )
-    assert c.validate_rows(rows, c.sentence_index(doc), wider) == []
+    # No reversal, no measured-by special case: the adopted label map maps
+    # EVALUATE-FOR plainly, and the model's first span stays the subject.
+    assert (metric_first["subject"], metric_first["object"]) == ("m", "embedding dimension")
+    assert metric_first["predicate"] == "evaluate-for"
+    assert c.validate_rows(rows, c.sentence_index(doc), schema) == []
 
 
 def test_no_prediction_gives_no_rows_and_that_is_valid(extract, doc, schema, labels):

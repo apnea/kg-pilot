@@ -177,15 +177,18 @@ S1 is the modern all-Python bet. S2 is schema-free and rule-based. S3 is a
 trained scientific relation model, right genre but out of field, and
 install-hostile.
 
-## Schema v1
+## Schema
 
-Fixed in `schema/schema_v1.json` on 2026-12-24, adapted to the field, capped
-so it stays annotatable.
+Adopted wholesale on 2026-12-25, after the schema-lineage research round:
+SciERC's annotation inventory, definitions verbatim from its official
+guideline (`schema/scierc.json`). The earlier draft's Concept/Parameter/
+Domain refinement is deferred to a post-experiment schema revision, to be
+decided on the marking evidence.
 
-- Entities (8): Method, Task, Dataset, Metric, Software, Concept (e.g.
-  "permutation entropy", "ordinal pattern"), Parameter, Domain.
-- Relations (8): used-for, evaluated-on, measured-by, compared-with,
-  variant-of, parameter-of, applied-to, uses.
+- Entities (5): Task, Method, Metric, Material, OtherScientificTerm.
+- Relations (6): used-for, evaluate-for, compare, hyponym-of, part-of,
+  feature-of. SciERC's Conjunction (coordination, not a claim) and the
+  Generic placeholder class are excluded.
 
 `uses` replaced the draft's `proposes`. Proposing needs a Paper entity that
 nobody wants to mark. "A method uses a concept, method, metric, dataset or

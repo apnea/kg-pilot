@@ -33,7 +33,7 @@ EXPERIMENTS = {
     "s1": """
 experiment: s1
 title: "GLiNER stack: coreferee + GLiNER NER + gliner-relex"
-schema: schema/schema_v1.json
+schema: schema/scierc.json
 coref: coreferee
 ner:
   component: gliner-ner
@@ -47,7 +47,7 @@ cleanup:
     "s2": """
 experiment: s2
 title: "OpenIE stack"
-schema: schema/schema_v1.json
+schema: schema/scierc.json
 coref: null
 ner:
   component: gliner-ner
@@ -62,7 +62,7 @@ cleanup:
     "s3": """
 experiment: s3
 title: "DyGIE++ stack"
-schema: schema/schema_v1.json
+schema: schema/scierc.json
 coref: null
 ner: dygiepp
 rel: dygiepp
@@ -102,10 +102,10 @@ def repo(tmp_path: Path) -> Repo:
         path = tmp_path / "experiments" / f"{name}.yaml"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text.strip("\n"), encoding="utf-8")
-    schema_source = REPO_ROOT / "schema" / "schema_v1.json"
+    schema_source = REPO_ROOT / "schema" / "scierc.json"
     _copy(
         schema_source if schema_source.is_file() else FIXTURES / "schema_min.json",
-        tmp_path / "schema" / "schema_v1.json",
+        tmp_path / "schema" / "scierc.json",
     )
     aliases_source = REPO_ROOT / "schema" / "aliases.csv"
     _copy(

@@ -225,7 +225,7 @@ def test_system_relation_endpoints_are_the_graph_mentions(tmp_path, capsys):
         [("p", "p-S0001", "Permutation entropy", "Concept", "used-for", "forecasting", "Task")],
         paper_id="p",
     )
-    schema = c.load_schema(str(tmp_path / "schema" / "schema_v1.json"))
+    schema = c.load_schema(str(tmp_path / "schema" / "scierc.json"))
     rows = fx.assertion_rows(doc, schema, "e1", [], [])
     rows.append(
         c.relation(
@@ -450,7 +450,7 @@ def reference_case(root, resolved: bool) -> Path:
         ],
         paper_id="ref",
     )
-    schema = c.load_schema(str(root / "schema" / "schema_v1.json"))
+    schema = c.load_schema(str(root / "schema" / "scierc.json"))
     antecedent = "Panoradio data set" if resolved else ""
     at = EXAMPLE_6.index("this dataset")
     rows = [
@@ -531,7 +531,7 @@ def test_a_reference_is_never_ambiguous_and_is_counted(tmp_path, capsys):
         ],
         paper_id="ref",
     )
-    schema = c.load_schema(str(root / "schema" / "schema_v1.json"))
+    schema = c.load_schema(str(root / "schema" / "scierc.json"))
     rows = fx.assertion_rows(doc, schema, "e1", [], [])
     fx.write_assertions(root, "e1", rows)
     fx.run_cli(["score", "--exp", "e1"], root, capsys)

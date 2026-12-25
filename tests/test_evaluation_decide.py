@@ -373,7 +373,7 @@ def harness_report(records: list[dict]) -> dict:
     return {
         "experiment": "s1",
         "title": "t",
-        "schema": "schema/schema_v1.json",
+        "schema": "schema/scierc.json",
         "aliases": "schema/aliases.csv",
         "stages": ["coreferee", "gliner-ner"],
         "gpus": None,

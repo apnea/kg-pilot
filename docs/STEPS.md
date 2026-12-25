@@ -213,13 +213,17 @@ or `~/`. Paths marked *gitignored* exist on disk only.
 - **Goal:** eight entity types, eight relations, and a guide a human can
   mark from without asking questions.
 - **Done:** 2026-12-24, commits `48eb6cd` (schema and aliases) and
-  `538654b` (the guide).
+  `538654b` (the guide). **Revised 2026-12-25:** the schema was replaced by
+  SciERC's inventory adopted wholesale (`schema/scierc.json`) after the
+  schema-lineage research round (lessons L002); the pilot's earlier
+  Concept/Parameter/Domain refinement is deferred to a post-experiment
+  schema revision, with the marking evidence as its input.
 - **Artifacts:**
-  - `schema/schema_v1.json` — entities Method, Task, Dataset, Metric,
-    Software, Concept, Parameter, Domain; relations used-for, evaluated-on,
-    measured-by, compared-with, variant-of, parameter-of, applied-to, uses.
-    The plan's draft `proposes` was replaced by `uses` in A9 (proposing
-    needs a Paper entity nobody wants to mark);
+  - `schema/scierc.json` — five SciERC entity types (Task, Method, Metric,
+    Material, OtherScientificTerm), six relations (used-for, evaluate-for,
+    compare, hyponym-of, part-of, feature-of), definitions verbatim from
+    SciERC's official annotation guideline, and a `sanity` block mapping
+    the evaluation roles;
   - `schema/aliases.csv` — the seed alias table (10 rows);
   - `schema/guidelines.md` — the one-page marking guide: eight rules, the
     type and relation tables with direction, ten worked examples quoted

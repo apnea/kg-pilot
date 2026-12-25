@@ -29,7 +29,7 @@ WORDS = [
     "on", "sunspot", "counts", ".",
 ]  # fmt: skip
 RULES = RuleTable.from_csv(REPO_ROOT / "stacks" / "openie" / "relation_rules.csv")
-SCHEMA = kc.load_schema(str(REPO_ROOT / "schema" / "schema_v1.json"))
+SCHEMA = kc.load_schema(str(REPO_ROOT / "schema" / "scierc.json"))
 READY = "http://localhost:9000/ready"
 ASK = "http://localhost:9000/"
 
@@ -158,7 +158,7 @@ def test_rows_for_one_sentence():
     assert counts == {"triples": 4, "mapped": 2, "unmapped": 1, "dropped": 1}
     by_relation = {row["raw_predicate"]: row for row in rows}
     evaluated = by_relation["was evaluated on"]
-    assert evaluated["predicate"] == "evaluated-on"
+    assert evaluated["predicate"] == "evaluate-for"
     assert evaluated["object"] == "noisy sinusoids"
     assert (evaluated["object_start"], evaluated["object_end"]) == (38, 53)
     assert "was" not in by_relation  # (It; was; evaluated on maps ...) is not a relation
@@ -308,10 +308,10 @@ def test_extract_sends_one_in_scope_sentence_per_request(repo, doc):
     assert sorted(bodies) == sorted(text.encode("utf-8") for text in in_scope)
     assert len(bodies) == 6  # not the title, the heading, the caption or the reference
     assert [row["sent_id"] for row in rows] == [SENT_ID]
-    assert rows[0]["predicate"] == "evaluated-on" and rows[0]["object"] == "logistic maps"
+    assert rows[0]["predicate"] == "evaluate-for" and rows[0]["object"] == "logistic maps"
     assert rows[0]["object_type"] == ""
     assert stats["sentences"] == 6 and stats["rows"] == 1 and stats["mapped"] == 1
-    assert stats["by_label"] == {"evaluated-on": 1}
+    assert stats["by_label"] == {"evaluate-for": 1}
     assert stats["rules"] == "stacks/openie/relation_rules.csv"
     assert kc.validate_rows(rows, kc.sentence_index(doc), SCHEMA) == []
 
@@ -328,12 +328,12 @@ def test_extract_types_arguments_from_the_upstream_ner_rows(repo, doc):
 
 def test_extract_honours_the_rules_and_workers_parameters(repo, doc, tmp_path):
     rules = tmp_path / "rules.csv"
-    rules.write_text("pattern,label\n.*,compared-with\n", encoding="utf-8")
+    rules.write_text("pattern,label\n.*,compare\n", encoding="utf-8")
     with responses.RequestsMock(assert_all_requests_are_fired=False) as mock:
         corenlp(mock, answering)
         params = {"rules": str(rules), "workers": 2}
         rows, stats = openie.extract(repo, doc, {}, params, SCHEMA, CoreNlpClient())
-    assert rows[0]["predicate"] == "compared-with" and stats["workers"] == 2
+    assert rows[0]["predicate"] == "compare" and stats["workers"] == 2
 
 
 def test_extract_counts_dropped_next_to_mapped_and_unmapped(repo, doc):
@@ -386,7 +386,7 @@ def test_extract_counts_dropped_next_to_mapped_and_unmapped(repo, doc):
         rows, stats = openie.extract(repo, doc, {}, {}, SCHEMA, CoreNlpClient())
     assert len(asked) == 6
     assert (stats["triples"], stats["mapped"], stats["unmapped"], stats["dropped"]) == (13, 1, 6, 6)
-    assert stats["rows"] == 7 and stats["by_label"] == {"evaluated-on": 1}
+    assert stats["rows"] == 7 and stats["by_label"] == {"evaluate-for": 1}
     assert stats["unmapped_phrases"] == [["shows", 6]]
     assert all(row["raw_predicate"] != "is" for row in rows)
     assert kc.validate_rows(rows, kc.sentence_index(doc), SCHEMA) == []
@@ -447,15 +447,14 @@ def test_extract_reports_an_unreachable_service(repo, doc, monkeypatch):
 # -- the rule table ----------------------------------------------------------------------
 
 EXAMPLES = {
-    "measured-by": ["was measured by", "is evaluated using", "is scored with", "be measure by"],
-    "evaluated-on": [
+    "evaluate-for": [
         "was evaluated on",
         "is tested on",
         "was validated on",
         "benchmarked against",
         "be evaluate on",
     ],
-    "compared-with": [
+    "compare": [
         "was compared with",
         "compared to",
         "is compared against",
@@ -465,18 +464,31 @@ EXAMPLES = {
         "underperformed",
         "contrasts with",
     ],
-    "variant-of": [
+    "hyponym-of": [
         "is a variant of",
         "is an extension of",
         "is a generalized version of",
-        "is based on",
-        "was derived from",
         "extends",
     ],
-    "parameter-of": ["is a parameter of", "the settings of", "parameterizes"],
-    "applied-to": ["is applied to", "applied in", "was used in"],
-    "used-for": ["is used for", "was used to", "is designed for", "be use for", "is meant to"],
-    "uses": ["is implemented in", "was written in", "uses", "employs", "utilized", "relies on"],
+    "part-of": ["is a part of", "is a component of", "are members of"],
+    "feature-of": ["is a feature of", "is a characteristic of", "is a property of"],
+    "used-for": [
+        "is based on",
+        "was derived from",
+        "built upon",
+        "is applied to",
+        "applied in",
+        "was used in",
+        "is used for",
+        "was used to",
+        "be use for",
+        "is implemented in",
+        "was written in",
+        "uses",
+        "employs",
+        "utilized",
+        "relies on",
+    ],
 }
 #: A bare copula, with at most one function word after it, states no relation.
 DROPPED = [
@@ -509,9 +521,17 @@ KEPT_UNMAPPED = [
     "has three parameters",
     "is a measure of",
     "was introduced in",
-    "was proposed by",  # no rule for the plan's `proposes`: schema v1 replaced it
+    "was proposed by",
     "proposed",
     "we introduce",
+    "was measured by",
+    "is scored with",
+    "be measure by",
+    "is designed for",
+    "is meant to",
+    "is a parameter of",
+    "the settings of",
+    "parameterizes",
     "depends on",
     "is controlled by",
     "with",

@@ -63,8 +63,7 @@ def test_a_clean_run_writes_the_stored_forms(fake_docker, docker, repo, lines):
     assert {row["paper_id"] for row in rows} == {"standin_00"}
     assert kc.validate_rows(rows, None, None, require_stack=True) == []
     assert (
-        kc.validate_rows(rows, None, kc.load_schema(str(repo.path("schema", "schema_v1.json"))))
-        == []
+        kc.validate_rows(rows, None, kc.load_schema(str(repo.path("schema", "scierc.json")))) == []
     )
     relation = next(
         row for row in rows if row["record_type"] == "relation" and row["score"] is not None
@@ -340,32 +339,34 @@ def test_a_down_service_is_a_recorded_failure(fake_docker, docker, repo, lines, 
 
 def test_type_expectation_breaks_are_counted_not_dropped(fake_docker, docker, repo, lines):
     rows = fixture_rows_for("standin_00", ("relation",), "gliner-relex")
-    evaluated = next(row for row in rows if row["predicate"] == "evaluated-on")
-    evaluated["subject_type"] = "Dataset"  # evaluated-on wants a Concept or a Method as subject
+    evaluated = next(row for row in rows if row["predicate"] == "evaluate-for")
+    evaluated["subject_type"] = (
+        "Material"  # evaluate-for wants a Method or an OtherScientificTerm as subject
+    )
     fake_docker.behaviour["/work/rel.py"] = lambda mounts, out: (
         write_rows(out / "assertions.jsonl", rows) or subprocess.CompletedProcess(["docker"], 0)
     )
     assert run(repo, "s1", docker, lines) == 0
     mismatches = report_of(repo)["type_mismatches"]
-    assert mismatches["total"] == 1 and mismatches["by_relation"] == {"evaluated-on": 1}
+    assert mismatches["total"] == 1 and mismatches["by_relation"] == {"evaluate-for": 1}
     assert mismatches["examples"][0]["sent_id"] == "standin_00-S0007"
     assert len(read_rows(repo.out_dir("s1") / ASSERTIONS)) == 7
     assert any("break a label's expected types" in line for line in lines)
 
 
 def test_type_mismatches_on_plain_rows():
-    schema = kc.load_schema(str(Path(__file__).resolve().parents[1] / "schema" / "schema_v1.json"))
+    schema = kc.load_schema(str(Path(__file__).resolve().parents[1] / "schema" / "scierc.json"))
     rows = [
-        kc.relation("p", "p-S0001", "t", "PE", "data", predicate="evaluated-on", raw_predicate="x"),
+        kc.relation("p", "p-S0001", "t", "PE", "data", predicate="evaluate-for", raw_predicate="x"),
         kc.relation(
             "p",
             "p-S0002",
             "t",
             "PE",
             "data",
-            predicate="evaluated-on",
+            predicate="evaluate-for",
             raw_predicate="x",
-            subject_type="Dataset",
+            subject_type="Material",
         ),
         kc.relation(
             "p",
@@ -373,9 +374,9 @@ def test_type_mismatches_on_plain_rows():
             "t",
             "m",
             "PE",
-            predicate="parameter-of",
+            predicate="feature-of",
             raw_predicate="x",
-            subject_type="Parameter",
+            subject_type="OtherScientificTerm",
         ),
         kc.relation(
             "p",
@@ -383,17 +384,17 @@ def test_type_mismatches_on_plain_rows():
             "t",
             "PE",
             "m",
-            predicate="parameter-of",
+            predicate="feature-of",
             raw_predicate="x",
             subject_type="Method",
         ),
         kc.relation("p", "p-S0005", "t", "PE", "m", predicate="", raw_predicate="has"),
-        kc.entity("p", "p-S0006", "t", "PE", "Dataset"),
+        kc.entity("p", "p-S0006", "t", "PE", "Material"),
     ]
     found = type_mismatches(rows, schema)
-    assert found["total"] == 2 and found["by_relation"] == {"evaluated-on": 1, "parameter-of": 1}
+    assert found["total"] == 2 and found["by_relation"] == {"evaluate-for": 1, "feature-of": 1}
     assert [example["sent_id"] for example in found["examples"]] == ["p-S0002", "p-S0004"]
-    assert "subject_type 'Dataset'" in found["examples"][0]["problem"]
+    assert "subject_type 'Material'" in found["examples"][0]["problem"]
 
 
 def test_papers_runs_a_subset(fake_docker, docker, repo, lines):

@@ -1,6 +1,6 @@
 pattern,label
-# OpenIE relation phrase -> schema label. First match wins. A pattern is a
-# case-insensitive regular expression, searched in kgp_contract.normalize(phrase).
+# OpenIE relation phrase -> SciERC schema label. First match wins. A pattern is
+# a case-insensitive regular expression, searched in kgp_contract.normalize(phrase).
 # CoreNLP 4.6.0 returns the words as they stand ("was evaluated on"); patterns
 # also match lemma forms ("be evaluate on") should a server send those.
 # A label the schema lacks is counted and left empty at row time.
@@ -10,19 +10,26 @@ pattern,label
 # schema; left in, each one became a raw/ edge and a row to grade by hand (on
 # paper 2312.00964v3: 400 of the 1,621 triples). Drop rules come first.
 ^(?:be|is|are|was|were|been|being|has|have|had|do|does|did)(?: (?:a|an|the|in|of|on|to|by|with|for|as|at|from|and|or|not|also))?$,drop
-\b(?:measur\w*|quantif\w*|assess\w*|evaluat\w*|score\w*|gaug\w*) (?:by|with|using|via|through|in terms of)\b,measured-by
-\b(?:evaluat\w*|test\w*|validat\w*|benchmark\w*|experiment\w*) (?:on|upon|against)\b,evaluated-on
-\bcompar\w* (?:with|to|against)\b,compared-with
-\bversus\b|\bvs\b,compared-with
-\b(?:outperform\w*|underperform\w*|surpass\w*)\b,compared-with
-\bcontrast\w* (?:with|to)\b,compared-with
-\b(?:variant|version|extension|generalization|generalisation|modification|adaption|adaptation|special case) of\b,variant-of
-\b(?:based|built|derived) (?:on|from)\b,variant-of
-\bextends\b,variant-of
-\b(?:parameter|setting|hyperparameter)s? of\b,parameter-of
-\bparameteri[sz]\w*\b,parameter-of
-\bappl(?:y|ies|ied|ying) (?:to|in|on)\b,applied-to
-\bus\w* in\b,applied-to
-\b(?:us\w*|employ\w*|utili[sz]\w*|design\w*|intend\w*|meant) (?:for|to)\b,used-for
-\b(?:implemented|written|coded|programmed) in\b,uses
-\b(?:uses?|employs?|utili[sz]\w*|relies on)\b,uses
+# SciERC's Evaluate-for: "A is evaluated for B" - a reported result on a task,
+# setting or dataset.
+\b(?:evaluat\w*|test\w*|validat\w*|benchmark\w*) (?:on|upon|against|for)\b,evaluate-for
+# SciERC's Compare.
+\bcompar\w* (?:with|to|against)\b,compare
+\bversus\b|\bvs\.?\b,compare
+\b(?:outperform\w*|underperform\w*|surpass\w*)\b,compare
+\bcontrast\w* (?:with|to)\b,compare
+# SciERC's Hyponym-of: subtype, instance, example.
+\b(?:variant|version|extension|generalization|generalisation|modification|special case) of\b,hyponym-of
+\b(?:type|kind|class|form|example|instance) of\b,hyponym-of
+\bextends\b,hyponym-of
+# SciERC's Part-of and Feature-of ("B is a feature of A, B is under A domain").
+\bpart of\b|\bcomponent of\b|\bmembers? of\b,part-of
+\bfeature of\b|\bcharacteristic of\b|\bproperty of\b,feature-of
+# SciERC's Used-for covers "A is trained on B, A is based on B, B exploits A".
+\b(?:based|built|derived) (?:on|from|upon)\b,used-for
+\b(?:train\w*|fit\w*) (?:on|upon|with)\b,used-for
+\bappl\w* (?:to|in|on)\b,used-for
+\b(?:us\w*|employ\w*|utili[sz]\w*) (?:for|in|on|to)\b,used-for
+\buse[sd]?\b|\busing\b|\bemploy\w*\b|\butili[sz]\w*\b,used-for
+\b(?:implement\w*|written|coded) in\b,used-for
+\brel(?:y|ies|ied|ying) on\b,used-for

@@ -65,7 +65,7 @@ class Repo:
     def default_schema_path(self) -> Path:
         """The schema the experiments share. ``experiments/<exp>.yaml`` names
         it; when every experiment names the same file, that file is used.
-        Without experiments the plan's ``schema/schema_v1.json`` is the
+        Without experiments the plan's ``schema/scierc.json`` is the
         answer. ``experiments/stack_health.yaml`` is not an experiment.
 
         Experiments that name different schema files leave no single schema
@@ -87,7 +87,7 @@ class Repo:
                 + ", ".join(named)
                 + "); pass --schema",
             )
-        return self.path("schema", "schema_v1.json")
+        return self.path("schema", "scierc.json")
 
     def resolve(self, value: str) -> Path:
         """A path from a YAML file: relative to the root unless absolute."""

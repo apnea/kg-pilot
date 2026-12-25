@@ -1,29 +1,20 @@
 {
-  "_about": "SciERC model labels mapped to schema labels for the dygiepp component. The keys are exactly the labels in the checkpoint's vocabulary (vocabulary/scierc__ner_labels.txt and scierc__relation_labels.txt of https://s3-us-west-2.amazonaws.com/ai2-s2-research/dygiepp/master/scierc.tar.gz). A model label that is missing here, or mapped to \"\", leaves the schema field of its row empty; raw_predicate always keeps the model's own label. A mapped label that the given schema file does not know is left empty too.",
-  "_relations": "The model reports a relation as: first span, label, second span. That is the order of the SciERC annotations (the brat Arg1, then Arg2; checked on the gold fixture document CVPR_2003_18 in the dygiepp repository). An entry that is a string keeps that order: first span is the subject. An entry that is an object has \"predicate\" (the schema label), \"reverse\" (true swaps subject and object) and \"by_first_label\" (a predicate to use instead when the first span is a predicted entity with that SciERC label).",
-  "_EVALUATE-FOR": "In the SciERC annotations the first span is the evaluation setting and the second is what gets evaluated: 'accuracy' [Metric] EVALUATE-FOR 'parser' [Method]; 'live closed captions' [Material] EVALUATE-FOR 'system' (read in sciERC_raw.tar.gz, 500 annotated abstracts). So the row is reversed: the method becomes the subject. When the first span is a Metric, the schema relation is measured-by rather than evaluated-on.",
-  "_unused": "HYPONYM-OF ('first is a type of second'), FEATURE-OF ('first is a feature of second') and PART-OF ('first is a part of second') have no clear counterpart in the schema; COMPARE is symmetric; CONJUNCTION is coordination, not a claim.",
+  "_about": "SciERC model labels mapped to the pilot schema for the dygiepp component. The pilot schema IS the SciERC inventory (schema/scierc.json), so the map is near-identity; it exists so that extract.py has one mapping shape for every stack. The keys are exactly the labels in the checkpoint's vocabulary (vocabulary/scierc__ner_labels.txt and scierc__relation_labels.txt of https://s3-us-west-2.amazonaws.com/ai2-s2-research/dygiepp/master/scierc.tar.gz). A model label that is missing here, or mapped to \"\", leaves the schema field of its row empty; raw_predicate always keeps the model's own label. The pilot schema drops SciERC's Generic placeholder and does not carry Conjunction (coordination is not a claim), so both map to \"\".",
   "entities": {
     "Task": "Task",
     "Method": "Method",
     "Metric": "Metric",
-    "Material": "Dataset",
-    "OtherScientificTerm": "Concept",
+    "Material": "Material",
+    "OtherScientificTerm": "OtherScientificTerm",
     "Generic": ""
   },
   "relations": {
     "USED-FOR": "used-for",
-    "EVALUATE-FOR": {
-      "predicate": "evaluated-on",
-      "reverse": true,
-      "by_first_label": {
-        "Metric": "measured-by"
-      }
-    },
-    "COMPARE": "compared-with",
-    "HYPONYM-OF": "",
-    "FEATURE-OF": "",
-    "PART-OF": "",
+    "EVALUATE-FOR": "evaluate-for",
+    "COMPARE": "compare",
+    "HYPONYM-OF": "hyponym-of",
+    "PART-OF": "part-of",
+    "FEATURE-OF": "feature-of",
     "CONJUNCTION": ""
   }
 }

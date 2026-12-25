@@ -170,16 +170,16 @@ def test_resolve_argument_by_offsets_then_containment(common):
 
 def test_type_from_entities_prefers_the_exact_span(common):
     rows = [
-        {"subject_start": 0, "subject_end": 20, "subject_type": "Concept"},
+        {"subject_start": 0, "subject_end": 20, "subject_type": "OtherScientificTerm"},
         {"subject_start": 11, "subject_end": 20, "subject_type": "Metric"},
-        {"subject_start": None, "subject_end": None, "subject_type": "Dataset"},
+        {"subject_start": None, "subject_end": None, "subject_type": "Material"},
     ]
     by_sentence = {S2: rows}
     assert common.type_from_entities(by_sentence, S2, 11, 20) == "Metric"  # exact match wins
     assert (
         common.type_from_entities(by_sentence, S2, 12, 19) == "Metric"
     )  # narrower row on an equal overlap
-    assert common.type_from_entities(by_sentence, S2, 0, 15) == "Concept"
+    assert common.type_from_entities(by_sentence, S2, 0, 15) == "OtherScientificTerm"
     assert common.type_from_entities(by_sentence, S2, 30, 40) == ""
     assert common.type_from_entities(by_sentence, S3, 0, 20) == ""
 
@@ -262,14 +262,14 @@ def test_ner_rows_quote_the_sentence_and_pass_the_contract(ner, common, doc, sch
             "start": 0,
             "end": 20,
             "text": "ignored",  # never read: the row quotes the sentence
-            "label": "Concept",
+            "label": "OtherScientificTerm",
             "score": 0.91,
         },  # carries a trailing space
         {
             "start": patterns - 1,
             "end": patterns + 16,
             "text": "ignored",
-            "label": "Concept",
+            "label": "OtherScientificTerm",
             "score": 0.5,
         },  # carries a leading space
         {
@@ -283,7 +283,7 @@ def test_ner_rows_quote_the_sentence_and_pass_the_contract(ner, common, doc, sch
             "start": len(sentence) - 1,
             "end": len(sentence),
             "text": "ignored",
-            "label": "Concept",
+            "label": "OtherScientificTerm",
             "score": 0.9,
         },  # the full stop alone
     ]
@@ -315,10 +315,10 @@ def test_rel_rows_resolve_pronouns_from_upstream_coref(rel, common, doc, schema,
     found = [[] for _ in sentences]
     found[index] = [
         relation(
-            (0, 2, "Concept"), (20, 34, "Dataset"), "evaluated-on", 0.84
+            (0, 2, "OtherScientificTerm"), (20, 34, "Material"), "evaluate-for", 0.84
         ),  # "logistic maps," trimmed
         relation(
-            (20, 33, "Dataset"), (48, 64, "Dataset"), "sounds like", 0.6
+            (20, 33, "Material"), (48, 64, "Material"), "sounds like", 0.6
         ),  # label outside the schema
     ]
     coref = common.index_coref(
@@ -337,9 +337,9 @@ def test_rel_rows_resolve_pronouns_from_upstream_coref(rel, common, doc, schema,
     assert len(rows) == 2
     first, second = rows
     assert (first["subject"], first["object"]) == ("It", "logistic maps")
-    assert (first["predicate"], first["raw_predicate"]) == ("evaluated-on", "evaluated-on")
+    assert (first["predicate"], first["raw_predicate"]) == ("evaluate-for", "evaluate-for")
     assert first["subject_resolved"] == "permutation entropy" and first["object_resolved"] == ""
-    assert (first["subject_type"], first["object_type"]) == ("Concept", "Dataset")
+    assert (first["subject_type"], first["object_type"]) == ("OtherScientificTerm", "Material")
     assert first["score"] == 0.84 and first["object_start"] == 20 and first["object_end"] == 33
     assert (second["predicate"], second["raw_predicate"]) == ("", "sounds like")
     assert (
@@ -352,32 +352,35 @@ def test_rel_types_fall_back_to_upstream_entities(rel, common, doc, schema, text
     index = [s["sent_id"] for s in sentences].index(S5)
     found = [[] for _ in sentences]
     # "embedding dimension" (52:71) typed "other" by the model; upstream ner types the exact span
-    found[index] = [relation((52, 71, "other"), (27, 46, "Concept"), "parameter-of")]
+    found[index] = [relation((52, 71, "other"), (27, 46, "OtherScientificTerm"), "feature-of")]
     ner_rows = {
         S5: [
             {
                 "record_type": "entity",
                 "subject_start": 52,
                 "subject_end": 71,
-                "subject_type": "Parameter",
+                "subject_type": "OtherScientificTerm",
             },
             {
                 "record_type": "entity",
                 "subject_start": 78,
                 "subject_end": 83,
-                "subject_type": "Parameter",
+                "subject_type": "OtherScientificTerm",
             },
         ]
     }
     rows = rel.rows_from_outputs("standin_00", sentences, found, schema, ner_rows, {}, False)
     assert c.validate_rows(rows, text, schema) == []
-    assert (rows[0]["subject_type"], rows[0]["object_type"]) == ("Parameter", "Concept")
+    assert (rows[0]["subject_type"], rows[0]["object_type"]) == (
+        "OtherScientificTerm",
+        "OtherScientificTerm",
+    )
     # `ner` mode: the type comes from the upstream row, whatever the model said
     rows = rel.rows_from_outputs(
         "standin_00",
         sentences,
         [
-            [relation((52, 71, "Method"), (78, 83, "Concept"), "parameter-of")]
+            [relation((52, 71, "Method"), (78, 83, "OtherScientificTerm"), "feature-of")]
             if i == index
             else []
             for i in range(len(sentences))
@@ -388,15 +391,22 @@ def test_rel_types_fall_back_to_upstream_entities(rel, common, doc, schema, text
         True,
     )
     assert c.validate_rows(rows, text, schema) == []
-    assert (rows[0]["subject_type"], rows[0]["object_type"]) == ("Parameter", "Parameter")
+    assert (rows[0]["subject_type"], rows[0]["object_type"]) == (
+        "OtherScientificTerm",
+        "OtherScientificTerm",
+    )
 
 
 def test_rel_upstream_spans_are_distinct_word_spans(rel, common, doc):
     sentences = common.in_scope_sentences(doc)
     ner_rows = {
         S5: [
-            {"subject_start": 52, "subject_end": 71, "subject_type": "Parameter"},
-            {"subject_start": 52, "subject_end": 71, "subject_type": "Concept"},  # same span twice
+            {"subject_start": 52, "subject_end": 71, "subject_type": "OtherScientificTerm"},
+            {
+                "subject_start": 52,
+                "subject_end": 71,
+                "subject_type": "OtherScientificTerm",
+            },  # same span twice
             {"subject_start": None, "subject_end": None, "subject_type": "Metric"},  # unusable
         ]
     }

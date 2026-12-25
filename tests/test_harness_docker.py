@@ -17,7 +17,7 @@ from kgp.errors import HarnessError
 
 MOUNTS = [
     Mount("/r/text/p.sentences.json", "/input/sentences.json"),
-    Mount("/r/schema/schema_v1.json", "/input/schema.json"),
+    Mount("/r/schema/scierc.json", "/input/schema.json"),
     Mount("/tmp/kgp-job-1/upstream", "/input/upstream"),
     Mount("/tmp/kgp-job-1/out", "/output", "rw"),
     Mount("/r/stacks/gliner", "/work"),

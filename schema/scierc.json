@@ -1,0 +1,52 @@
+{
+ "schema_id": "scierc",
+ "definitions_source": "SciERC annotation guideline, verbatim (http://nlp.cs.washington.edu/sciIE/annotation_guideline.pdf, accessed 2026-12-25; same definitions in paper Appendix A, arXiv 1808.09602). Generic is dropped: it is a placeholder class for pronouns and vague mentions, which this project's marking guide excludes. The paper's section 3 claims a seventh relation, Evaluate-for, that the guideline PDF does not define; its entry here is assembled from the paper's usage. Conjunction is excluded from the schema (coordination is not a claim); DyGIE++ conjunction rows stay unmapped.",
+ "entities": {
+  "Task": "Applications, problems to solve, systems to construct. E.g. information extraction, machine reading system, image segmentation, etc.",
+  "Method": "Methods, models, systems to use, or tools, components of a system, frameworks. E.g. language model, CORENLP, POS parser, kernel method, etc.",
+  "Metric": "Metrics, measures, or entities that can express quality of a system/method. E.g. F1, BLEU, Precision, Recall, ROC curve, mean reciprocal rank, mean-squared error, robustness, time complexity, etc.",
+  "Material": "Data, datasets, resources, Corpus, Knowledge base. E.g. image data, speech data, stereo images, bilingual dictionary, paraphrased questions, CoNLL, Panntreebank, WordNet, Wikipedia, etc.",
+  "OtherScientificTerm": "Phrases that are scientific terms but do not fall into any of the above classes. E.g. physical or geometric constraints, qualitative prior knowledge, discourse structure, syntactic rule, tree, node, tree kernel, features, noise, criteria."
+ },
+ "relations": {
+  "used-for": {
+   "description": "B is used for A, B models A, A is trained on B, B exploits A, A is based on B: the subject serves the object.",
+   "subject": [],
+   "object": []
+  },
+  "evaluate-for": {
+   "description": "The subject is evaluated for the object: a task it is applied to, a setting or dataset it is tested on. Assembled from the paper's section 3; the guideline PDF defines six relations and not this one.",
+   "subject": ["Method", "OtherScientificTerm"],
+   "object": ["Task", "Material"]
+  },
+  "compare": {
+   "description": "The two entities are compared. Symmetric: either direction carries the same claim.",
+   "subject": ["Method", "OtherScientificTerm"],
+   "object": ["Method", "OtherScientificTerm"]
+  },
+  "hyponym-of": {
+   "description": "The subject is a subtype, specific instance or example of the object.",
+   "subject": [],
+   "object": []
+  },
+  "part-of": {
+   "description": "The subject is a part or component of the object.",
+   "subject": [],
+   "object": []
+  },
+  "feature-of": {
+   "description": "The subject is a feature, property or characteristic of the object, including belonging to its domain ('B is under A domain').",
+   "subject": ["OtherScientificTerm"],
+   "object": []
+  }
+ },
+ "sanity": {
+  "method": "Method",
+  "concept": "OtherScientificTerm",
+  "dataset": "Material",
+  "metric": "Metric",
+  "evaluated_on": "evaluate-for",
+  "applied_to": "used-for",
+  "compared_with": "compare"
+ }
+}

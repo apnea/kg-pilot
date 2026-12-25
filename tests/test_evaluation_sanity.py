@@ -325,7 +325,7 @@ def test_a_renamed_label_is_a_flag_not_a_code_change(tmp_path, capsys):
 
 def test_a_schema_may_carry_the_roles_itself(tmp_path, capsys):
     root = build(tmp_path, "sentence-iri", dataset="Corpus")
-    path = root / "schema" / "schema_v1.json"
+    path = root / "schema" / "scierc.json"
     schema = json.loads(path.read_text())
     schema["sanity"] = {"dataset": "Corpus"}
     fx.write_json(path, schema)

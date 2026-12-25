@@ -1,7 +1,7 @@
 # S1: the modern all-Python stack.
 experiment: s1
 title: "GLiNER stack: coreferee + GLiNER NER + gliner-relex"
-schema: schema/schema_v1.json
+schema: schema/scierc.json
 coref: coreferee
 ner:
   component: gliner-ner

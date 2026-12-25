@@ -26,15 +26,24 @@ label inventory. The SciERC paper itself, its official annotation guidelines,
 and any derived or competing schemas were never consulted; the label
 adaptations (`uses`, `Domain`, `Parameter`, the Concept split) are unvalidated
 judgment. **Caught by:** user challenge of the marking guide's provenance.
-**Changed:** research round launched and completed 2026-12-25
+**Changed (round 1):** research round completed 2026-12-25
 (`notes/2026-12-25-scierc-schema-lineage-and-alternatives.md` in
 `~/src/research`): no schema in the SciERC lineage covers mathematical
 quantities or their settings as first-class types, so the eight-type
-structure stands; SciERC's official guideline PDF is fetchable and its
-definitions are quotable. Task, Method, Metric, Dataset and Software
-definitions adopted verbatim; Concept, Parameter and Domain kept
-corpus-specific with provenance recorded in `schema/schema_v1.json`. The
-user can veto before B3 marking.
+structure stood; SciERC's official guideline PDF is fetchable and its
+definitions quotable. Task, Method, Metric, Dataset and Software definitions
+adopted verbatim; Concept, Parameter and Domain kept corpus-specific.
+**Changed (round 2):** the user challenged the lineage search ("adaptations
+surely exist") - correct. Second note:
+`notes/2026-12-25-domain-adaptations-of-scholarly-entity-schemas.md`:
+quantity types with published definitions DO exist in field adaptations
+(astroECR Physical Properties, ClimateIE Variable, FIRE Quantity, FiNER-139,
+MuLMS Num/Unit/Value, MPTC Condition-Unit), but none types method settings as
+a first-class span entity. **Outcome:** the pilot schema was swapped
+wholesale to SciERC's inventory on branch `scierc-schema` (five types, six
+relations, guideline wording verbatim); the Concept/Parameter/Domain
+refinement is deferred to a post-experiment schema revision, to be decided on
+the marking evidence.
 
 ### L003 - The in-scope rule was wrong twice
 It dropped every section named "background" - in this field that is where the
@@ -134,3 +143,17 @@ GROBID's docs advertise GPU tags that Docker Hub does not list. CoreNLP's
 README says Python 3.7 for an install that no longer works.
 **Caught by:** the A3/A5 empirical checks and A2's doc pass.
 **Lesson:** pin what exists and verify defaults by observation, not by docs.
+
+### L016 - The schema path was hard-coded, and the rename was gratuitous
+Changing the schema's content required renaming the file
+(`schema_v1.json` -> `scierc.json`), and the rename rippled through
+`src/kgp/evaluation/paths.py`, three test files, two READMEs and the contract
+example - none of which derive the path from the experiment file.
+**Caught by:** the full-suite run after the swap and the user's review ("so
+many changes just because the schema changed, which is a couple of lines").
+**Changed:** paths and references updated (on `scierc-schema`).
+**Standing fix:** make the experiment file the single source of the schema
+path and derive every other reference from it; until then, prefer editing a
+schema file's contents over renaming it, and grep the whole tree for the old
+name before accepting a rename.
+

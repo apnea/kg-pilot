@@ -125,7 +125,7 @@ def test_the_first_four_columns_are_locked_and_the_drop_downs_come_from_the_sche
     validations = {
         str(rule.sqref).split(":")[0][0]: rule for rule in sheet.data_validations.dataValidation
     }
-    schema = c.load_schema(str(tmp_path / "schema" / "schema_v1.json"))
+    schema = c.load_schema(str(tmp_path / "schema" / "scierc.json"))
     assert set(validations) == {"F", "G", "I"}  # subject_type, relation, object_type
     assert validations["F"].formula1 == '"' + ",".join(schema.entity_labels) + '"'
     assert validations["I"].formula1 == validations["F"].formula1
@@ -431,9 +431,9 @@ def test_a_schema_break_is_a_warning_not_an_error(tmp_path, capsys):
 
 def test_the_schema_can_be_named(tmp_path, capsys):
     prepared(tmp_path)
-    (tmp_path / "schema" / "schema_v1.json").unlink()
+    (tmp_path / "schema" / "scierc.json").unlink()
     done = fx.run_cli(["scope", "--paper", "a"], tmp_path, capsys)
-    assert done.code == 3 and "schema/schema_v1.json" in done.err
+    assert done.code == 3 and "schema/scierc.json" in done.err
     other = tmp_path / "schema" / "small.json"
     small = {
         "schema_id": "small",

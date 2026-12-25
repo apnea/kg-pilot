@@ -21,7 +21,7 @@ COMMANDS = ["scope", "gold-import", "score", "stats", "sanity", "grading", "deci
 
 def test_scope(tmp_path, capsys):
     done = fx.run_cli(["scope", "--paper", "a"], tmp_path, capsys)
-    assert (done.code, "schema/schema_v1.json" in done.err) == (3, True)
+    assert (done.code, "schema/scierc.json" in done.err) == (3, True)
     fx.make_repo(tmp_path, ("e1",))
     done = fx.run_cli(["scope", "--paper", "a"], tmp_path, capsys)
     assert done.code == 3 and "missing input: text/a.sentences.json" in done.err
@@ -72,7 +72,7 @@ def test_score_names_each_missing_file_in_turn(tmp_path, capsys):
             (root / "gold" / "a.gold.csv", "gold/<paper_id>.gold.csv"),
             (root / "text" / "a.sentences.json", "text/a.sentences.json"),
             (root / "schema" / "aliases.csv", "schema/aliases.csv"),
-            (root / "schema" / "schema_v1.json", "schema/schema_v1.json"),
+            (root / "schema" / "scierc.json", "schema/scierc.json"),
         ],
         capsys,
     )
@@ -115,7 +115,7 @@ def test_stats_names_each_missing_file_in_turn(tmp_path, capsys):
             (root / "out" / "e1" / "triples.parquet", "out/e1/triples.parquet"),
             (root / "out" / "e1" / "assertions.parquet", "out/e1/assertions.parquet"),
             (root / "schema" / "aliases.csv", "schema/aliases.csv"),
-            (root / "schema" / "schema_v1.json", "schema/schema_v1.json"),
+            (root / "schema" / "scierc.json", "schema/scierc.json"),
         ],
         capsys,
     )
@@ -215,11 +215,11 @@ def test_a_broken_scores_file_exits_4(tmp_path, capsys):
 
 def test_a_directory_where_a_file_is_expected_exits_4(tmp_path, capsys):
     fx.make_repo(tmp_path, ("e1",))
-    schema = tmp_path / "schema" / "schema_v1.json"
+    schema = tmp_path / "schema" / "scierc.json"
     schema.unlink()
     schema.mkdir()  # the first file ``stats`` opens, in the wrong form
     done = fx.run_cli(["stats", "--exp", "e1"], tmp_path, capsys)
-    assert done.code == 4 and "schema/schema_v1.json: not a regular file" in done.err
+    assert done.code == 4 and "schema/scierc.json: not a regular file" in done.err
 
 
 @pytest.mark.parametrize("name", ["../elsewhere", "S1", "a/b", ""])

@@ -106,7 +106,9 @@ def test_assertion_fixture_is_valid(idx, schema):
 
 def _row(idx, **changes):
     start = idx["standin_00-S0005"].index("delay")
-    row = c.entity("standin_00", "standin_00-S0005", "t", "delay", "Parameter", start, start + 5)
+    row = c.entity(
+        "standin_00", "standin_00-S0005", "t", "delay", "OtherScientificTerm", start, start + 5
+    )
     row.update(changes)
     return row
 
@@ -123,7 +125,7 @@ def test_offset_mismatch_is_a_problem(idx, schema):
 
 
 def test_surface_text_must_be_in_the_sentence(idx, schema):
-    row = c.entity("standin_00", "standin_00-S0005", "t", "delay parameter", "Parameter")
+    row = c.entity("standin_00", "standin_00-S0005", "t", "delay parameter", "OtherScientificTerm")
     joined = " | ".join(c.validate_assertion(row, idx, schema))
     assert "'delay parameter' is not in the sentence" in joined
     assert c.validate_assertion(row, None, schema) == []  # no sentences, no check
@@ -210,7 +212,7 @@ def test_spans_go_together(idx, schema):
         "subject offsets must satisfy 0 <= start < end, got 80:74"
     ]
     with pytest.raises(ValueError):
-        c.entity("standin_00", "standin_00-S0005", "t", "delay", "Parameter", 74, None)
+        c.entity("standin_00", "standin_00-S0005", "t", "delay", "OtherScientificTerm", 74, None)
 
 
 def test_graph_mentions_prefer_the_resolved_one():
@@ -239,10 +241,8 @@ def test_read_write_roundtrip(idx, schema, tmp_path):
 def test_read_reports_bad_lines_and_caps_message(idx, schema, tmp_path):
     path = tmp_path / "bad.jsonl"
     good = json.dumps(_row(idx))
-    path.write_text(
-        "{not json}\n\n" + "\n".join([good.replace('"Parameter"', '"Gadget"')] * 30) + "\n",
-        encoding="utf-8",
-    )
+    bad_rows = [good.replace('"OtherScientificTerm"', '"Gadget"')] * 30
+    path.write_text("{not json}\n\n" + "\n".join(bad_rows) + "\n", encoding="utf-8")
     with pytest.raises(c.ContractError) as caught:
         c.read_assertions(str(path), idx, schema)
     message = str(caught.value)
@@ -313,7 +313,7 @@ def test_token_jaccard():
 
 
 def test_schema_fixture_loads(schema):
-    assert schema.entity_labels == ["Concept", "Dataset", "Method", "Metric", "Parameter", "Task"]
+    assert schema.entity_labels == ["Material", "Method", "Metric", "OtherScientificTerm", "Task"]
     assert schema.is_relation("used-for") and not schema.is_relation("used_for")
     assert not schema.is_entity("used-for")
 
@@ -382,7 +382,7 @@ def test_load_job_inputs_reads_roles(tmp_path):
 
 def test_finish_writes_and_summarises(tmp_path, capsys):
     args = _args(tmp_path)
-    rows = [c.entity("standin_00", "standin_00-S0005", "t", "delay", "Parameter")]
+    rows = [c.entity("standin_00", "standin_00-S0005", "t", "delay", "OtherScientificTerm")]
     c.finish(rows, args)
     assert "wrote 1 rows" in capsys.readouterr().err
     assert os.path.exists(args.output)

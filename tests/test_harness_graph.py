@@ -72,7 +72,7 @@ def test_entity_keys_follow_the_alias_table():
     table, by_key, keyless = build_entities(rows, ALIASES)
     assert keyless == 0
     entity = by_key["permutation entropy"]  # "PE" and "permutation entropy" are one entity
-    assert entity["type"] == "Concept"  # two typed rows say Concept, one says Method
+    assert entity["type"] == "OtherScientificTerm"  # two typed rows say OST, one says Method
     assert entity["display"] == "permutation entropy"  # what the alias table lists
     assert entity["n_rows"] == 4 and entity["paper_ids"] == [PAPER]
     assert entity["components"] == ["example", "gliner-ner"]
@@ -80,7 +80,7 @@ def test_entity_keys_follow_the_alias_table():
     assert (
         by_key["logistic maps"]["display"] == "logistic maps"
     )  # alias: logistic map -> logistic maps
-    assert by_key["embedding dimension"]["type"] == "Parameter"
+    assert by_key["embedding dimension"]["type"] == "OtherScientificTerm"
     assert table[0]["n_rows"] >= table[-1]["n_rows"]  # sorted by support
     assert "it" not in by_key  # "It" was resolved to "permutation entropy"
 
@@ -134,10 +134,10 @@ def test_triples_are_distinct_and_carry_their_provenance():
         relation(
             "PE",
             "sunspot counts",
-            "applied-to",
+            "used-for",
             "was applied to",
             7,
-            object_type="Dataset",
+            object_type="Material",
             score=0.7,
         )
     )
@@ -151,12 +151,12 @@ def test_triples_are_distinct_and_carry_their_provenance():
     triples = build_triples(groups, by_key, texts)
     keyed = {(t["subject_key"], t["predicate"], t["object_key"]): t for t in triples}
     assert set(keyed) == {
-        ("embedding dimension", "parameter-of", "permutation entropy"),
-        ("permutation entropy", "evaluated-on", "logistic maps"),
-        ("permutation entropy", "applied-to", "sunspot counts"),
+        ("embedding dimension", "feature-of", "permutation entropy"),
+        ("permutation entropy", "evaluate-for", "logistic maps"),
+        ("permutation entropy", "used-for", "sunspot counts"),
         ("forecast error", "raw/dropped-by", "eight percent"),
     }
-    evaluated = keyed[("permutation entropy", "evaluated-on", "logistic maps")]
+    evaluated = keyed[("permutation entropy", "evaluate-for", "logistic maps")]
     assert evaluated["n_rows"] == 2 and evaluated["paper_ids"] == sorted([PAPER, OTHER])
     assert evaluated["sent_ids"] == [f"{PAPER}-S0007", f"{OTHER}-S0007"]
     assert evaluated["raw_predicates"] == ["was evaluated on"]
@@ -167,12 +167,12 @@ def test_triples_are_distinct_and_carry_their_provenance():
     )
     assert evaluated["mean_score"] == pytest.approx(0.84) and evaluated["components"] == ["example"]
     assert (
-        evaluated["subject_type"] == "Concept"
+        evaluated["subject_type"] == "OtherScientificTerm"
         and evaluated["subject_display"] == "permutation entropy"
     )
-    assert evaluated["object_type"] == "Dataset" and evaluated["object_display"] == "logistic maps"
-    applied = keyed[("permutation entropy", "applied-to", "sunspot counts")]
-    assert applied["subject_type"] == "Concept" and applied["object_type"] == "Dataset"
+    assert evaluated["object_type"] == "Material" and evaluated["object_display"] == "logistic maps"
+    applied = keyed[("permutation entropy", "used-for", "sunspot counts")]
+    assert applied["subject_type"] == "OtherScientificTerm" and applied["object_type"] == "Material"
     assert applied["mean_score"] == pytest.approx(0.7) and applied["paper_ids"] == [PAPER]
     raw = keyed[("forecast error", "raw/dropped-by", "eight percent")]
     assert raw["subject_type"] == "Metric" and raw["mean_score"] == pytest.approx(0.4)
@@ -214,8 +214,8 @@ def test_rdf_states_each_triple_and_reifies_its_support():
     ns = rdf_namespace("s1")
     pe, maps = iri(ns, "e/", "permutation entropy"), iri(ns, "e/", "logistic maps")
     assert str(pe) == "https://kgp.local/s1/e/permutation%20entropy"
-    assert (pe, ns["r/evaluated-on"], maps) in graph
-    assert (pe, rdflib.RDF.type, ns["class/Concept"]) in graph
+    assert (pe, ns["r/evaluate-for"], maps) in graph
+    assert (pe, rdflib.RDF.type, ns["class/OtherScientificTerm"]) in graph
     assert (pe, ns["attr/display"], rdflib.Literal("permutation entropy")) in graph
     statements = set(graph.subjects(rdflib.RDF.type, rdflib.RDF.Statement))
     assert len(statements) == len(groups) * 2  # one per triple and paper
@@ -240,7 +240,7 @@ def test_rdf_states_each_triple_and_reifies_its_support():
     assert len(back) == len(graph)
     assert "@prefix e: <https://kgp.local/s1/e/> ." in turtle
     assert "@prefix r: <https://kgp.local/s1/r/> ." in turtle
-    assert "r:evaluated-on" in turtle
+    assert "r:evaluate-for" in turtle
 
 
 def sanity_labels():
@@ -248,12 +248,12 @@ def sanity_labels():
     try:
         return sanity, sanity.Labels(
             method="Method",
-            concept="Concept",
-            dataset="Dataset",
+            concept="OtherScientificTerm",
+            dataset="Material",
             metric="Metric",
-            evaluated_on="evaluated-on",
-            applied_to="applied-to",
-            compared_with="compared-with",
+            evaluated_on="evaluate-for",
+            applied_to="used-for",
+            compared_with="compare",
             origin={},
         )
     except TypeError:  # pragma: no cover - the evaluation changed its shape
@@ -268,7 +268,7 @@ def test_the_sanity_queries_agree_between_rdf_and_the_table():
         relation(
             "The method",
             "these parameters",
-            "compared-with",
+            "compare",
             "is compared with",
             6,
             subject_type="Method",
@@ -279,7 +279,7 @@ def test_the_sanity_queries_agree_between_rdf_and_the_table():
         relation(
             "Forecast error",
             "eight percent",
-            "measured-by",
+            "used-for",
             "is measured by",
             8,
             subject_type="Metric",
@@ -307,7 +307,7 @@ def test_the_sanity_queries_agree_between_rdf_and_the_table():
     from_rdf = sanity.sparql_answers(graph, made)
     from_table, _ = sanity.pandas_answers(as_objects, labels)
     assert from_rdf == from_table
-    assert from_rdf["a"] == {("permutation entropy", "evaluated-on", "logistic maps")}
+    assert from_rdf["a"] == {("permutation entropy", "evaluate-for", "logistic maps")}
     assert from_rdf["b"] == {("the method", "these parameters", PAPER)}
     assert from_rdf["c"] == {(PAPER, "forecast error"), (PAPER, "eight percent")}
 
@@ -342,11 +342,11 @@ def test_graph_writes_four_files_from_the_assertions(repo, lines):
     assert [(t["subject_key"], t["predicate"], t["object_key"]) for t in triples] == [
         (
             "embedding dimension",
-            "parameter-of",
+            "feature-of",
             "permutation entropy",
         ),  # twice: same support, by key
         ("forecast error", "raw/dropped-by", "eight percent"),
-        ("permutation entropy", "evaluated-on", "logistic maps"),
+        ("permutation entropy", "evaluate-for", "logistic maps"),
     ]
     assert all(t["n_rows"] == 2 for t in triples)  # one supporting row per paper
     assert triples[2]["sent_ids"] == [f"{PAPER}-S0007", f"{OTHER}-S0007"]

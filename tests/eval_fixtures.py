@@ -34,10 +34,9 @@ HERE = Path(__file__).resolve().parent
 #: The contract's own synthetic paper and schema.
 CONTRACT_FIXTURES = HERE.parent / "contract" / "tests" / "fixtures"
 
-#: The test twin of ``schema/schema_v1.json`` as it stood on 2026-12-24,
-#: copied verbatim rather than read: the tests must not change when the draft
-#: schema is vetoed or edited. It is valid by the contract's rules. The long
-#: description lines are the schema's own (hence ``noqa``).
+#: The test twin of the project schema (``schema/scierc.json``), synthetic so
+#: tests cannot drift with schema edits. It is valid by the contract's rules.
+#: The long description lines are the schema's own (hence ``noqa``).
 SCHEMA: dict[str, Any] = {
     "schema_id": "v1",
     "entities": {
@@ -258,7 +257,7 @@ def make_repo(
 ) -> Path:
     """A repository skeleton: schema, aliases, experiment files, stack health."""
     root = Path(root)
-    write_json(root / "schema" / "schema_v1.json", SCHEMA if schema is None else schema)
+    write_json(root / "schema" / "scierc.json", SCHEMA if schema is None else schema)
     lines = ["alias,canonical"] + [f"{alias},{canonical}" for alias, canonical in aliases]
     write_text(root / "schema" / "aliases.csv", "\n".join(lines) + "\n")
     for name in experiments:
@@ -266,7 +265,7 @@ def make_repo(
             root / "experiments" / f"{name}.yaml",
             f"experiment: {name}\n"
             f'title: "synthetic {name}"\n'
-            "schema: schema/schema_v1.json\n"
+            "schema: schema/scierc.json\n"
             "cleanup:\n"
             "  aliases: schema/aliases.csv\n",
         )
@@ -438,7 +437,7 @@ def score_case(
     the numbers to expect are ``EXPECTED_SCORE``. Returns the root."""
     root = Path(root)
     make_repo(root, ("e1",), aliases=aliases)
-    schema = c.load_schema(str(root / "schema" / "schema_v1.json"))
+    schema = c.load_schema(str(root / "schema" / "scierc.json"))
     doc_a = write_paper(root, "a", SECTIONS_A, SENTENCES_A)
     write_paper(root, "b", SECTIONS_B, SENTENCES_B)
     write_scope(root, "a", SCOPE_A)

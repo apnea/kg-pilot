@@ -12,7 +12,7 @@ from kgp.experiments import load_experiment
 from kgp.paths import Repo
 from kgp.warmup import job_images, referenced_models
 
-BASE = "experiment: s1\nschema: schema/schema_v1.json\ncoref: null\nner: gliner-ner\nrel: openie\n"
+BASE = "experiment: s1\nschema: schema/scierc.json\ncoref: null\nner: gliner-ner\nrel: openie\n"
 
 
 def write_experiment(tmp_path, name: str, text: str) -> Repo:
@@ -25,7 +25,7 @@ def test_s1_is_three_stages_in_role_order(repo):
     experiment = load_experiment(repo, "s1")
     assert experiment.title.startswith("GLiNER stack")
     assert experiment.unknown_keys == ()
-    assert experiment.schema == repo.path("schema", "schema_v1.json")
+    assert experiment.schema == repo.path("schema", "scierc.json")
     assert experiment.aliases == repo.path("schema", "aliases.csv")
     stages = experiment.stages()
     assert [(stage.component, stage.roles) for stage in stages] == [
@@ -90,7 +90,7 @@ def test_a_role_keeps_its_place_when_it_joins_an_earlier_stage(tmp_path):
 @pytest.mark.parametrize(
     ("text", "message"),
     [
-        (BASE.replace("schema: schema/schema_v1.json", "schema: ''"), "needs the schema file"),
+        (BASE.replace("schema: schema/scierc.json", "schema: ''"), "needs the schema file"),
         (BASE.replace("rel: openie", "rel: nope"), "not a component"),
         (BASE.replace("rel: openie", "rel: {params: {}}"), "needs a 'component' name"),
         (BASE.replace("rel: openie", "rel: {component: openie, extra: 1}"), "unknown keys"),
@@ -135,7 +135,7 @@ def test_unknown_keys_are_reported_not_refused(tmp_path):
 
 def test_paths_are_relative_to_the_root(tmp_path):
     experiment = load_experiment(write_experiment(tmp_path, "s1", BASE), "s1")
-    assert experiment.schema == tmp_path.resolve() / "schema" / "schema_v1.json"
+    assert experiment.schema == tmp_path.resolve() / "schema" / "scierc.json"
     assert experiment.aliases is None
 
 

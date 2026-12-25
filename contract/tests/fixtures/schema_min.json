@@ -1,27 +1,31 @@
 {
  "schema_id": "fixture",
  "entities": {
-  "Concept": "A named scientific idea or measure, such as permutation entropy.",
-  "Dataset": "A named collection of data an experiment runs on.",
-  "Method": "A named technique, algorithm or model.",
-  "Metric": "A named quantity that scores a result.",
-  "Parameter": "A setting a method or measure is defined by.",
-  "Task": "A problem a method is applied to."
+  "Material": "Data, datasets, resources, corpora or knowledge bases. E.g. logistic maps, sunspot counts, the Panoradio data set.",
+  "Method": "A named technique, algorithm, model or procedure. E.g. sample entropy, a CNN.",
+  "Metric": "A named quantity that scores a result. E.g. forecast error.",
+  "OtherScientificTerm": "A named scientific quantity, object or measure the paper studies. E.g. permutation entropy, embedding dimension.",
+  "Task": "A problem a method is applied to. E.g. forecasting."
  },
  "relations": {
-  "evaluated-on": {
-   "description": "A method or measure is tested on a dataset.",
-   "subject": ["Concept", "Method"],
-   "object": ["Dataset"]
+  "compare": {
+   "description": "The two entities are compared. Symmetric.",
+   "subject": ["Method", "OtherScientificTerm"],
+   "object": ["Method", "OtherScientificTerm"]
   },
-  "parameter-of": {
-   "description": "A parameter that a method or measure is defined by.",
-   "subject": ["Parameter"],
-   "object": ["Concept", "Method"]
+  "evaluate-for": {
+   "description": "A method or measure is tested on a dataset.",
+   "subject": ["Method", "OtherScientificTerm"],
+   "object": ["Material"]
+  },
+  "feature-of": {
+   "description": "The subject is a setting, feature or defining property of the object.",
+   "subject": ["OtherScientificTerm"],
+   "object": ["Method", "OtherScientificTerm"]
   },
   "used-for": {
-   "description": "A method is applied to a task.",
-   "subject": ["Method"],
+   "description": "A method or measure is applied to a task.",
+   "subject": ["Method", "OtherScientificTerm"],
    "object": ["Task"]
   }
  }
