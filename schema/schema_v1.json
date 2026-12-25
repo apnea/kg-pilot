@@ -1,14 +1,15 @@
 {
  "schema_id": "v1",
+ "definitions_source": "Type wording for Task, Method, Metric, Dataset and Software is adopted from the SciERC annotation guideline (http://nlp.cs.washington.edu/sciIE/annotation_guideline.pdf, accessed 2026-12-25). Concept, Parameter and Domain are corpus-specific types anchored to SciERC's OtherScientificTerm and Feature-of usage; no schema in the SciERC lineage covers them as first-class types (research note 2026-12-25-scierc-schema-lineage-and-alternatives.md in ~/src/research).",
  "entities": {
-  "Concept": "A scientific idea, quantity or measure that the paper defines or studies, such as permutation entropy or an ordinal pattern.",
-  "Dataset": "A named collection of data that experiments run on, such as sunspot numbers or a financial series.",
-  "Domain": "A field or kind of system or signal the work applies to, such as financial time series or biomedical signals.",
-  "Method": "A named technique, algorithm, model or procedure that computes or processes something, such as an LSTM.",
-  "Metric": "A named quantity that scores a result, such as RMSE or accuracy.",
-  "Parameter": "A setting that a method or measure is defined by, such as the embedding dimension or the time delay.",
-  "Software": "A named tool, library or package, such as Python or scikit-learn.",
-  "Task": "A problem that a method is applied to, such as forecasting or anomaly detection."
+  "Concept": "A named scientific quantity, object or measure the paper studies or computes. This schema's replacement for SciERC's OtherScientificTerm catch-all ('physical or geometric constraints, syntactic rule, features'), narrowed to this corpus's core objects. E.g. permutation entropy, ordinal pattern, Kolmogorov-Sinai entropy.",
+  "Dataset": "Data, datasets, resources, corpora or knowledge bases (SciERC's 'Material' definition). E.g. Panoradio data set, sunspot counts, market data, a named benchmark.",
+  "Domain": "A field or kind of system or signal the work applies to. SciERC has no such type: domains surface only as Feature-of ('B is under A domain'). E.g. financial time series, RF signals, biomedical data.",
+  "Method": "Methods, models, systems to use, or tools, components of a system, frameworks (SciERC's Method definition). E.g. a CNN, an autoencoder, a change-point detection procedure.",
+  "Metric": "Metrics or measures that express the quality of a system or method (SciERC's Evaluation-Metric definition). E.g. accuracy, RMSE, mutual information. Disambiguation: a quantity the paper studies for its own sake is a Concept; Metric is reserved for scoring a result.",
+  "Parameter": "A setting that a method or measure is defined by. In SciERC these surface as OtherScientificTerm or bare symbols (n, tau). E.g. embedding dimension, window length, time delay.",
+  "Software": "A named tool, library or package in its role as an instrument. SciERC lists 'tools, CORENLP' inside Method; this schema splits them out so that uses-relations can point at them. E.g. Python, scikit-learn, CoreNLP.",
+  "Task": "Applications, problems to solve, systems to construct (SciERC's Task definition). E.g. forecasting, anomaly detection, modulation classification, change-point detection."
  },
  "relations": {
   "applied-to": {

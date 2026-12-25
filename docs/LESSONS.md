@@ -26,9 +26,15 @@ label inventory. The SciERC paper itself, its official annotation guidelines,
 and any derived or competing schemas were never consulted; the label
 adaptations (`uses`, `Domain`, `Parameter`, the Concept split) are unvalidated
 judgment. **Caught by:** user challenge of the marking guide's provenance.
-**Changed:** research round launched 2026-12-25 (SciERC-derived and competing
-schemas; do their inventories handle mathematical quantities and settings
-better?); any schema change goes to the user for approval before B3 marking.
+**Changed:** research round launched and completed 2026-12-25
+(`notes/2026-12-25-scierc-schema-lineage-and-alternatives.md` in
+`~/src/research`): no schema in the SciERC lineage covers mathematical
+quantities or their settings as first-class types, so the eight-type
+structure stands; SciERC's official guideline PDF is fetchable and its
+definitions are quotable. Task, Method, Metric, Dataset and Software
+definitions adopted verbatim; Concept, Parameter and Domain kept
+corpus-specific with provenance recorded in `schema/schema_v1.json`. The
+user can veto before B3 marking.
 
 ### L003 - The in-scope rule was wrong twice
 It dropped every section named "background" - in this field that is where the

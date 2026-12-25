@@ -47,16 +47,31 @@ with nothing to mark stays empty. `note` is free text for doubts.
 
 ## Entity types
 
-| Type | Mark it when the sentence names a… | Example |
+Where the inventory comes from: the label set is SciERC's scientific-IE
+vocabulary adapted to this corpus. Task, Method, Metric, Dataset and
+Software below use the official SciERC annotation guideline's wording
+(http://nlp.cs.washington.edu/sciIE/annotation_guideline.pdf, accessed
+2026-12-25). Concept, Parameter and Domain have no counterpart in any schema
+of that lineage — they split SciERC's OtherScientificTerm catch-all and its
+Feature-of "domain" usage into first-class types, because this corpus's core
+objects are mathematical quantities and their settings. Full lineage and the
+alternatives considered:
+`~/src/research/notes/2026-12-25-scierc-schema-lineage-and-alternatives.md`.
+
+| Type | Definition (SciERC wording where adopted) | In this corpus |
 |---|---|---|
-| `Concept` | scientific idea, quantity or measure computed from data | permutation entropy, ordinal pattern, Shannon entropy |
-| `Method` | technique, algorithm, model or procedure that computes or processes | CNN, ResNet, autoencoder, LSTM |
-| `Task` | problem a method is applied to | classification of RF signal modulations |
-| `Dataset` | collection of data an experiment runs on | Panoradio data set, raw signal |
-| `Metric` | quantity that scores a result | accuracy, RMSE, F1 |
-| `Parameter` | setting that a method or measure is defined by | batch size, window length, embedding dimension |
-| `Domain` | field, kind of system or kind of signal | radio frequency signals, financial time series |
-| `Software` | tool, library or package | Python, scikit-learn |
+| `Concept` | a named scientific quantity, object or measure the paper studies or computes — SciERC's OtherScientificTerm, narrowed | permutation entropy, ordinal pattern, Kolmogorov-Sinai entropy |
+| `Method` | "methods, models, systems to use, or tools, components of a system, frameworks" | CNN, ResNet, autoencoder, a change-point procedure |
+| `Task` | "applications, problems to solve, systems to construct" | forecasting, anomaly detection, modulation classification |
+| `Dataset` | "data, datasets, resources, corpora, knowledge bases" (SciERC's Material) | Panoradio data set, sunspot counts, market data |
+| `Metric` | "metrics or measures that express the quality of a system or method" | accuracy, RMSE, mutual information |
+| `Parameter` | a setting a method or measure is defined by (SciERC: OtherScientificTerm, or bare symbols n, τ) | batch size, window length, embedding dimension, time delay |
+| `Domain` | a field or kind of system or signal the work applies to (SciERC: Feature-of "under A domain") | financial time series, RF signals, biomedical data |
+| `Software` | a named tool, library or package as an instrument (SciERC lists "tools, CORENLP" inside Method; split out here) | Python, scikit-learn, CoreNLP |
+
+Metric disambiguation: a quantity the paper studies for its own sake
+(permutation entropy) is a `Concept`. `Metric` is reserved for scoring a
+result.
 
 The confusion that matters: **Concept or Method?** A quantity computed *from*
 data is a `Concept`, even when the paper calls it a method. An algorithm that
@@ -83,6 +98,10 @@ Read each as `subject`, relation, `object`.
 
 `applied-to` versus `evaluated-on`: a result with a number makes it
 `evaluated-on`. `applied-to time series data` without a result is `applied-to`.
+
+Unsure between `evaluated-on` and `uses`? SciER-2024 draws the same line with
+EVALUATED-WITH versus TRAINED-WITH: a result reported on the data is
+`evaluated-on`; a mere ingredient is `uses`.
 
 ## Ten worked examples
 
