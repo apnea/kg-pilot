@@ -88,13 +88,68 @@ class _Entity:
         }
 
 
+#: Mentions that must never become entities: pronouns and the bare function
+#: words that survive as OpenIE or RelEx arguments. Applied to the normalized
+#: key, so casing and punctuation never smuggle them through.
+GENERIC_MENTIONS = frozenset(
+    {
+        "it",
+        "its",
+        "they",
+        "them",
+        "their",
+        "we",
+        "us",
+        "our",
+        "you",
+        "your",
+        "he",
+        "she",
+        "his",
+        "her",
+        "this",
+        "that",
+        "these",
+        "those",
+        "there",
+        "which",
+        "who",
+        "whose",
+        "whom",
+        "what",
+        "when",
+        "where",
+        "how",
+        "one",
+        "ones",
+        "both",
+        "each",
+        "such",
+    }
+)
+
+
+def is_generic(mention: str) -> bool:
+    """True when a mention must not become an entity: a pronoun or bare
+    function word, a single character (formula debris such as ``n``, ``x``),
+    or a bare number (``3``, ``1.4``)."""
+    key = kc.normalize(mention)
+    if not key or key in GENERIC_MENTIONS:
+        return True
+    if len(key.replace(" ", "")) <= 1:
+        return True
+    return key.replace(".", "", 1).isdigit()
+
+
 def build_entities(
     rows: Iterable[Row], alias: kc.AliasTable
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], int]:
     """The canonical entities of some rows: as a list sorted by support, as
-    a dictionary by key, and the number of mentions with no key."""
+    a dictionary by key, and the number of mentions with no key or dropped
+    as generic."""
     entities: dict[str, _Entity] = defaultdict(_Entity)
     keyless = 0
+    generic = 0
     for row in rows:
         kind = row.get("record_type")
         if kind == "entity":
@@ -111,11 +166,14 @@ def build_entities(
             if not key:
                 keyless += 1
                 continue
+            if is_generic(mention):
+                generic += 1
+                continue
             entities[key].add(mention, label or "", row["paper_id"], row["component"])
     table = [entity.row(key, alias) for key, entity in entities.items()]
     table.sort(key=lambda item: (-item["n_rows"], item["key"]))
     by_key = {item["key"]: item for item in table}
-    return table, by_key, keyless
+    return table, by_key, keyless + generic
 
 
 def group_relations(

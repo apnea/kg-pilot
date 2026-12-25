@@ -99,15 +99,27 @@ def test_display_falls_back_to_the_most_frequent_surface_and_ties_go_to_the_firs
     assert by_key["forecast error"]["surfaces"][0] == "forecast error"
 
 
+def test_generic_mentions_are_dropped_and_counted():
+    rows = [
+        kc.entity("p", "p-S1", "t", "they", "OtherScientificTerm"),
+        kc.entity("p", "p-S1", "t", "n", "OtherScientificTerm"),
+        kc.entity("p", "p-S1", "t", "3", "Metric"),
+        kc.entity("p", "p-S1", "t", "permutation entropy", "OtherScientificTerm"),
+    ]
+    table, _by_key, keyless = build_entities(rows, kc.AliasTable())
+    assert [entity["key"] for entity in table] == ["permutation entropy"]
+    assert keyless == 3  # pronoun, single character and bare number: dropped
+
+
 def test_coref_rows_add_no_entity_and_keyless_mentions_are_counted():
     rows = [
         kc.coref("p", "p-S1", "t", "It", "a peculiar antecedent", "p-S0"),
-        kc.relation("p", "p-S2", "t", "x", "=", "", "equals"),
-        kc.relation("p", "p-S3", "t", "=", "y", "", "equals"),
+        kc.relation("p", "p-S2", "t", "xa", "=", "", "equals"),
+        kc.relation("p", "p-S3", "t", "=", "yb", "", "equals"),
     ]
-    table, by_key, keyless = build_entities(rows, kc.AliasTable())
-    assert {entity["key"] for entity in table} == {"x", "y"}  # "=" has no key
-    assert keyless == 2 and "a peculiar antecedent" not in by_key
+    table, _by_key, keyless = build_entities(rows, kc.AliasTable())
+    assert {entity["key"] for entity in table} == {"xa", "yb"}  # "=" has no key
+    assert keyless == 2
     groups, keyless_rows = group_relations(rows, kc.AliasTable())
     assert groups == {} and keyless_rows == 2  # a side without a key drops the row
 
@@ -202,7 +214,7 @@ def test_graphml_round_trips_as_a_multigraph(tmp_path):
     assert {node: data["key"] for node, data in back.nodes(data=True)} == {
         node: data["key"] for node, data in graph.nodes(data=True)
     }
-    assert all(back.edges[edge]["label"] == edge[2] for edge in back.edges(keys=True))
+    assert all(back.edges[edge]["label"] == edge[2].split("|")[1] for edge in back.edges(keys=True))
     assert '<node id="n0">' in path.read_text(encoding="utf-8")  # XML ids cannot hold spaces
 
 

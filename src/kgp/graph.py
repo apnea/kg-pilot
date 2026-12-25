@@ -85,8 +85,10 @@ def iri(namespace: Namespace, prefix: str, name: str) -> URIRef:
 def build_multigraph(
     experiment: str, entities: Sequence[Row], triples: Sequence[Row]
 ) -> nx.MultiDiGraph:
-    """Entities as nodes, canonical triples as edges keyed by their label.
-    GraphML holds only strings and numbers, so lists are joined with ``|``."""
+    """Entities as nodes, canonical triples as edges keyed by their distinct
+    subject, label and object. GraphML holds only strings and numbers, so lists
+    are joined with ``|``. The key must be unique per edge: networkx writes it as
+    the GraphML edge id, and viewers such as Gephi drop duplicate ids."""
     graph = nx.MultiDiGraph(name=experiment)
     ids = {entity["key"]: f"n{index}" for index, entity in enumerate(entities)}
     for entity in entities:
@@ -105,7 +107,7 @@ def build_multigraph(
         graph.add_edge(
             subject,
             obj,
-            key=triple["predicate"],
+            key=f"{triple['subject_key']}|{triple['predicate']}|{triple['object_key']}",
             label=triple["predicate"],
             n_rows=int(triple["n_rows"]),
             raw_predicates="|".join(triple["raw_predicates"]),

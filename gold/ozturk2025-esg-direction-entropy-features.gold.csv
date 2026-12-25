@@ -1,0 +1,536 @@
+paper_id,sent_id,subject,subject_type,relation,object,object_type,note
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0004,complexity-aware forecasting framework,Method,used-for,"Environmental, Social, and Governance (ESG) index forecasting",Task,mid-span bracket (ESG) kept: dropping it would break contiguity
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0004,Shannon entropy,OtherScientificTerm,part-of,complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0004,permutation entropy,OtherScientificTerm,part-of,complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0004,Kullback-Leibler,OtherScientificTerm,part-of,complexity-aware forecasting framework,Method,"(KL) divergence: dropping bracket breaks contiguity, name span kept"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0004,information-theoretic meta features,OtherScientificTerm,,,,collective named in apposition to the three measures
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0005,the framework=complexity-aware forecasting framework,Method,compare,macro-technical baseline,Method,benchmarked against
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0005,the framework=complexity-aware forecasting framework,Method,used-for,Türkiye's ESG index,Material,applied-to reading; index-as-stress-test reading noted in doubts
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0005,calibrated XGBoost classifier,Method,part-of,macro-technical baseline,Method,baseline 'with' classifier: read as part-of
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0005,nested cross-validation protocol,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0005,strictly held-out test set,Material,,,,evaluated-on claim without reported result: no evaluate-for (doubt log)
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0006,the framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0006,stability,Metric,used-for,the framework=complexity-aware forecasting framework,Method,improvement claim: metric-first used-for per example 8
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0006,calibration,Metric,used-for,the framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0007,Brier score,Metric,,,,reduction attributed to framework (prior sentence); framework not named here
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0007,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0008,McNemar's test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0009,strictly held-out test set,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0009,the framework=complexity-aware forecasting framework,Method,evaluate-for,strictly held-out test set,Material,results reported in this sentence
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0009,BAcc,Metric,used-for,the framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0009,MCC,Metric,used-for,the framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0009,F1-score,Metric,used-for,the framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0010,complexity-aware framework,Method,,,,"variant naming of the framework, spelled as here"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0010,informational state,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0016,portfolio construction and optimization,Task,,,,literature research line
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0016,volatility/risk forecasting,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0017,ESG index forecasting,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0017,fundamental analysis,Method,used-for,ESG index forecasting,Task,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0017,technical analysis,Method,used-for,ESG index forecasting,Task,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0019,Information theory,OtherScientificTerm,used-for,financial time series,Material,framework for modeling the series
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0019,financial time series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0019,complex adaptive systems,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0020,It=Information theory,OtherScientificTerm,,,,cross-sentence referent per S0019
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0025,Information-theoretic measures,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0025,Shannon Entropy,OtherScientificTerm,hyponym-of,Information-theoretic measures,OtherScientificTerm,such-as instance list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0025,Permutation Entropy,OtherScientificTerm,hyponym-of,Information-theoretic measures,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0025,Kullback-Leibler,OtherScientificTerm,hyponym-of,Information-theoretic measures,OtherScientificTerm,(KL) divergence: name span kept
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0029,ESG index forecasting,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0030,complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0030,hybrid machine-learning pipeline,Method,part-of,complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0030,information-theoretic measures,OtherScientificTerm,part-of,hybrid machine-learning pipeline,Method,augmenting the pipeline with
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0031,The framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0031,SE,OtherScientificTerm,part-of,The framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0031,KL Divergence,OtherScientificTerm,part-of,The framework=complexity-aware forecasting framework,Method,capital D spelling kept
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0031,PE,OtherScientificTerm,part-of,The framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0032,feature aggregation,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0032,informational state,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0033,predictive accuracy,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0033,stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0033,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0035,"multi-phase, leakage-aware, and time-consistent framework",Method,used-for,information-theoretic features,OtherScientificTerm,descriptive naming of the framework; evaluates the features
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0035,information-theoretic features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0036,next-day direction target,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0036,entropy-augmented feature sets,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0036,XGBoost classifier,Method,,,,bare 'baseline' skipped as generic
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,forward-chaining nested cross-validation,Method,used-for,XGBoost,Method,tunes XGBoost hyperparameters
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,XGBoost,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,Wilcoxon signed-rank,Method,,,,(Pratt) bracket mid-span: name kept
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,Hodges-Lehmann,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,Brier,Metric,,,,bare name in parenthetical enumeration
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0037,McNemar's test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0038,strictly held-out test set,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0038,decision threshold,OtherScientificTerm,,,,setting
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0046,Dow Jones Sustainability World Index,Material,,,,provider/product names left out as background debris
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0047,Türkiye's BIST Sustainability Index,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0047,ISE B3,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0047,JSE Responsible Investment Index,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0052,complexity-aware modeling framework,Method,,,,variant naming of the framework
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0067,machine learning,Method,,,,(ML) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0067,deep learning,Method,,,,(DL) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0069,panel data analysis,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0069,GMM,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0069,quantile regression,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0069,Structural Equation Modeling,Method,,,,(SEM) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0071,ML,Method,,,,abbreviation-only forms marked per rule 2
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0071,DL models,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0072,Decision Trees,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0072,Artificial Neural Networks,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0072,Support Vector Machines,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0072,ensemble methods,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0072,Random Forest,Method,hyponym-of,ensemble methods,Method,such-as instance; (RF) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0073,ML,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0073,Data Envelopment Analysis,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0073,RF,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0073,SHAP analysis,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0073,DL models,Method,used-for,volatility prediction,Task,models for prediction
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0073,volatility prediction,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0074,Long Short-Term Memory,Method,,,,(LSTM) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0074,Convolutional Neural Networks,Method,,,,(CNN) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0074,Gated Recurrent Units,Method,,,,(GRU) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0077,SHAP,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0077,focal-loss optimization,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0079,entropy-based measures,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0081,machine learning,Method,,,,subject of the claim
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0082,information theory,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0083,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0084,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0084,ordinal patterns,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0085,PE,OtherScientificTerm,,,,"'This property' skipped: referent is a property, not an entity"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0086,KL divergence,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0087,PE,OtherScientificTerm,compare,KL divergence,OtherScientificTerm,"contrastive while-clause, both jointly powerful"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0087,KL divergence,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0092,machine learning,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0094,complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0095,feature aggregation,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0096,The framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0096,SE,OtherScientificTerm,part-of,The framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0096,PE,OtherScientificTerm,part-of,The framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0096,KL divergence,OtherScientificTerm,part-of,The framework=complexity-aware forecasting framework,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0098,predictive accuracy,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0098,stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0098,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0099,stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0099,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0099,risk management,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0100,the framework=complexity-aware forecasting framework,Method,used-for,Türkiye's BIST Sustainability Index,Material,applied-to; hyponym-of to 'emerging-market ESG index' skipped as generic object
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0101,The index=Türkiye's BIST Sustainability Index,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0102,The framework=complexity-aware forecasting framework,Method,,,,span inside possessive 'The framework's'
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0104,complexity-aware framework,Method,used-for,BIST ESG index,Material,forecasts the index
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0104,BIST ESG index,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0104,next-day directional movement,OtherScientificTerm,,,,the target quantity
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0105,information-theoretic meta-features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0105,predictive discrimination,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0105,probability calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0105,temporal stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0108,information-theoretic augmented feature sets,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0108,time-series classification,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0109,nested cross-validation,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0109,strictly held-out test set,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0112,BIST Sustainability Index,Material,,,,(XUSRD) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0113,The index=BIST Sustainability Index,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0114,electronic data distribution system,Material,,,,CBRT source; org name left out (bracket breaks span)
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0115,OHLC,OtherScientificTerm,,,,mid-span bracket prevents full NP 'OHLC prices'
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0118,the ESG index=BIST Sustainability Index,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0120,USD/TRY exchange rate,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0120,XAU/USD gold price,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0120,Brent crude oil price,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0121,the framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0123,Technical indicators,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,Exponential Moving Average,Method,hyponym-of,trend-following measures,Method,(EMA) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,Parabolic SAR-PSAR,Method,hyponym-of,trend-following measures,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,Relative Strength Index,Method,hyponym-of,momentum oscillators,Method,(RSI) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,Williams%R,Method,hyponym-of,momentum oscillators,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,Average True Range,Method,hyponym-of,volatility measure,Method,(ATR) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,trend-following measures,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,momentum oscillators,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0125,volatility measure,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0129,EMA,Method,,,,hyponym-of to 'trend-following indicator' skipped: generic object
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0130,SMA,Method,compare,EMA,Method,unlike-contrast
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0130,EMA,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0131,It=EMA,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0133,closing price,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0133,smoothing coefficient,OtherScientificTerm,,,,setting
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0133,lookback window,OtherScientificTerm,,,,setting
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0134,PSAR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0138,acceleration factor,OtherScientificTerm,,,,setting
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0139,RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0140,It=RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0141,lookback period,OtherScientificTerm,,,,setting; bare RS symbol skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0142,Williams%R,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0143,It=Williams%R,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0144,closing price,Material,,,,Hn/Ln symbols skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0144,lookback period,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0145,ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0146,It=ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0149,true range,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0149,lookback period,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0151,Feature engineering,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0153,Classical technical indicators,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0153,EMA,Method,hyponym-of,Classical technical indicators,Method,e.g. instance list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0153,PSAR,Method,hyponym-of,Classical technical indicators,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0153,RSI,Method,hyponym-of,Classical technical indicators,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0153,Williams%R,Method,hyponym-of,Classical technical indicators,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0153,ATR,Method,hyponym-of,Classical technical indicators,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0154,information-theoretic features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0154,financial time series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0156,leakage-aware time-series cross-validation procedure,Method,used-for,lookback parameters,OtherScientificTerm,optimizes the lookback parameters
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0156,lookback parameters,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0156,classical technical indicators,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0157,informationtheoretic features,OtherScientificTerm,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0160,lookback windows,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0161,Grid searches,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0161,EMA,Method,,,,values in braces skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0161,RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0161,ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0161,Williams%R,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0162,PSAR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0162,acceleration factor,OtherScientificTerm,,,,0.02 values skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0164,TimeSeriesSplit,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0164,binary next-day direction target,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0165,Area Under the ROC Curve,Metric,,,,(AUC) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0167,window length,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0167,AUC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0168,EMA,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0168,RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0168,ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0168,Williams%R,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0168,PSAR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0170,information-theoretic meta-features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0172,simple return,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0172,closing price,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0173,information-theoretic features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0173,rolling window,OtherScientificTerm,,,,14-day is a value
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0174,market state indicators,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0174,market transition indicator,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0178,entropy measures,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0178,SE,OtherScientificTerm,hyponym-of,entropy measures,OtherScientificTerm,colon instance list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0178,PE,OtherScientificTerm,hyponym-of,entropy measures,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0179,SE,OtherScientificTerm,,,,"called 'a foundational metric' here; kept OST per entropy convention; citation debris 'introduced by,'"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0180,simple returns,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0181,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0182,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0183,PE,OtherScientificTerm,,,,'Bandt and Pompe (2002)' left as citation debris
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0184,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0185,PE,OtherScientificTerm,used-for,return series,Material,"computed from the series: based-on reading, subject=quantity per convention"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0185,embedding dimension,OtherScientificTerm,,,,setting; d = 3 is a value
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0185,time lag,OtherScientificTerm,,,,setting; tau = 1 is a value
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0185,return series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0186,ordinal patterns,OtherScientificTerm,,,,(permutations) gloss dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0188,normalized PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0190,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0190,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0191,KL divergence,OtherScientificTerm,hyponym-of,market transition indicator,OtherScientificTerm,adopted as the primary market transition indicator
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0191,market transition indicator,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0192,KL,OtherScientificTerm,used-for,regime detection,Task,standard metric in the econometrics of regime detection
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0192,regime detection,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0193,rolling window,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0193,histogram method,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0195,KL divergence,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0196,KL,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0197,KL,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0198,KL divergence,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,technical indicators,Method,used-for,OHLC price series,Material,computed from the series: based-on reading
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,OHLC price series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,PSAR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,EMA,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,Williams%R,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,lookback windows,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0201,leakage-free time-series cross-validation procedure,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0202,information-theoretic features,OtherScientificTerm,used-for,daily simple-return series,Material,derived from the series: based-on reading
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0202,SE,OtherScientificTerm,hyponym-of,information-theoretic features,OtherScientificTerm,parenthetical member list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0202,PE,OtherScientificTerm,hyponym-of,information-theoretic features,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0202,KL divergence,OtherScientificTerm,hyponym-of,information-theoretic features,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0202,daily simple-return series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0205,complexity-aware framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0205,baseline model,Method,compare,information-theoretic-augmented model,Method,designed-for comparison between two specifications
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0205,SE,OtherScientificTerm,part-of,information-theoretic-augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0205,PE,OtherScientificTerm,part-of,information-theoretic-augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0205,KL divergence,OtherScientificTerm,part-of,information-theoretic-augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0206,information-theoretic signals,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0206,probability calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0206,fold-to-fold stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0206,directional accuracy,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0208,strictly held-out test block,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0208,next-day direction,OtherScientificTerm,,,,prediction target
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0209,baseline set,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0209,information-theoreticaugmented extension,OtherScientificTerm,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0211,XGBoost classifier,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0211,probability calibration layer,Method,part-of,XGBoost classifier,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0215,strictly held-out test block,Material,,,,'development span' segment name left unmarked (convention)
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0218,look-back windows,OtherScientificTerm,,,,hyphenated spelling kept
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0225,binary classification problem,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0229,information-theoretic features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0230,directional accuracy,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0230,fold-to-fold stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0230,probability calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0236,XGBoost classifier,Method,,,,D baseline / D augmented symbols skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0238,classification accuracy,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0238,Brier score,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0238,Expected Calibration Error-ECE,Metric,,,,hyphenated ECE kept: contiguous verbatim span
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0239,time-respecting calibration wrapper,Method,part-of,XGBoost classifier,Method,implemented around the classifier
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0239,XGBoost classifier,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0247,Platt Scaling,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0247,logistic regression,Method,,,,gloss for Platt Scaling
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0247,isotonic regression,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0248,isotonic regression,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0253,information-theoretic augmented models,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0254,time-respecting NCV,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0254,Time-Respecting Calibrated XGBoost classifier,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0255,NCV,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0255,forwardchaining TimeSeriesSplit,Method,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0256,XGBoost,Method,,,,'probability-calibration component (Platt or isotonic)' skipped: bare forms
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0262,time-respecting NCV procedure,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0262,strictly held-out test block,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0266,TimeSeriesSplit,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0266,RandomizedSearchCV,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0268,XGBoost + calibration wrapper,Method,,,,compound NP kept verbatim
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0268,RandomizedSearchCV,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0269,XGBoost,Method,,,,'Platt vs. isotonic' bare forms skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0270,TimeSeriesSplit,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0274,time-respecting NCV design,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0279,Balanced Accuracy,Metric,,,,(BAcc) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0279,F1-Score,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0279,Matthews Correlation Coefficient,Metric,,,,(MCC) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0279,specificity,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0279,precision,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0279,recall,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0280,BAcc,Metric,,,,'directional acccuracy' collective skipped: misspelled generic
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0280,Precision,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0280,Recall,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0280,F1,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0280,MCC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0281,receiver operating characteristic area under the curve,Metric,,,,(ROC AUC) dropped at end: span contiguous after drop
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0282,F1-score,Metric,,,,pre-specified primary metric
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0282,BAcc,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0282,MCC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0282,ROC-AUC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0283,AUC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0285,Brier score,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0286,Expected Calibration Error,Metric,,,,(ECE) dropped at end
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0290,coefficient of variation,Metric,,,,(CV%) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0290,performance-to-stability ratio,Metric,,,,trailing R symbol left out
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0293,timerespecting NCV,Method,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0294,calibrated XGBoost,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0295,Brier score,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0295,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0299,Wilcoxon signed-rank,Method,,,,"(Pratt) test: bracket mid-span, name kept"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0299,Hodges-Lehmann,Method,,,,(HL) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0299,paired sign-flip permutation test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0300,BAcc,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0300,F1,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0300,MCC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0300,ROC AUC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0302,CV%,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0303,R metric,Metric,,,,bare symbol + word span kept
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0306,time-respecting NCV,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0309,Brier score,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0311,Wilcoxon signed-rank test,Method,,,,(Pratt variant) dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0313,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0315,McNemar's test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0319,McNemar tests,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0321,Stouffer's Z,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0323,information-theoretic augmented models,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0323,hold-out test block,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0325,strictly held-out test set,Material,,,,bare 'McNemar's' surname-only mention skipped (full-name-only convention)
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0328,Decision thresholds,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0328,F1,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0330,McNemar's exact test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0330,hold-out test set,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0335,Daily ESG data,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0336,raw price series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0336,daily simple returns,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0340,strictly held-out test block,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0342,daily simple-return series,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0343,Augmented Dickey-Fuller test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0344,Kendall-Tau test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0345,Ljung-Box statistics,Method,,,,named procedure; typed Method despite 'statistics' wording
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0346,next-day direction target,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0347,ESG return series,Material,,,,'predictive modeling framework' skipped as generic
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,baseline feature set,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,USD/TRY,Material,part-of,baseline feature set,OtherScientificTerm,parenthetical member list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,XAU/USD,Material,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,Brent,Material,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,EMA,Method,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,RSI,Method,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,ATR,Method,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,Williams%R,Method,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0348,PSAR,Method,part-of,baseline feature set,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0349,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0349,information-theoretic features,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0349,PE,OtherScientificTerm,part-of,information-theoretic features,OtherScientificTerm,parenthetical member list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0349,SE,OtherScientificTerm,part-of,information-theoretic features,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0349,KL divergence,OtherScientificTerm,part-of,information-theoretic features,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0350,EMA,Method,,,,selected values (20/21/14/21) skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0350,RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0350,ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0350,Williams%R,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0350,PSAR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0351,ESG daily returns,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0351,information-theoretic signals,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0351,rolling windows,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0352,Ljung-Box test,Method,,,,bare 'ADF' in shared head 'ADF and Ljung-Box test' skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0353,volatility,OtherScientificTerm,,,,bare topic of the panel description per convention
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0354,high-volatility threshold,OtherScientificTerm,,,,75th percentile is a value
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0355,information-theoretic signals,OtherScientificTerm,used-for,market regimes,OtherScientificTerm,act as empirical proxies for
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0355,market regimes,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0357,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0358,PE,OtherScientificTerm,,,,parallel-decline co-movement: compare skipped as borderline
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0358,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0360,KL,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0361,The measure=KL divergence,OtherScientificTerm,,,,referent from S0360
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0362,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0362,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0362,KL,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0363,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0363,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0363,KL,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0366,information-theoretic augmented models,Method,,,,'baseline' bare actor skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0366,time-respecting nested cross-validation,Method,,,,'5-fold' value prefix left out
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0367,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0367,BAcc,Metric,used-for,augmented model,Method,attains higher mean: metric-first per example 8
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0367,MCC,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0367,ROC AUC,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0367,F1-score,Metric,used-for,augmented model,Method,comparable means
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0368,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0368,F1,Metric,used-for,augmented model,Method,dispersion lower for the model
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0368,BAcc,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0368,MCC,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0368,ROC AUC,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0371,F1-score,Metric,used-for,augmented model,Method,higher median for the model
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0371,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0372,BAcc,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0372,MCC,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0372,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0373,ROC AUC,Metric,used-for,augmented model,Method,achieves a higher mean
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0373,augmented model,Method,,,,'baseline' bare actor skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0374,information-theoretic augmentation,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0376,Brier score,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0376,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0378,Brier,Metric,,,,bare name in parens
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0378,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0379,Wilcoxon signed-rank tests,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0380,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0380,Brier,Metric,used-for,augmented model,Method,lower on average
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0380,ECE,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0381,CV%,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0382,stability,Metric,used-for,augmented model,Method,exhibited higher stability
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0382,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0383,performance-to-stability ratio,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0384,F1,Metric,,,,'augmented specification' descriptive actor skipped; bare R value skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0384,BAcc,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0384,MCC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0388,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0388,Brier loss,Metric,used-for,augmented model,Method,achieved a lower mean
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0389,Wilcoxon signed-rank testing,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0389,paired sign-flip permutation test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0391,McNemar's test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0392,Stouffer's method,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0395,strictly held-out test set,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0397,Decision thresholds,OtherScientificTerm,,,,0.070/0.415 values skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0397,F1,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0398,F1,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0401,BAcc,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0402,MCC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0403,F1,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0405,ROC AUC,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0406,Brier,Metric,,,,values skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0406,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0409,McNemar's exact test,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0410,entropy-augmented model,Method,,,,n01/n10 values skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0413,SHAP,Method,,,,(SHapley Additive exPlanations) bracket dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0413,next-day ESG index movement,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0414,This method=SHAP,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0415,SHAP,Method,,,,baseline/augmented models enumeration: compare skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0416,Williams%R,Method,,,,most influential predictor
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0416,ATR,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0416,EMA,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0416,RSI,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0418,Volatility measures,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0418,ATR,Method,hyponym-of,Volatility measures,Method,parenthetical member
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0420,Information-theoretic predictors,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0421,KL divergences,OtherScientificTerm,,,,bare 'entropy' value mention skipped as generic
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0422,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0422,temporal stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0424,window length,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0424,nested cross-validation,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0427,entropy-augmented models,Method,compare,baseline counterparts,Method,outperformed-or-matched claim
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0427,baseline counterparts,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0428,Brier,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0428,ECE,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0429,entropyaugmented models,Method,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0429,window length,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0430,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0430,BAcc,Metric,used-for,augmented model,Method,achieved higher BAcc
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0430,McNemar's exact tests,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0433,complexityaware forecasting framework,Method,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0433,information-theoretic diagnostics,OtherScientificTerm,part-of,complexityaware forecasting framework,Method,integrates into
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0434,the framework=complexity-aware forecasting framework,Method,used-for,Türkiye's BIST Sustainability Index,Material,applied-to
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0437,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0437,informational state,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0438,Entropy-and divergence-based descriptors,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0438,SE,OtherScientificTerm,hyponym-of,Entropy-and divergence-based descriptors,OtherScientificTerm,parenthetical member list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0438,PE,OtherScientificTerm,hyponym-of,Entropy-and divergence-based descriptors,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0438,KL,OtherScientificTerm,hyponym-of,Entropy-and divergence-based descriptors,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0443,information-theoretic diagnostics,OtherScientificTerm,,,,'the learner' generic skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0446,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0446,predictive accuracy,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0446,stability,Metric,used-for,augmented model,Method,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0446,performance-to-stability ratio,Metric,,,,(R) bracket after span dropped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0448,strictly held-out test set,Material,,,,'informational diagnostics' variant skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0448,BAcc,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0449,information-theoretic diagnostics,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0449,stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0449,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0451,information theory,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0451,entropy-and divergence-based measures,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0453,complex adaptive systems,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0453,the framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0456,informationtheoretic diagnostics,OtherScientificTerm,,,,merged-word misspelling kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0457,SE,OtherScientificTerm,used-for,informational diversity,OtherScientificTerm,serves as a direct proxy for
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0457,informational diversity,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0458,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0458,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0459,KL divergence,OtherScientificTerm,,,,designed-to-detect object left out as vague
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0460,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0460,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0460,KL,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0461,entropy,OtherScientificTerm,,,,bare topic of the main claim per convention
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0461,complex adaptive systems,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0462,information theory,OtherScientificTerm,,,,'Its' bare possessive skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0464,Turkish ESG index,Material,,,,serves-as-stress-test relation left out (doubt log)
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0465,entropy metrics,OtherScientificTerm,,,,'Its' bare possessive skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0466,augmented model,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0470,proposed framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0472,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0473,information-theoretic diagnostics,OtherScientificTerm,,,,serves-as-analytical-layer relation skipped: vague object
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0475,this framework=complexity-aware forecasting framework,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0475,NCV,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0475,strictly held-out test set,Material,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0476,stability,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0476,calibration,Metric,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0478,PE,OtherScientificTerm,,,,glossed as sequential complexity in sentence; early-warning relation skipped
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0478,KL,OtherScientificTerm,,,,glossed as distributional divergence
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0479,asset allocation,Task,,,,application tasks supported by the framework
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0479,regime-aware hedging,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0479,risk governance,Task,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0480,the framework=complexity-aware forecasting framework,Method,,,,"monitoring/evaluating objects gerund phrases, skipped"
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0482,SE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0483,PE,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0484,KL divergence,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0485,information-theoretic di-agnostics,OtherScientificTerm,,,,line-break hyphenation kept per rule 1
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0491,information-theoretic signals,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0491,SE,OtherScientificTerm,hyponym-of,information-theoretic signals,OtherScientificTerm,parenthetical member list
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0491,PE,OtherScientificTerm,hyponym-of,information-theoretic signals,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0491,KL,OtherScientificTerm,hyponym-of,information-theoretic signals,OtherScientificTerm,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0491,Tsallis entropy,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0491,multifractal descriptors,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0494,information-theoretic layer,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0495,calibrated XGBoost classifier,Method,,,,'tabular learning' skipped as generic
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0496,entropy-based signals,OtherScientificTerm,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0496,LSTMs,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0496,Temporal Convolutional Networks,Method,,,,
+ozturk2025-esg-direction-entropy-features,ozturk2025-esg-direction-entropy-features-S0496,Transformer-based models,Method,,,,

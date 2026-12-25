@@ -22,9 +22,10 @@ Optional: veto the draft schema before step 3. No veto needed to proceed.
 Touch 2 changed on 2026-12-24. The plan assumed a model server held the GPU
 memory. It does not: `ollama` has no model loaded.
 
-Not front-loaded on purpose: the gold marking and the grading are never
-pre-filled by a model. The yardstick has to be human, or the comparison is
-against an LLM's reading of the papers.
+Revised 2026-12-25: the gold sheets ARE LLM-drafted (by the author's
+assistant), then human-corrected row by row. The construction pipeline
+itself stays LLM-free; the yardstick's provenance is stated in the
+write-up, so the result can be judged with that caveat in mind.
 
 ## Decided
 
@@ -105,10 +106,13 @@ from a clean shell, and the same is true or recorded-as-failed for `s2`, `s3`.
 - **B1.** You name the folder with the PDFs. I copy them into `corpus/`.
 - **B2.** Optional. You close the game and the editor. 4.35 GB free is
   already enough, so this only adds headroom.
-- **B3.** You mark papers A and B. Scope: Abstract, Introduction, Method,
-  Results prose. The sheet is pre-filled with sentence IDs and text; you type
-  entity, type, relation, entity, type. You use the entity text, not offsets;
-  the scorer locates it and flags anything ambiguous.
+- **B3.** Correct the LLM-drafted marking sheets for papers A and B. The
+  sheets are pre-filled: sentence IDs and text, plus a draft annotation from
+  the schema-lineage and domain-adaptation context. You fix what is wrong,
+  row by row; you use the entity text, not offsets; the scorer locates it
+  and flags anything ambiguous. Provenance is recorded in the write-up: the
+  gold is an LLM draft corrected by the author, and the construction
+  pipeline itself remains LLM-free.
 - **B4.** You grade one sheet: every distinct fact found by any stack, with its
   sentence, marked once. Found by three stacks, graded once.
 

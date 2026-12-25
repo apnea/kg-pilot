@@ -157,3 +157,18 @@ path and derive every other reference from it; until then, prefer editing a
 schema file's contents over renaming it, and grep the whole tree for the old
 name before accepting a rename.
 
+### L017 - Structural evaluation cannot see semantic garbage
+The first graphs in Gephi were dominated by garbage nodes: bare pronouns
+("they"), formula debris ("n", "t", "k", "1", "2") typed as entities, and
+thousands of unlabelled OpenIE edges. Every mechanical check passed: each
+row was contract-valid, a real span, correctly typed. The counts and
+histograms never showed it, and the orchestrator reported the type
+histogram without opening the graph or sampling the facts. **Caught by:**
+the user opening the graph in Gephi. **Changed:** a stoplist in
+`kgp.canonical.is_generic` drops pronouns, single characters and bare
+numbers at canonicalization, so every downstream view inherits the
+cleanup, with a test. **Standing fix:** structural statistics and
+contract checks cannot substitute for reading the extracted facts; every
+evaluation round must include a sampled content review (the grading
+sheet is that review).
+

@@ -1,0 +1,729 @@
+paper_id,sent_id,subject,subject_type,relation,object,object_type,note
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0002,Volatility,OtherScientificTerm,used-for,risk management,Task,determinant-of read as used-for; doubt noted
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0002,Volatility,OtherScientificTerm,used-for,return optimization,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0002,risk management,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0002,return optimization,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0003,stock-volatility prediction framework=ETF volatility forecasting framework,Method,used-for,dynamic Barbell Strategy,Method,framework links its forecasts to the strategy
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0003,multi-dimensional entropy indicators,OtherScientificTerm,part-of,stock-volatility prediction framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0003,machine learning,Method,part-of,stock-volatility prediction framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0003,dynamic Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0004,The strategy=Barbell Strategy,Method,,,,controls drawdowns: no entity for drawdowns
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0005,Chinese CSI 300,Material,used-for,Yang-Zhang Volatility,OtherScientificTerm,data-for-estimation read as used-for(data->YZV)
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0005,CSI 500,Material,used-for,Yang-Zhang Volatility,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0005,CSI 1000,Material,used-for,Yang-Zhang Volatility,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0005,government bond ETF,Material,used-for,Yang-Zhang Volatility,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0005,Yang-Zhang Volatility,OtherScientificTerm,,,,"quantity computed from data: OST, not Method"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0006,The framework=ETF volatility forecasting framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0006,Shannon Entropy,OtherScientificTerm,part-of,The framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0006,Fuzzy Entropy,OtherScientificTerm,part-of,The framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0006,Permutation Entropy,OtherScientificTerm,part-of,The framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0006,Dispersion Entropy,OtherScientificTerm,part-of,The framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0006,model performance,Metric,,,,"generic performance; kept as Metric only, no relation"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0007,volatility forecasting model,Method,evaluate-for,CSI 1000,Material,"result (highest R Squared) reported -> evaluate-for; model is descriptive, doubt noted"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0007,R Squared,Metric,used-for,volatility forecasting model,Method,metric-used-for-method per worked example 8
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0007,CSI 1000,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0008,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0008,risk-adjusted returns,Metric,used-for,Random Forest,Method,achieves optimal returns: metric-used-for-method pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0008,portfolio frequencies,OtherScientificTerm,,,,"setting name; 15-day/20-day are values, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0013,ETF volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0014,it=ETF volatility,OtherScientificTerm,,,,affected-by drivers: no relation label fits
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0014,global economic cycles,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0014,cross-border monetary policies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0014,international capital flows,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0015,ETF volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0015,volatility clustering,OtherScientificTerm,feature-of,ETF volatility,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0016,volatility spillovers,OtherScientificTerm,,,,"arbitrage linkages, trading shocks skipped as vague"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0017,volatility forecasting,Task,used-for,risk pricing,Task,essential-for read as used-for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0017,volatility forecasting,Task,used-for,strategy formulation,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0017,volatility forecasting,Task,used-for,return optimization,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0017,risk pricing,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0017,strategy formulation,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0017,return optimization,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0018,quantitative trading,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0018,portfolio investment,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0019,Volatility forecasting,Task,,,,quantitative finance and statistical models left out as generic/domain
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0020,Autoregressive,Method,used-for,volatility forecasting,Task,established a foundation for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0020,Moving Average,Method,used-for,volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0020,Autoregressive Integrated Moving Average,Method,used-for,volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0020,Generalized Autoregressive Conditional Heteroskedasticity,Method,used-for,volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0020,volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0020,volatility clustering,OtherScientificTerm,,,,captured-by relation has no label
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0022,big data techniques,Method,,,,"doubt: family name, typed Method"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0022,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0023,Machine learning,Method,used-for,financial data,Material,extracts patterns from data; guide-table direction: subject is trained-on/based-on object
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0023,financial data,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0023,historical prices,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0023,trading volumes,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0024,Neural Networks,Method,,,,compare with traditional linear models skipped: generic object
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0024,volatility prediction accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0025,Gated Recurrent Units,Method,used-for,long-range temporal dependencies,OtherScientificTerm,advantages in modeling X
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0025,Long Short-Term Memory,Method,used-for,long-range temporal dependencies,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0025,Temporal Convolutional Networks,Method,used-for,long-range temporal dependencies,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0025,long-range temporal dependencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0026,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0026,deep learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0028,Entropy,OtherScientificTerm,,,,measure for quantifying systemic uncertainty: object too vague to mark
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0029,Shannon information theory,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0029,entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0030,entropy dynamics of asset volatility,OtherScientificTerm,,,,quantifying-market-uncertainty object skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0031,Entropy theory,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0032,entropy-based methods,Method,used-for,predictive modeling,Task,implemented-in-feature-engineering has no label; noted
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0032,feature engineering,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0032,predictive modeling,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0032,volatility indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0034,ETF volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0036,quantitative investment,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0038,multi-dimensional entropy indicators,OtherScientificTerm,used-for,Yang-Zhang Volatility forecasting,Task,improve the accuracy of
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0038,accuracy,Metric,used-for,Yang-Zhang Volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0038,Yang-Zhang Volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0038,Chinese index ETFs,Material,,,,Large-Cap/Mid-Cap/Small-Cap segments skipped: category values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0039,machine learning,Method,,,,deliver accurate forecasts: forecasts left out as generic output
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0039,entropy indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0039,prediction windows,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0040,entropy-driven volatility forecasts,OtherScientificTerm,used-for,dynamic Barbell Strategy,Method,translated into
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0040,risk-adjusted returns,Metric,used-for,dynamic Barbell Strategy,Method,strategy improves metric; direction follows example 8
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0040,dynamic Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0040,rebalancing frequency,OtherScientificTerm,,,,risk-return trade-off skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0041,forecasting accuracy,Metric,,,,aligned-with trading performance: compare restricted to Method/OST
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0041,trading performance,Metric,,,,the proposed strategy skipped: no relation applies
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0042,multidimensional entropy indicators,OtherScientificTerm,part-of,ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0042,machine learning,Method,part-of,ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0042,ETF volatility forecasting framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0043,Barbell Strategy,Method,,,,unifies three nominalized components: too vague to type
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0044,volatility-driven strategy=Barbell Strategy,Method,,,,"differs-from traditional approaches: object generic, compare skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0046,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0049,our framework=Barbell Strategy,Method,,,,referent doubt: strategy vs forecasting framework
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0049,portfolio volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0050,volatility signals,OtherScientificTerm,used-for,it=Barbell Strategy,Method,leverages: signals serve the strategy
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0050,it=Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0051,risk-adjusted returns,Metric,used-for,This design=Barbell Strategy,Method,improving: metric-used-for-method pattern; Barbell structure skipped as same-entity re-description
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0051,This design=Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0052,rebalancing frequencies,OtherScientificTerm,feature-of,dynamic Barbell strategy,Method,frequencies for the strategy; values 10/15/20-day skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0052,dynamic Barbell strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0056,Shannon Entropy,OtherScientificTerm,,,,as predictive features: no relation label; volumes/technical indicators skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0056,Fuzzy Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0056,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0056,Dispersion Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0056,historical prices,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0057,entropy indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0057,cross-cycle volatility,OtherScientificTerm,,,,associations-among: no label; model performance generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0059,entropy-driven framework=ETF volatility forecasting framework,Method,used-for,Yang-Zhang Volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0059,entropy indicators,OtherScientificTerm,part-of,entropy-driven framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0059,machine learning,Method,part-of,entropy-driven framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0059,Yang-Zhang Volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0059,prediction windows,OtherScientificTerm,,,,market-capitalization segments skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0060,multiwindow volatility forecasts,OtherScientificTerm,used-for,Barbell Strategy,Method,translated into
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0060,risk-adjusted returns,Metric,used-for,Barbell Strategy,Method,improves: metric-used-for-method pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0060,volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0060,portfolio management,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0060,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0061,entropy features,OtherScientificTerm,,,,walk-forward experiment skipped; accuracy-vs-efficacy compare blocked by schema types
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0061,rebalancing frequency,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0061,forecasting accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0062,entropy features,OtherScientificTerm,used-for,volatility forecasting,Task,improve read as used-for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0063,Shannon Entropy,OtherScientificTerm,used-for,Forecasting accuracy,Metric,performing best on the metric
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0063,prediction window,OtherScientificTerm,,,,window-extends claim: values 10/20 skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0063,Forecasting accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0064,risk-adjusted returns,Metric,used-for,Random Forest,Method,achieves highest returns: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0064,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0067,financial volatility forecasting,Task,,,,roadmap sentence; topics marked standalone
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0067,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0067,entropy-based methods,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0068,data preprocessing,Method,,,,doubt: process step typed Method
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0068,entropy-driven feature engineering,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0068,volatility-driven trading strategy=Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0075,Machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0076,news sentiment,OtherScientificTerm,used-for,stock-price prediction,Task,improving performance with
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0076,knowledge-graph features,OtherScientificTerm,used-for,stock-price prediction,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0076,Forecasting asset price dynamics,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0076,stock-price prediction,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0078,Short-term price movements,OtherScientificTerm,,,,driven-by drivers: no relation label fits
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0078,macroeconomic conditions,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0078,policy adjustments,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0078,sentiment shifts,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0078,cross-market capital flows,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0079,machine learning,Method,,,,overfitting and market noise left out: vague problem mentions
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0080,feature engineering,Method,used-for,price prediction accuracy,Metric,enhance accuracy through
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0080,machine learning,Method,used-for,price prediction accuracy,Metric,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0080,price prediction accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0081,feature engineering,Method,used-for,LightGBM,Method,combined with
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0081,LightGBM,Method,used-for,volume-weighted average prices,OtherScientificTerm,to predict; target typed OST (quantity)
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0081,volume-weighted average prices,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0082,LSTM,Method,evaluate-for,cryptocurrency price prediction,Task,errors documented -> evaluate-for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0082,CNN,Method,evaluate-for,cryptocurrency price prediction,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0082,Transformer,Method,evaluate-for,cryptocurrency price prediction,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0082,cryptocurrency price prediction,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0083,machine learning,Method,used-for,volatility forecasting,Task,using ML to capture fluctuations
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0083,direct price prediction,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0083,volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0084,Volatility series,OtherScientificTerm,compare,asset returns,OtherScientificTerm,more regular and tractable than; series typed OST to allow compare
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0084,Volatility series,OtherScientificTerm,compare,short-term price variations,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0084,asset returns,OtherScientificTerm,,,,Material would also be defensible; see doubt log
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0084,short-term price variations,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0085,volatility clustering,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0086,long-term memory,OtherScientificTerm,feature-of,volatility series,OtherScientificTerm,endows with
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0086,This phenomenon=volatility clustering,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0086,volatility series,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0086,price return time series,OtherScientificTerm,,,,absence-claim not marked; typed OST like S0084
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0087,machine learning,Method,used-for,volatility,OtherScientificTerm,volatility as target of ML
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0087,This stable dependence=long-term memory,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0087,volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0088,Heterogeneous Autoregressive,Method,compare,machine learning,Method,compared with; HAR benchmark mention covered by this entity
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0088,investor sentiment,OtherScientificTerm,,,,nonlinear link between: no relation label
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0088,market volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0088,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0089,Variational Mode Decomposition,Method,part-of,hybrid framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0089,deep learning,Method,part-of,hybrid framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0089,hybrid framework,Method,evaluate-for,realized volatility prediction,Task,superior prediction achieved -> evaluate-for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0089,realized volatility prediction,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0090,time series analysis,Method,used-for,volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0090,machine learning,Method,used-for,volatility forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0090,volatility forecasting,Task,,,,quantitative trading strategies left out: generic plural
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0091,machine learning,Method,,,,econometric/signal-processing methods and financial time series left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0092,forecasting accuracy,Metric,,,,improve claim subject is generic hybrid frameworks
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0092,financial risk management,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0092,quantitative investment,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0094,Close-to-Close Volatility,OtherScientificTerm,,,,hyponym-of volatility metrics skipped: generic object
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0094,Parkinson Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0094,Garman-Klass Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0096,CCV,OtherScientificTerm,used-for,daily Close prices,Material,relies on -> subject-based-on-object per guide table; estimator typed OST like Yang-Zhang Volatility
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0096,daily Close prices,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0097,Parkinson Volatility,OtherScientificTerm,,,,"assumptions (price drift, overnight gaps) left out"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0097,Garman-Klass Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0098,an estimator=Yang-Zhang Volatility,OtherScientificTerm,used-for,"Open, High, Low, and Close prices",Material,integrates -> subject-based-on-object; referent named later in paper
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0098,"Open, High, Low, and Close prices",Material,,,,coordinated span marked as one data item
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0099,statistical efficiency,Metric,used-for,its=Yang-Zhang Volatility,OtherScientificTerm,superior X relative to generic alternatives: compare skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0099,robustness,Metric,used-for,its=Yang-Zhang Volatility,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0099,its=Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0100,machine learning,Method,used-for,Yang-Zhang Volatility,OtherScientificTerm,"based on, per guide-table direction"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0100,Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0101,Yang-Zhang Volatility,OtherScientificTerm,,,,"outperformed traditional volatility measures: object generic, compare skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0102,Yang-Zhang Volatility,OtherScientificTerm,used-for,financial risk management,Task,providing analytical basis for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0102,financial risk management,Task,,,,quantitative trading strategies left out: generic plural
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0104,Forecasting accuracy,Metric,,,,"depends-on model performance: both Metric, compare blocked by schema"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0107,Entropy,OtherScientificTerm,,,,canonical metric for uncertainty: kept OST per guide disambiguation (studied quantity)
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0108,Shannon Entropy,OtherScientificTerm,hyponym-of,its=Entropy,OtherScientificTerm,most basic form of entropy
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0109,entropy,OtherScientificTerm,used-for,financial time series data,Material,"enabled characterization of, applied to data per example 1"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0109,financial time series data,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0110,stock index data,Material,,,,entropy-based measurement phrase left out: vague long span
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0111,Shannon Entropy,OtherScientificTerm,,,,extended from/to nominalizations left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0112,Shannon Entropy,OtherScientificTerm,used-for,Fractionally Integrated GARCH,Method,"integrated with, as a tool"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0112,Fractionally Integrated GARCH,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0113,entropy patterns,OtherScientificTerm,,,,price/return/volatility series coordination left out
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0114,Fuzzy Entropy,OtherScientificTerm,used-for,volatility modeling,Task,provides paradigm for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0114,information theory,OtherScientificTerm,,,,derived-from has no label
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0114,complex system science,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0114,volatility modeling,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0115,Fuzzy Entropy,OtherScientificTerm,used-for,industry-level stock return forecasting,Task,garbled parser sentence; as predictive features for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0115,Shannon Entropy,OtherScientificTerm,used-for,industry-level stock return forecasting,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0115,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0115,industry-level stock return forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0116,Shannon Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0116,Fuzzy Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0117,Shannon Entropy,OtherScientificTerm,used-for,probability distribution,OtherScientificTerm,relies on -> subject-based-on-object; noise left out per convention
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0117,probability distribution,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0118,Fuzzy Entropy,OtherScientificTerm,,,,noise robustness is a property but feature-of subject must be OST per schema; relation skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0118,noise robustness,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0119,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0119,Dispersion Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0120,ordinal patterns,OtherScientificTerm,part-of,Permutation Entropy,OtherScientificTerm,PE computed via ordinal patterns
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0120,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0120,probability distribution,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0121,its=Permutation Entropy,OtherScientificTerm,,,,"efficacy claim, no quotable second entity"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0122,Permutation Entropy,OtherScientificTerm,,,,corresponded-to predictability: no relation label; predictability skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0122,Bitcoin volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0123,Dispersion Entropy,OtherScientificTerm,used-for,original time-series data,Material,quantifies complexity of; applied to data per example 1
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0123,discrete state sequences,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0123,original time-series data,Material,,,,dispersion degree left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0124,Dispersion Entropy,OtherScientificTerm,compare,Permutation Entropy,OtherScientificTerm,distinct from
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0124,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0124,Dispersion Entropy,OtherScientificTerm,,,,amplitude information left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0125,Dispersion Entropy,OtherScientificTerm,used-for,volatility forecasting,Task,potential value for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0125,volatility forecasting,Task,,,,financial market analysis left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0127,Gaussian mixture models,Method,used-for,differential entropy,OtherScientificTerm,entropy estimated through GMM
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0127,differential entropy,OtherScientificTerm,used-for,financial log-returns,OtherScientificTerm,to evaluate the volatility of; example-1 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0127,financial log-returns,OtherScientificTerm,,,,returns typed OST per S0084 policy
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0128,Shannon Entropy,OtherScientificTerm,used-for,high frequency ETF time series,Material,estimation of SE for the series
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0128,high frequency ETF time series,Material,,,,entropy-based indicators and efficiency phrase left out
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0129,entropy measures,OtherScientificTerm,used-for,machine learning forecasting,Task,potential as informative features in
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0129,machine learning forecasting,Task,,,,market unpredictability left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0130,entropy indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0131,their=entropy indicators,OtherScientificTerm,used-for,multi-asset ETF volatility forecasting,Task,application to
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0131,multi-asset ETF volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0133,volatility forecasting,Task,part-of,Barbell Strategy,Method,incorporate into
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0133,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0135,portfolio robustness,Metric,used-for,Barbell Strategy,Method,improve: example-8 pattern; Taleb book title skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0135,Barbell Strategy,Method,,,,return potential left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0136,volatility-driven dynamic adjustment mechanism,Method,part-of,Barbell Strategy framework,Method,integrates into; framework = conventional Barbell Strategy
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0136,Barbell Strategy framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0137,volatility forecasting results,OtherScientificTerm,used-for,the proposed model=Barbell Strategy,Method,relying on
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0137,the proposed model=Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0138,return level,Metric,used-for,This optimized strategy=Barbell Strategy,Method,improves metrics: example-8 pattern; risk control skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0138,This optimized strategy=Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0140,alphas,Metric,used-for,volatility-managed portfolios,Method,generate alphas: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0140,volatility-managed portfolios,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0142,Yang-Zhang Volatility,OtherScientificTerm,used-for,our proposed framework=Barbell Strategy,Method,"used as timing signal; Barbell structure mention = same entity, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0142,our proposed framework=Barbell Strategy,Method,,,,Volatility-targeting approaches left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0143,our strategy=Barbell Strategy,Method,,,,Barbell allocation and tail-risk hedging property skipped: same-entity re-description / vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0144,volatility forecasting,Task,part-of,the proposed strategy=Barbell Strategy,Method,integrates with
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0144,the proposed strategy=Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0145,portfolio construction,Task,,,,entropy-based information left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0146,risk-adjusted performance,Metric,used-for,entropy-based portfolio strategies,Method,deliver performance: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0146,entropy-based portfolio strategies,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0147,volatility-driven Barbell framework=Barbell Strategy,Method,,,,aligned-with trend: no relation
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0149,financial volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0149,entropy-based technical indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0150,Yang-Zhang Volatility forecasting,Task,,,,multi-asset ETF portfolios left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0151,Permutation Entropy,OtherScientificTerm,used-for,volatility prediction,Task,use of ... in
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0151,Dispersion Entropy,OtherScientificTerm,used-for,volatility prediction,Task,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0151,volatility prediction,Task,,,,"'Shannon and Fuzzy Entropy' unquotable (non-contiguous), skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0151,ETF volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0153,multi-window entropy-driven volatility forecasts,OtherScientificTerm,used-for,dynamic Barbell Strategy,Method,linking to
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0153,integrated framework=ETF volatility forecasting framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0153,dynamic Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0153,volatility estimators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0153,entropy indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0153,rebalancing frequencies,OtherScientificTerm,,,,jointly-affect claims: no relation label
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0155,Yang-Zhang Volatility,OtherScientificTerm,,,,performance phrases left out as generic metrics
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0155,volatility-adaptive Barbell Strategy,Method,,,,"same strategy, descriptive name kept as spelled"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0156,The framework=ETF volatility forecasting framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0157,volatility prediction,Task,,,,rolling-window experimental design and feature set left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0157,entropy-based technical indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0158,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0158,Random Grid Search,Method,,,,evaluation metrics left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0159,Yang-Zhang Volatility forecasts,OtherScientificTerm,used-for,Barbell Strategy,Method,adjustment based on
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0159,Barbell Strategy,Method,,,,backtesting framework and performance indicators left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0160,the overall framework=ETF volatility forecasting framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0162,CSI 300 Index,Material,part-of,Barbell Strategy,Method,risky-asset constituents of
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0162,CSI 500 Index,Material,part-of,Barbell Strategy,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0162,CSI 1000 Index,Material,part-of,Barbell Strategy,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0162,Barbell Strategy,Method,,,,Large-Cap/Mid-Cap/Small-Cap skipped: category values; ticker numbers are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0163,CSI 1000 index,Material,used-for,512100 ETF,Material,index used as proxy for the ETF
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0163,512100 ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0163,actual ETF data,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0164,the ETF=512100 ETF,Material,,,,this proxy skipped: usage not a named entity
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0164,volatility dynamics,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0166,Chinese government-bond ETF,Material,,,,component-of Barbell Strategy implied but not stated in this sentence
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0167,interest-rate,OtherScientificTerm,,,,"factor list, no relation label for driven-by"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0167,credit conditions,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0167,earnings,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0167,risk appetite,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0169,Investing platform,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0169,raw data,Material,,,,borderline generic; it is the paper's dataset
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0169,"Open, High, Low, and Close prices",Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0169,Trading Volume,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0172,total return index data,Material,,,,hyponym-of raw data skipped: object generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0174,rolling-window scheme,Method,,,,look-ahead bias left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0175,in-sample training window,OtherScientificTerm,,,,"4 years / 1 year are values, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0175,out-of-sample forecasting interval,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0176,walk-forward rolling partition strategy,Method,,,,"training datasets value-bound, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0178,Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0178,historical volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0178,multidimensional time series information,Material,,,,price trends / volatility ranges / return characteristics left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0180,window lengths,OtherScientificTerm,,,,guide's own OST example; historical data left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0182,data standardization,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0183,Python,Method,,,,"tool -> Method per guide; versions are values, dropped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0183,pandas,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0183,numpy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0187,technical analysis,Method,,,,doubt: field-vs-method; Trend-based features left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0188,Moving Average,Method,,,,indicator use; typed Method per convention 16
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0189,MA,Method,,,,5/20/60-day windows are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0190,Bias indicator,Method,,,,Bias t / MA t (5) subscripts skipped as math debris; deviation-from relation not labelable
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0190,moving averages,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0191,This indicator=Bias indicator,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0192,It=Bias indicator,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0192,moving average,Method,,,,gauges-position relation not labelable
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0196,Bollinger Bands,Method,hyponym-of,technical analysis,Method,constitute a technical analysis indicator: class head marked as technical analysis; doubt logged
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0196,technical analysis,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0197,The indicator=Bollinger Bands,Method,,,,middle/upper/lower bands skipped: generic parts
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0198,technical analysis,Method,,,,upper/lower band skipped: generic parts
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0199,Bollinger Bands,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0200,Trading Volume,Material,,,,market liquidity left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0202,Volume ratio,OtherScientificTerm,,,,feature name; daily change in Volume left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0202,MA,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0205,Return rate,OtherScientificTerm,used-for,volatility estimation,Task,fundamental input for; called 'metric' in text but typed OST: it does not score a result
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0205,volatility estimation,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0208,return skewness,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0208,kurtosis,OtherScientificTerm,,,,"rolling 20-day window is value-bound, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0212,momentum strategy,Method,,,,strategy class typed Method
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0213,price momentum,OtherScientificTerm,,,,trading strategy left out as generic; corporate investment indicators vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0214,price trend information,Material,used-for,volatility forecasting,Task,informative inputs for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0214,volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0215,Moving Average Convergence Divergence,Method,used-for,price time series,Material,"applied to, example-1 pattern"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0215,price time series,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0216,volatility-adjusted variant of MACD,Method,hyponym-of,MACD,Method,variant of
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0217,Exponential Moving Average,Method,used-for,MACD,Method,computed using
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0217,MACD,Method,used-for,Closing prices,Material,computed from: subject-based-on-object
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0217,Closing prices,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0218,Average True Range,OtherScientificTerm,used-for,MACD,Method,"normalized by: ATR serves the normalization; typed OST (called 'a measure'), MACD stays Method - see doubt log"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0218,MACD,Method,,,,MACD value: quantity name; value itself skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0220,signal line,OtherScientificTerm,part-of,MACD,Method,histogram skipped as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0220,EMA,Method,used-for,MACD,Method,computed following the same EMA structure
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0220,MACD,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0223,nonlinearity,OtherScientificTerm,feature-of,Stock return time series,Material,characterized by
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0223,non-stationarity,OtherScientificTerm,feature-of,Stock return time series,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0223,market noise,OtherScientificTerm,feature-of,Stock return time series,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0223,structural mutations,OtherScientificTerm,feature-of,Stock return time series,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0223,Stock return time series,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0225,entropy,OtherScientificTerm,used-for,volatility forecasting,Task,offering a novel perspective for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0225,volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0226,Shannon Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0226,Fuzzy Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0226,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0226,Dispersion Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0227,Daily simple returns,OtherScientificTerm,,,,input sequence for entropy calculation: process phrase not marked
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0227,Close prices,Material,,,,formula debris skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0228,rolling window lengths,OtherScientificTerm,,,,10/15/20-day are values; correspondence to rebalancing frequencies not labelable
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0228,portfolio rebalancing frequencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0231,Shannon Entropy,OtherScientificTerm,used-for,discrete probability distributions,OtherScientificTerm,defined based on
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0231,stock returns,OtherScientificTerm,hyponym-of,continuous random variables,OtherScientificTerm,belong to
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0231,discrete probability distributions,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0231,continuous random variables,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0232,histogram-based discretization approach,Method,used-for,continuous return data,Material,"converts: processes data, example-1 direction"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0232,continuous return data,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0233,empirical probability distribution,OtherScientificTerm,,,,sample frequency statistics left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0235,Equal-width binning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0236,window lengths,OtherScientificTerm,,,,bin numbers are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0243,Shannon Entropy,OtherScientificTerm,,,,log(K) normalization: K is a value
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0244,fuzzy membership function,OtherScientificTerm,part-of,Fuzzy Entropy,OtherScientificTerm,FE introduces it as component
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0244,Fuzzy Entropy,OtherScientificTerm,,,,described as algorithm but kept OST like other entropy measures
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0245,This approach=Fuzzy Entropy,OtherScientificTerm,compare,Approximate Entropy,OtherScientificTerm,replaces the judgment adopted by: contrast read as compare
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0245,This approach=Fuzzy Entropy,OtherScientificTerm,compare,Sample Entropy,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0245,Approximate Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0245,Sample Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0246,embedding dimension,OtherScientificTerm,,,,"m = 2 and tau = 1 are values; reconstruction phrases vague, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0246,unit time delay,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0251,embedding dimension,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0252,This setting=embedding dimension,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0253,Chebyshev distance,OtherScientificTerm,,,,"measured-using relation: object (vectors) generic, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0253,fuzzy membership function,OtherScientificTerm,,,,similarity tolerance and fuzzy weight index skipped as marginal parameters
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0253,Standard Deviation,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0255,Permutation Entropy,OtherScientificTerm,,,,ordinal sorting relationships skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0256,rolling-window scheme,Method,used-for,permutation entropy,OtherScientificTerm,generates PE sequences; note lowercase spelling in this sentence
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0256,stock return series,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0256,permutation entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0257,embedding dimension,OtherScientificTerm,,,,fixed at 3: value skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0257,This prevalent parameter configuration=embedding dimension,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0258,time delay parameter,OtherScientificTerm,,,,value 1 skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0259,unit time delay,OtherScientificTerm,used-for,daily return data,Material,preserves continuity of
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0259,daily return data,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0261,Permutation Entropy,OtherScientificTerm,,,,"log(m!) normalization, values skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0262,ordinal patterns,OtherScientificTerm,,,,value-interpretation sentence; marked the named concept only
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0263,Dispersion Entropy,OtherScientificTerm,,,,discrete amplitude patterns skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0264,computational efficiency,Metric,,,,compare with 'other entropy algorithms' skipped: generic object
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0264,Dispersion Entropy,OtherScientificTerm,,,,estimation stability skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0265,Normal Cumulative Distribution Function,OtherScientificTerm,used-for,raw return observations,Material,applied to map: mathematical object typed OST per guide
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0265,raw return observations,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0266,Mean,OtherScientificTerm,part-of,Normal Distribution,OtherScientificTerm,adopted as parameters of
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0266,Standard Deviation,OtherScientificTerm,part-of,Normal Distribution,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0266,Normal Distribution,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0266,Dispersion Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0268,embedding dimension,OtherScientificTerm,,,,m / tau values skipped; dispersion mode skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0268,time delay,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0270,Shannon Entropy,OtherScientificTerm,used-for,Dispersion Entropy,OtherScientificTerm,DE calculated using the Shannon Entropy formula
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0270,Dispersion Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0275,Dispersion Entropy,OtherScientificTerm,,,,"This limited pattern coverage: referent not a named entity, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0276,Dispersion Entropy,OtherScientificTerm,,,,serves as predictive feature: 'predictive feature' generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0279,Historical Volatility,OtherScientificTerm,used-for,historical log returns,OtherScientificTerm,defined as standard deviation of: computed-from direction
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0279,standard deviation,OtherScientificTerm,,,,lowercase spelling kept
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0279,historical log returns,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0280,HV,OtherScientificTerm,used-for,daily log returns,OtherScientificTerm,computed from; window sizes are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0280,daily log returns,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0282,volatility ratio indicators,OtherScientificTerm,,,,term structure of volatility skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0283,volatility ratios,OtherScientificTerm,,,,ratio values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0283,HV,OtherScientificTerm,,,,marked once despite several mentions
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0284,These complementary metrics=volatility ratios,OtherScientificTerm,,,,reflect claim has no quotable second entity
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0285,Yang-Zhang Volatility,OtherScientificTerm,compare,HV,OtherScientificTerm,Unlike
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0285,Yang-Zhang Volatility,OtherScientificTerm,used-for,"Open, High, Low, and Close daily prices",Material,integrates
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0285,HV,OtherScientificTerm,used-for,Close prices,Material,derives solely from
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0285,Close prices,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0285,"Open, High, Low, and Close daily prices",Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0286,fullspecification price data,Material,,,,misspelling kept per rule 1; estimation variance skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0287,forecasting framework=ETF volatility forecasting framework,Method,used-for,Yang-Zhang Volatility,OtherScientificTerm,YZV is its predictive target; y t math debris skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0287,Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0288,Yang-Zhang Volatility series,OtherScientificTerm,,,,lag values and time lags skipped; conjunction with MA trends not a relation
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0288,MA,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0291,Decision Tree,Method,hyponym-of,machine learning,Method,category-of read as hyponym-of; doubt logged
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0291,bagging ensemble,Method,hyponym-of,machine learning,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0291,boosting ensemble,Method,hyponym-of,machine learning,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0291,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0293,Random Forest,Method,hyponym-of,bagging-based methods,Method,are representative bagging-based methods
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0293,Extra Trees,Method,hyponym-of,bagging-based methods,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0293,bagging-based methods,Method,,,,generic class head kept as relation object; doubt logged
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0294,AdaBoost,Method,hyponym-of,boosting ensemble methods,Method,belong to
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0294,Gradient Boosting,Method,hyponym-of,boosting ensemble methods,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0294,XGBoost,Method,hyponym-of,boosting ensemble methods,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0294,LightGBM,Method,hyponym-of,boosting ensemble methods,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0294,boosting ensemble methods,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0296,Decision Tree,Method,,,,part-of ensemble framework skipped: object generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0297,Root Mean Squared Error,Metric,used-for,Randomized Grid Search,Method,minimization objective: metric-used-for-method pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0297,Randomized Grid Search,Method,,,,combined-with cross-validation: not labelable
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0297,time-series cross-validation,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0298,this approach=Randomized Grid Search,Method,compare,Grid Search,Method,Compared with
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0298,Grid Search,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0300,time-series cross-validation,Method,,,,adheres-to principle: not labelable
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0300,walk-forward splitting principle,OtherScientificTerm,,,,principle typed OST; doubt logged
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0303,AdaBoost,Method,,,,hyperparameter names and values skipped per rule 5
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0304,Decision Tree,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0304,Extra Trees,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0305,Gradient Boosting,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0305,LightGBM,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0307,Random Forest,Method,,,,hyperparameter values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0308,XGBoost,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0311,R Squared,Metric,used-for,Yang-Zhang Volatility forecasting framework,Method,assess performance of: metric-used-for-method
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0311,Mean Absolute Error,Metric,used-for,Yang-Zhang Volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0311,Mean Squared Error,Metric,used-for,Yang-Zhang Volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0311,Yang-Zhang Volatility forecasting framework,Method,,,,descriptive framework name kept as spelled
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0312,R Squared,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0313,R Squared,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0314,MAE,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0314,MSE,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0318,Yang-Zhang Volatility,OtherScientificTerm,used-for,dynamic position adjustment module,Method,incorporated into
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0318,machine learning,Method,used-for,Yang-Zhang Volatility,OtherScientificTerm,predicted YZV generated by
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0318,dynamic position adjustment module,Method,part-of,Barbell Strategy,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0318,Barbell Strategy,Method,,,,risk-adaptive asset allocation skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0319,stock index ETFs,Material,part-of,Barbell Strategy,Method,comprises two assets; style labels skipped as category values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0319,bond ETF,Material,part-of,Barbell Strategy,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0319,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0320,prediction windows,OtherScientificTerm,,,,correspond-to rebalancing frequencies: not labelable; window values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0320,rebalancing frequencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0320,Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0321,Yang-Zhang Volatility,OtherScientificTerm,used-for,stock index ETFs,Material,weight endogenously determined by
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0321,stock index ETFs,Material,,,,"w stock,t is math debris"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0327,machine learning,Method,used-for,Yang-Zhang Volatility,OtherScientificTerm,predicted by
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0327,Yang-Zhang Volatility,OtherScientificTerm,,,,"sigma YZ,t+1 math debris; 'the proposed framework' passing, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0328,Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0328,rolling window lengths,OtherScientificTerm,,,,10/15/20-day are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0329,moving average,Method,used-for,Yang-Zhang Volatility,OtherScientificTerm,"MA of historical YZV; MA t (sigma YZ,t, 20) math debris skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0329,Yang-Zhang Volatility,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0331,Barbell Strategy,Method,,,,allocation values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0336,stock index ETFs,Material,,,,equity weight values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0341,Return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0341,Annualized Return,Metric,,,,252 trading days is a value
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0343,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0344,Annualized Return,Metric,part-of,Calmar Ratio,Metric,defined as AR divided by MDD: constituents read as part-of
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0344,Maximum Drawdown,Metric,part-of,Calmar Ratio,Metric,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0344,Calmar Ratio,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0346,Yang-Zhang Volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0346,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0346,entropy features,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0346,prediction windows,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0346,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0347,Barbell Strategy,Method,,,,forecasting models left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0348,machine learning,Method,part-of,The framework=ETF volatility forecasting framework,Method,covers
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0348,entropy features,OtherScientificTerm,part-of,The framework=ETF volatility forecasting framework,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0348,The framework=ETF volatility forecasting framework,Method,,,,ETFs and rolling windows left out as generic/value-bound
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0349,R Squared,Metric,used-for,Forecasting accuracy,Metric,measured by
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0349,MAE,Metric,used-for,Forecasting accuracy,Metric,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0349,MSE,Metric,used-for,Forecasting accuracy,Metric,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0349,Forecasting accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0350,Return,Metric,,,,"assess trading strategies: object generic, no relations"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0350,Annualized Return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0350,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0350,Calmar Ratio,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0351,out-ofsample test data,Material,,,,"misspelling kept; Mean/Standard Deviation here is reporting format, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0355,HAR model,Method,,,,entropy-based variables skipped as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0356,realized volatility,OtherScientificTerm,part-of,HAR feature set,Method,benchmark set incorporates
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0356,HAR feature set,Method,,,,component of the HAR model
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0357,entropy indicators,OtherScientificTerm,part-of,extended HAR framework=HAR model,Method,added to form
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0357,extended HAR framework=HAR model,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0358,entropy variables,OtherScientificTerm,used-for,HAR model,Method,inclusion improves explanatory power; explanatory power skipped as vague metric
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0358,HAR model,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0359,R Squared,Metric,used-for,Large-Cap ETF,Material,"result reported on that data; Mid-Cap appears bare (unquotable), Small-Cap ETFs marked"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0359,Large-Cap ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0359,Small-Cap ETFs,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0360,entropy metrics,OtherScientificTerm,used-for,volatility forecasting,Task,serve as informative features for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0360,volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0361,them=entropy metrics,OtherScientificTerm,used-for,machine learning,Method,adopted as core inputs in; quantitative trading framework reference skipped: referent vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0361,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0366,entropy features,OtherScientificTerm,,,,Baseline models and ETFs left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0367,entropy features,OtherScientificTerm,,,,Large/Mid/Small-Cap ETF coordination skipped: category labels
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0368,entropy features,OtherScientificTerm,used-for,Yang-Zhang Volatility prediction,Task,provide marginal benefit for
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0368,Yang-Zhang Volatility prediction,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0368,Small-Cap ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0369,R Squared,Metric,used-for,Small-Cap ETF,Material,exhibits the highest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0369,R Squared,Metric,used-for,Large-Cap ETF,Material,ETF-vs-ETF comparison skipped: compare restricted to Method/OST
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0369,Small-Cap ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0369,Large-Cap ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0370,machine learning,Method,used-for,volatility dynamics,OtherScientificTerm,capture
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0370,volatility dynamics,OtherScientificTerm,,,,Chinese Small-Cap stocks skipped as generic asset class; complexity indicators phrase vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0371,MAE,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0371,MSE,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0372,R Squared,Metric,,,,Small-Cap portfolios and 'the model' left out as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0373,R Squared,Metric,used-for,Small-Cap ETF,Material,highest median
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0373,MAE,Metric,used-for,Small-Cap ETF,Material,highest median MAE
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0373,MAE,Metric,used-for,Large-Cap ETF,Material,lowest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0373,Small-Cap ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0373,Large-Cap ETF,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0376,R Squared,Metric,used-for,the framework=ETF volatility forecasting framework,Method,confirms performance: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0376,the framework=ETF volatility forecasting framework,Method,,,,Small-Cap volatility skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0377,paired-sample t-tests,Method,used-for,R Squared,Metric,evaluate significance of differences in
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0377,R Squared,Metric,,,,Large/Mid/Small-Cap groups skipped: category labels
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0380,t-tests,Method,used-for,R Squared,Metric,abbreviation-only mention; p-values are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0380,R Squared,Metric,used-for,Small-Cap,Material,hierarchy claim: Small-Cap tied to R Squared
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0380,Small-Cap,Material,,,,segment names as dataset actors typed Material
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0380,Mid-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0380,Large-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0382,Extra Trees,Method,compare,Decision Tree,Method,best vs competitive vs weakest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0382,Extra Trees,Method,compare,Gradient Boosting,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0382,Extra Trees,Method,compare,Random Forest,Method,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0382,Decision Tree,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0382,Gradient Boosting,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0382,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0383,R Squared,Metric,used-for,Extra Trees,Method,highest median: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0383,Extra Trees,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0384,Extra Trees,Method,used-for,Yang-Zhang volatility forecasting,Task,"most effective algorithm for; lowercase spelling kept; 'our framework' passing, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0384,Yang-Zhang volatility forecasting,Task,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0385,Analysis of Variance,Method,used-for,R Squared,Metric,reveals differences in; (ANOVA) dropped per rule 2
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0385,R Squared,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0386,entropy indicators,OtherScientificTerm,,,,window sizes are values
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0387,window size,OtherScientificTerm,,,,affects forecasting performance: performance skipped as vague metric
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0388,R Squared,Metric,,,,window-extension actor generic; entropy-based feature sets skipped as generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0388,MAE,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0388,MSE,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0389,R Squared,Metric,,,,average values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0391,Shannon Entropy,OtherScientificTerm,compare,Dispersion Entropy,OtherScientificTerm,best vs slightly inferior
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0391,Dispersion Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0391,Shannon Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0393,Shannon Entropy,OtherScientificTerm,compare,Dispersion Entropy,OtherScientificTerm,superiority vs robust performance
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0393,Dispersion Entropy,OtherScientificTerm,,,,amplitude and ordinal-pattern information skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0393,Shannon Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0395,multi-entropy features,OtherScientificTerm,part-of,forecasting framework=ETF volatility forecasting framework,Method,integrated with
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0395,prediction windows,OtherScientificTerm,part-of,forecasting framework=ETF volatility forecasting framework,Method,diverse prediction windows integrated; slight inconsistency with S0348 noted
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0395,forecasting framework=ETF volatility forecasting framework,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0395,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0396,machine learning,Method,,,,compare with benchmark strategies skipped: object generic; ETF coordination skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0397,prediction window,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0397,portfolio rebalancing frequency,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0399,Markowitz portfolio theory,OtherScientificTerm,,,,theory typed OST like Shannon information theory; portfolio set generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0400,rebalancing frequencies,OtherScientificTerm,feature-of,Barbell Strategy,Method,adopted for; values 10/15/20 skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0400,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Return,Metric,used-for,Mid-Cap,Material,80.7% Return; values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Annualized Return,Metric,used-for,Mid-Cap,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Maximum Drawdown,Metric,used-for,Mid-Cap,Material,lowest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Calmar Ratio,Metric,used-for,Mid-Cap,Material,highest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Mid-Cap,Material,,,,bare segment names as dataset actors typed Material per revised policy
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Large-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0404,Small-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0405,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0406,Annualized Return,Metric,used-for,Large-Cap,Material,falls to 5.8%: values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0406,Annualized Return,Metric,used-for,Mid-Cap,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0406,Annualized Return,Metric,used-for,Small-Cap,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0406,Mid-Cap,Material,,,,"drawdown fall value-bound, no metric named"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0406,Large-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0406,Small-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0407,Calmar Ratio,Metric,used-for,Mid-Cap,Material,highest among benchmarks; portfolio-vs-portfolio compare skipped: generic actors
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0407,Mid-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0408,risk-adjusted returns,Metric,used-for,Barbell Strategy,Method,shows advantages in: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0408,entropy features,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0408,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0408,rebalancing frequencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0408,Barbell Strategy,Method,,,,marked inside 'dynamic rebalancing Barbell Strategy'
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0409,Annualized Return,Metric,,,,"the 10-day strategy: value-bound actor name, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0409,Calmar Ratio,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0411,Annualized Return,Metric,used-for,Large-Cap,Material,average values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0411,Annualized Return,Metric,used-for,Mid-Cap,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0411,Annualized Return,Metric,used-for,Small-Cap,Material,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0411,Large-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0411,Mid-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0411,Small-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0412,Maximum Drawdown,Metric,,,,15-day strategy value-bound actor skipped; benchmark compare generic
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0413,Calmar Ratio,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0414,Mid-Cap,Material,,,,trade-off hierarchy among datasets: compare blocked for Material endpoints
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0414,Small-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0414,Large-Cap,Material,,,,"misspelled 'fol-lowed' kept in sentence, not quoted"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0415,machine learning,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0416,ANOVA,Method,used-for,Annualized Return,Metric,examining
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0416,Annualized Return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0416,rebalancing frequencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0416,Mid-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0416,Small-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0417,Mid-Cap Barbell Strategy,Method,,,,named variant kept as full NP
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0417,Mid-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0417,Small-Cap,Material,,,,'Small-Cap strategies' head noun generic; 20-day/15-day rebalancing values skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0418,return,Metric,,,,lowercase spelling; relationships-among not labelable; market capitalization skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0418,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0419,returns,Metric,,,,accompanied-by between two metrics: compare blocked for Metric endpoints
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0419,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0420,Small-Cap,Material,,,,points comparison: Material endpoints block compare
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0420,Mid-Cap,Material,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0422,machine learning,Method,,,,joint-effects claim: trading performance object skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0422,entropy feature,OtherScientificTerm,,,,singular spelling in 'entropy feature adoption'
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0422,prediction window,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0423,machine learning,Method,used-for,Barbell Strategy,Method,driven by
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0423,entropy features,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0423,rebalancing frequencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0423,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0424,Return,Metric,used-for,Random Forest,Method,average 39.4%: example-8 pattern
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0424,Maximum Drawdown,Metric,used-for,Random Forest,Method,lowest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0424,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0425,Maximum Drawdown,Metric,used-for,Decision Tree,Method,suffers the highest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0425,LightGBM,Method,,,,"low drawdowns vague, no metric named"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0425,Gradient Boosting,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0425,Decision Tree,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0426,Calmar Ratio,Metric,used-for,Random Forest,Method,produces the highest
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0426,Random Forest,Method,,,,'the trading framework' skipped: referent vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0427,Gradient Boosting,Method,compare,Random Forest,Method,ranking divergence juxtaposes the two
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0427,risk-adjusted returns,Metric,used-for,Random Forest,Method,dominates in
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0427,Gradient Boosting,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0427,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0429,rebalancing frequency,OtherScientificTerm,,,,quantitative strategies and forecasting precision left out as generic/vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0430,Machine learning,Method,,,,fitting errors and loss ratio left out as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0431,Random Forest,Method,used-for,Barbell Strategy,Method,more compatible with the strategy's risk-oriented design
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0431,Barbell Strategy,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Return,Metric,,,,"table dump: metrics and models marked, no relations (28 metric-model pairs too speculative)"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Annualized Return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Calmar Ratio,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,AdaBoost,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Decision Tree,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Extra Trees,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Gradient Boosting,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,LightGBM,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0435,XGBoost,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0437,Random Forest,Method,,,,coordination with Extra Trees is not a compare claim
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0437,Extra Trees,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0438,XGBoost,Method,,,,'By contrast' targets prior sentence: no cross-sentence compare per rule 4
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0438,Gradient Boosting,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0439,Maximum Drawdown,Metric,used-for,Random Forest,Method,lowest median
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0439,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0440,bagging ensembles,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0443,ANOVA,Method,used-for,Annualized Return,Metric,reveals no significant differences in
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0443,Annualized Return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0444,computational efficiency,Metric,,,,risk control skipped as vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0445,Extra Trees,Method,compare,Random Forest,Method,preferable for accuracy vs superior backtesting
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0445,Random Forest,Method,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0446,machine learning,Method,,,,trading frequency / target selection skipped as vague factors
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0447,entropy indicators,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0447,rebalancing frequencies,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0448,rebalancing interval,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0449,return,Metric,,,,the 15-day frequency actor skipped as value-bound; lowercase spelling kept
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0449,entropy features,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0451,accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0452,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0452,rebalancing cycle,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0455,Calmar Ratio,Metric,used-for,risk-adjusted performance,Metric,used to assess; metric-to-metric via used-for (allowed any->any)
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0455,risk-adjusted performance,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0456,Calmar Ratio,Metric,,,,"strategy actors value-bound, skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0456,Annualized Return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0459,forecasting accuracy,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0459,absolute return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0461,Dispersion Entropy,OtherScientificTerm,compare,Permutation Entropy,OtherScientificTerm,best vs closely followed
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0461,Dispersion Entropy,OtherScientificTerm,compare,Fuzzy Entropy,OtherScientificTerm,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0461,Dispersion Entropy,OtherScientificTerm,compare,Shannon Entropy,OtherScientificTerm,relatively lower returns
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0461,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0461,Fuzzy Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0461,Shannon Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0463,entropy metrics,OtherScientificTerm,,,,guiding trading decisions: object vague
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0463,ordinal pattern,OtherScientificTerm,,,,singular spelling in this sentence
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0463,rebalancing interval,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0464,entropy indicators,OtherScientificTerm,,,,no-difference claim: no relation label
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0464,entropy feature,OtherScientificTerm,,,,singular spelling in 'entropy feature specifications'
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0465,rebalancing frequency,OtherScientificTerm,,,,joint relationship among: not labelable; metric-metric compare blocked
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0465,return,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0465,Maximum Drawdown,Metric,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0467,Barbell Strategy,Method,,,,20-day scheme value-bound actor skipped
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0470,Fuzzy Entropy,OtherScientificTerm,,,,"table dump: entities marked, values and relations skipped"
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0470,Permutation Entropy,OtherScientificTerm,,,,
+yan2026-entropy-etf-volatility,yan2026-entropy-etf-volatility-S0470,Dispersion Entropy,OtherScientificTerm,,,,

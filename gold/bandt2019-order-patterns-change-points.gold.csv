@@ -1,0 +1,334 @@
+paper_id,sent_id,subject,subject_type,relation,object,object_type,note
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0002,Order patterns,OtherScientificTerm,,,,tools for studying generic-listed time series: object skipped per rule 6
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0002,permutation entropy,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0003,day-to-day market data,Material,,,,"topic of study claim; borderline generic, kept Material - see doubt log"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0003,Brownian motion,OtherScientificTerm,used-for,their order patterns=order patterns,OtherScientificTerm,'is a good model for' -> used-for
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0004,pattern frequencies,OtherScientificTerm,,,,'remain constant': no relation label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0005,turning rate,OtherScientificTerm,hyponym-of,order parameters,OtherScientificTerm,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0005,up-down balance,OtherScientificTerm,hyponym-of,order parameters,OtherScientificTerm,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0006,change points,OtherScientificTerm,,,,phenomenon/object -> OST; 'change point detection' would be Task
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0006,EEG brain data,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0006,turning rate,OtherScientificTerm,evaluate-for,EEG brain data,Material,result 'excellent' reported
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0006,up-down balance,OtherScientificTerm,,,,"evaluation target 'financial data' generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0007,Brownian motion,OtherScientificTerm,,,,'these parameters' plural referent (two entities) skipped per yan2026 convention 22
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0007,forgotten test by Bienaymé,Method,,,,statistical test = procedure -> Method
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0009,time series analysis,Task,,,,field/activity typed Task per application-domain convention
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0010,order patterns,OtherScientificTerm,hyponym-of,permutations,OtherScientificTerm,'defined as permutations'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0011,permutation entropy,OtherScientificTerm,,,,"'measures the variety of patterns': 'variety of patterns' vague, relation skipped (contrast S0284)"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0014,order patterns,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0015,chaotic dynamical systems,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0016,permutation entropy,OtherScientificTerm,used-for,efficiency of stock and bond markets,Metric,efficiency scores a market: Metric (schema lists 'robustness' as Metric)
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0016,forbidden patterns,OtherScientificTerm,used-for,efficiency of stock and bond markets,Metric,span of 'the number of forbidden patterns'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0017,correlation functions,OtherScientificTerm,,,,'probabilities of patterns' generic per convention
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0018,order patterns,OtherScientificTerm,,,,"target 'economical time series' generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0019,order pattern estimators,OtherScientificTerm,,,,"estimators = mathematical objects, typed OST - see doubt log"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0019,Gaussian processes,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0020,order patterns,OtherScientificTerm,used-for,change points,OtherScientificTerm,'studied ... by means of order patterns'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0020,order patterns,OtherScientificTerm,used-for,segmentation of time series,Task,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0022,sleep stage classification,Task,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0022,high-frequency data,Material,used-for,sleep stage classification,Task,'classification using ... data'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0024,this application=sleep stage classification,Task,,,,forward referent named in S0022
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0025,order patterns,OtherScientificTerm,,,,"'day-to-day financial data' passing, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0028,pattern probabilties,OtherScientificTerm,,,,misspelling kept per rule 1
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0028,change point problem,Task,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0029,oil prices,Material,,,,the paper's running dataset
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0030,self-similarity,OtherScientificTerm,feature-of,such examples=oil prices,Material,'feature of such examples' -> referent oil prices
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0031,Brownian motion,OtherScientificTerm,,,,comparison data-vs-simulations: endpoints not both quotable as OST/Method
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0031,Levy processes,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0032,Brownian motion,OtherScientificTerm,,,,bare 'tests' skipped as generic
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0034,order self-similarity,OtherScientificTerm,,,,'is due to' has no relation label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0035,natural time,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0037,Volume,OtherScientificTerm,,,,'provide alternative scales to' has no label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0037,natural time,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0038,autocorrelation,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0039,pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0040,the assumption=order self-similarity,OtherScientificTerm,used-for,pattern frequencies,OtherScientificTerm,assumption used to improve estimates of pattern frequencies
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0042,turning rate,OtherScientificTerm,hyponym-of,order parameters,OtherScientificTerm,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0042,up-down balance,OtherScientificTerm,hyponym-of,order parameters,OtherScientificTerm,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0044,turning rate,OtherScientificTerm,,,,bare 'a first test' skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0045,pattern statistics,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0045,binomial distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0045,accuracy,Metric,used-for,pattern statistics,OtherScientificTerm,metric-used-for-subject per worked example 8
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0047,order patterns,OtherScientificTerm,used-for,change points,OtherScientificTerm,'use order patterns to determine change points'; 'financial time series' generic skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0048,up-down balance,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0050,order structure,OtherScientificTerm,used-for,segmentation of big series of brain data,Task,'by means of the order structure'; embedded 'brain data' not separately marked
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0053,sleep data,Material,,,,"full name 'electroencephalographic (EEG) sleep data': bracket removal breaks contiguity, core span marked"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0053,pysionet,Material,,,,misspelling kept per rule 1; resource -> Material
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0054,sample rate,OtherScientificTerm,,,,setting name; 500 Hz is a value
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0056,our classification=sleep stage classification,Task,,,,referent named in S0022; 'EEG channels' skipped per rule 8
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0059,white noise,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0059,turning rate,OtherScientificTerm,,,,apposition defines it; value 2/3 skipped per rule 5
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0060,turning rates,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0062,turning rates,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0063,turning rate,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0064,turning rates,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0065,sampling rate,OtherScientificTerm,,,,'50 Hz noise' skipped per rule 8
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0066,change points,OtherScientificTerm,,,,bare 'a very simple method' skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0070,this application=sleep stage classification,Task,,,,referent: the EEG sleep application
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0070,change points,OtherScientificTerm,,,,"'precision of +/-10 seconds' value-bound, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0074,sliding window technique,Method,,,,technique processing data -> Method
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0075,turning rate,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0080,structural parameters,OtherScientificTerm,,,,"'accuracy' passing, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0081,Pattern frequencies,OtherScientificTerm,,,,section header merged into sentence
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0083,stationary random process,OtherScientificTerm,,,,"math furniture (Borel sets, probability measure) skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0088,theorem of Birkhoff,OtherScientificTerm,,,,theorem = mathematical object -> OST
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0092,autocorrelation,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0109,white noise,OtherScientificTerm,,,,added to eliminate equal values; target not an entity
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0111,they=order patterns,OtherScientificTerm,,,,"'robust to noise and outliers': vague challenge mention, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0112,order patterns,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0114,order patterns,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0114,weak stationarity assumptions,OtherScientificTerm,,,,'required for' has no label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0124,random walk structure,OtherScientificTerm,feature-of,Financial data,Material,structure is a characteristic of the data; topic-of-claim -> Material
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0124,Financial data,Material,hyponym-of,processes with stationary increments,OtherScientificTerm,'typical examples of'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0125,Brownian motion,OtherScientificTerm,used-for,their=Financial data,Material,'their classical model': BM models financial data; object is a reference phrase
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0126,It=Brownian motion,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0126,autocorrelation function,OtherScientificTerm,feature-of,It=Brownian motion,OtherScientificTerm,'its autocorrelation function'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0127,pattern frequencies,OtherScientificTerm,,,,"'of the lag d' value-bound, lag skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0127,oil prices,Material,,,,merged section header 'Patterns of length four in a series of oil prices'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0128,permutations of length 4,OtherScientificTerm,,,,24 is a count value; concept name marked
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0129,permutations of length 5,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0130,order four frequencies,OtherScientificTerm,,,,paper's own abbreviation of 'frequencies of order patterns of length 4'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0130,West Texas Intermediate,Material,,,,the named dataset; bare 'oil prices' skipped when WTI named in same sentence
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0131,The series=oil prices,Material,,,,referent: the WTI oil price series
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0133,frequencies for different lags=pattern frequencies,OtherScientificTerm,,,,core self-similarity observation; bare 'frequencies' marked via referent per yan2026 convention 1
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0138,trend,OtherScientificTerm,,,,trend marked OST when it explains/causes a frequency claim; 'p 1234' symbols skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0141,pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0151,trend,OtherScientificTerm,,,,hypothesized explanation
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0152,trend,OtherScientificTerm,feature-of,oil prices,Material,'shows a general upwards trend'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0152,oil prices,Material,,,,T=8497 identifies the WTI series
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0154,the series=oil prices,Material,,,,"not stationary: property claim, no relation"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0154,change point methods,Method,used-for,segmentation,Task,'will be done by change point methods'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0155,trend,OtherScientificTerm,,,,'effect of the trend on' has no label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0155,pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0155,ad hoc segmentation,Method,,,,constructed procedure -> Method
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0160,pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0161,Order four pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0166,frequencies=pattern frequencies,OtherScientificTerm,,,,topic-of-claim; referent per convention
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0171,Brownian motion,OtherScientificTerm,used-for,financial time series,Material,"'basic model for' -> used-for; topic-of-modeling-claim typed Material, see doubt log"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0172,It=Brownian motion,OtherScientificTerm,,,,"'logarithm of prices' descriptive, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0173,it=Brownian motion,OtherScientificTerm,used-for,log return,OtherScientificTerm,BM postulates the log-return distribution
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0173,Gaussian distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0174,log returns,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0177,Gaussian distribution,OtherScientificTerm,,,,"Gaussian = normal here; no compare (synonyms, empirical-vs-theoretical claim)"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0177,normal distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0178,volatility,OtherScientificTerm,,,,topic-of-claim per convention; 'not contained' is negated -> no part-of
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0178,Brownian motion,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0179,Brownian motion,OtherScientificTerm,used-for,order patterns,OtherScientificTerm,'is a good model for'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0182,standard Brownian motion,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0184,Pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0184,Brownian motion,OtherScientificTerm,,,,simulation of BM; no clean relation
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0190,oil price data,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0191,the model=Brownian motion,OtherScientificTerm,,,,data-vs-model compare blocked: 'the data' deictic and Material endpoint violates compare restriction
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0193,Brownian motion,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0193,order 4 patterns,OtherScientificTerm,,,,'probabilities ... determined analytically': no clean relation
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0197,WTI prices,Material,,,,compare with BM blocked by schema restriction (Material endpoint) - guide gap
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0197,BM,OtherScientificTerm,,,,abbreviation-only mention per rule 2
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0198,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0199,order 4 patterns,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0199,Euclidean distances,Metric,,,,distance scores model fit -> Metric; doubt noted
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0200,WTI,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0201,distance,Metric,,,,"appears twice, marked once; feature-of to distributions has no clean endpoint"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0201,WTI,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0201,Brownian motion,OtherScientificTerm,,,,theoretical distribution b of BM
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0202,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0202,WTI series,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0205,chi-distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0206,p-value,Metric,,,,scores significance of fit -> Metric
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0207,distances,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0207,p-value,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0208,lag,OtherScientificTerm,,,,topic of the claim ('dependence on the lag'); lag marked only in prose claims
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0213,BM,OtherScientificTerm,,,,"evaluation target 'last period 2015-19' value-bound, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0214,BM,OtherScientificTerm,,,,"'patterns' bare generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0216,WTI time series,Material,,,,table dump; relations skipped per yan2026 convention 21
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0217,Distance,Metric,,,,table dump
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0217,BM,OtherScientificTerm,,,,table dump
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0218,Median of distances,Metric,,,,table dump
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0219,p-value,Metric,,,,table dump
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0220,Distances,Metric,,,,table caption
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0220,WTI prices,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0220,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0221,distance,Metric,,,,compare blocked: Metric endpoint violates compare restriction
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0221,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0222,Brownian motion,OtherScientificTerm,,,,'fits well' during periods; period spans value-bound
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0224,trend,OtherScientificTerm,,,,'results in' has no label; p 1234/p 4321 symbols skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0225,biased BM,OtherScientificTerm,,,,model variant -> OST like Brownian motion
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0225,linear trend,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0226,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0226,linear trend,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0227,trend,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0228,WTI,Material,,,,WTI-vs-BM structural difference: compare blocked (Material endpoint)
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0228,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0228,p-value,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0231,financial data,Material,,,,"header fragment: the term 'Order-self-similarity' sits in the section column, not quotable from the sentence"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0232,increments,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0232,log returns,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0233,normal distribution,OtherScientificTerm,,,,"'Their distribution' deictic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0234,order patterns,OtherScientificTerm,,,,"'the original data' deictic-generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0236,order patterns,OtherScientificTerm,,,,'combinations of signs of returns' descriptive
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0237,sampling rate,OtherScientificTerm,,,,setting name
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0237,time scale,OtherScientificTerm,feature-of,daily financial data,Material,'come with an irregular time scale'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0241,time scale,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0241,trading volume,OtherScientificTerm,,,,modulation suggested but stated as not done -> no relation
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0242,time series analysis,Task,,,,field typed Task per application-domain convention
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0242,autocorrelation,OtherScientificTerm,hyponym-of,time series analysis,Task,instance of the classical methods
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0242,frequency spectrum,OtherScientificTerm,hyponym-of,time series analysis,Task,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0242,daily market data,Material,,,,topic of the study claim
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0243,financial series,Material,,,,topic-of-claim
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0243,symmetry property,OtherScientificTerm,feature-of,financial series,Material,'have a nice symmetry property'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0244,They=financial series,Material,,,,"'statistically self-similar' adjective, no noun endpoint"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0247,Brownian motion,OtherScientificTerm,,,,'standard example' of self-similar processes; category not named in sentence
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0248,Levy Processes,OtherScientificTerm,used-for,financial data,Material,'used as models of financial data'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0248,fractional Brownian motion,OtherScientificTerm,used-for,financial data,Material,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0249,Hurst exponent,OtherScientificTerm,,,,"'methods' bare generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0253,order patterns,OtherScientificTerm,used-for,a simpler concept=order self-similarity,OtherScientificTerm,'using order patterns we define'; referent named at S0259/S0275
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0254,order pattern,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0259,order self-similarity,OtherScientificTerm,,,,"'estimators' bare generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0260,order self-similarity,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0260,Hurst exponent,OtherScientificTerm,,,,'we do not need' negated -> no relation
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0261,this concept=order self-similarity,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0263,self-similar processes,OtherScientificTerm,,,,'not stationary' negated property
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0270,irregular time sampling,OtherScientificTerm,,,,'contributes to' has no label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0270,self-similarity,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0273,order pattern probabilities,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0274,This postulate=order self-similarity,OtherScientificTerm,,,,referent named next sentence
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0275,order self-similarity,OtherScientificTerm,feature-of,financial data,Material,'financial data fulfil order self-similarity': property of the data
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0276,this assumption=order self-similarity,OtherScientificTerm,,,,"target 'estimates' generic, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0276,Proposition 2,OtherScientificTerm,,,,theorem -> OST
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0280,Pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0281,pattern frequencies,OtherScientificTerm,,,,'certain combinations' plural forward referent skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0283,permutation entropy,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0284,This=permutation entropy,OtherScientificTerm,used-for,complexity,OtherScientificTerm,'a measure of complexity' -> used-for; contrast S0011 where 'variety of patterns' was too vague
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0287,up-down balance,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0288,This parameter=up-down balance,OtherScientificTerm,used-for,asymmetry,OtherScientificTerm,'measures asymmetry'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0288,This parameter=up-down balance,OtherScientificTerm,used-for,non-Gaussianity,OtherScientificTerm,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0288,This parameter=up-down balance,OtherScientificTerm,used-for,irreversibility,OtherScientificTerm,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0289,trend,OtherScientificTerm,,,,determines sign of beta (symbol skipped); no clean label
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0294,daily number of sunspots,Material,,,,named example dataset (guide lists 'sunspot counts' as Material)
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0295,random walk,OtherScientificTerm,hyponym-of,process with independent stationary increments,OtherScientificTerm,"'that is,' definitional apposition"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0297,asymmetric Levy processes,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0298,exponential noise,OtherScientificTerm,part-of,autoregressive process,OtherScientificTerm,'with exponential noise'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0298,autoregressive process,OtherScientificTerm,,,,stochastic model -> OST like Brownian motion
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0300,oil data,Material,,,,the running dataset; beta symbol skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0301,turning rate,OtherScientificTerm,used-for,patterns of length 3,OtherScientificTerm,'is based on' -> used-for per guidelines
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0302,turning points,OtherScientificTerm,,,,fragment apposition defining turning rate
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0303,This=turning rate,OtherScientificTerm,hyponym-of,intensity parameter,OtherScientificTerm,'is an intensity parameter'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0306,white noise,OtherScientificTerm,compare,Brownian motion,OtherScientificTerm,alpha values juxtaposed for the two processes
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0307,persistence,OtherScientificTerm,,,,"named quantity, alternatives alpha"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0308,This function=persistence,OtherScientificTerm,,,,'shares many properties with' is not a compare claim
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0308,autocorrelation,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0309,It=persistence,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0309,white noise,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0310,turning rate,OtherScientificTerm,compare,persistence,OtherScientificTerm,'intuitive concept while persistence used with various meanings': explicit contrast
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0313,correlation functions,OtherScientificTerm,,,,"subject 'they' = symbolic H/beta/alpha, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0315,turning rate,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0316,financial data,Material,,,,topic; 'order self-similar' adjective not marked
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0317,Proposition 2,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0320,turning rate,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0320,oil data,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0322,z-values,Metric,,,,significance measure -> Metric; doubt noted
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0322,Proposition 3,OtherScientificTerm,used-for,z-values,Metric,z-values obtained from Proposition 3
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0325,Proposition 1,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0326,The entropy H=permutation entropy,OtherScientificTerm,,,,symbol carried; referent per rule 3
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0327,quadratic error,Metric,,,,estimator quality -> Metric
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0327,Brownian motion,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0328,variance,Metric,,,,variance of estimators -> Metric; recurring doubt noted
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0330,Brownian motion,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0330,turning points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0330,up-steps,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0331,turning points,OtherScientificTerm,,,,'is binomial' adjectival; no clean distribution span
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0332,binomial distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0334,increments,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0334,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0334,turning point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0341,Brownian motion,OtherScientificTerm,evaluate-for,oil price data,Material,fit of BM tested on the data; results reported S0345-47
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0342,z-value,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0344,standard normal distribution,OtherScientificTerm,,,,z compared with it; z symbol skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0345,turning rates,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0346,z-values,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0346,trend,OtherScientificTerm,,,,'attributed to trend'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0347,BM,OtherScientificTerm,used-for,order patterns,OtherScientificTerm,'BM is a good model for order patterns'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0347,oil prices,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0348,Proposition 3,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0348,standard deviation,Metric,,,,"estimator quality; 'confidence bound' value-form-bound, skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0350,The proposition=Proposition 3,OtherScientificTerm,,,,scope limitation claim
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0352,variance,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0353,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0355,variance,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0356,variance,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0358,accuracy,Metric,,,,'does not improve' negated -> no relation; 'estimator' bare generic
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0360,white noise,OtherScientificTerm,used-for,astronomical measurements,Material,'as model for' -> used-for
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0360,turning points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0365,turning points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0366,up-steps,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0380,central limit theorems,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0381,variances,Metric,,,,compare blocked: Metric endpoint vs OST violates compare restriction
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0381,binomial distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0381,Proposition 3,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0382,variance,Metric,,,,variance of pattern frequencies
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0382,pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0383,Bienaymé's theorem,OtherScientificTerm,compare,Proposition 3,OtherScientificTerm,'in contrast to': explicit scope contrast
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0384,change points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0385,change points,OtherScientificTerm,,,,section header merged
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0389,standard deviation,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0389,two-sample t-test,Method,,,,named statistical test -> Method
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0390,standard deviation,Metric,,,,estimation negated
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0390,autocorrelation,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0392,WTI series,Material,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0395,optimization problem,Task,,,,problem to solve -> Task
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0403,change point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0405,order structure,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0406,order 4 pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0409,pattern frequencies,OtherScientificTerm,,,,"'standard deviation' value-bound (1/sqrt T), skipped"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0410,change points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0412,change points,OtherScientificTerm,,,,negated finding ('no clear change points')
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0417,ad hoc segmentation,Method,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0418,change point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0423,Distances,Metric,,,,compare blocked: Metric endpoints
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0423,variance,Metric,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0424,patterns of length 3,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0426,patterns of length 3,OtherScientificTerm,used-for,change points,OtherScientificTerm,'contain all relevant information' with respect to change points
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0427,permutation entropy,OtherScientificTerm,,,,axis-label dump; relations skipped per convention 21
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0427,conditional entropy,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0427,turning rate,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0427,Change points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0428,order 3 permutation entropies,OtherScientificTerm,,,,figure caption
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0428,conditional entropies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0428,turning rates,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0434,pattern frequencies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0436,permutation entropy,OtherScientificTerm,,,,h(k) symbol skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0437,change point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0438,conditional permutation entropies,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0439,They=conditional permutation entropies,OtherScientificTerm,,,,evaluate-for blocked: 'time series' generic; 'Markov structure' passing
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0442,Markov structure,OtherScientificTerm,,,,negated ('do not include')
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0443,turning rates,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0444,they=turning rates,OtherScientificTerm,evaluate-for,sleep brain data,Material,'worked so well for classifying sleep brain data': result reported
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0445,they=turning rates,OtherScientificTerm,compare,permutation entropy,OtherScientificTerm,'almost the same result as permutation entropy'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0451,Proposition 3,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0454,change point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0456,change point,OtherScientificTerm,,,,"appears twice, marked once"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0459,change point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0461,β=up-down balance,OtherScientificTerm,used-for,segmentation,Task,symbol-carried referent per rule 3; beta = up-down balance (S0287)
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0461,β=up-down balance,OtherScientificTerm,compare,ad hoc segmentation,Method,"'similar to, and better than, our ad hoc segmentation'"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0462,change points,OtherScientificTerm,,,,axis dump prefix; 'local change points' value-bound m
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0466,global search with β,Method,used-for,change points,OtherScientificTerm,'best order method for finding change points'; beta = up-down balance
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0469,Proposition 3,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0469,random walk statistics,OtherScientificTerm,used-for,p-values,Metric,'to provide p-values'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0470,random walk,OtherScientificTerm,,,,"'can be seen as' analogy, not a subtype claim"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0474,random walk,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0475,change point detection,Task,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0480,Brownian motion,OtherScientificTerm,,,,'as null model' role statement; 'this change point' deictic skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0481,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0483,BM,OtherScientificTerm,,,,BM-vs-data compare blocked: 'our data' deictic + Material endpoint
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0483,change point,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0484,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0485,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0485,segmentation,Task,,,,'needs segmentation'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0486,change points,OtherScientificTerm,,,,'method' bare generic skipped
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0486,BM,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0488,AR(1) model,OtherScientificTerm,,,,stochastic null model typed OST like Brownian motion; NOTE: yan2026 typed AR-family Method - flagged in doubt log
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0491,change points,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0492,exponential noise,OtherScientificTerm,part-of,AR(1) process,OtherScientificTerm,'with exponential noise'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0492,AR(1) process,OtherScientificTerm,,,,"OST like Brownian motion, see doubt log"
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0492,exponential distribution,OtherScientificTerm,,,,
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0499,β=up-down balance,OtherScientificTerm,used-for,change point detection,Task,'beta is a useful parameter for change point detection'
+bandt2019-order-patterns-change-points,bandt2019-order-patterns-change-points-S0502,order patterns,OtherScientificTerm,,,,
