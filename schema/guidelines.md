@@ -73,6 +73,19 @@ Metric disambiguation: a quantity the paper studies for its own sake
 (permutation entropy) is a `Concept`. `Metric` is reserved for scoring a
 result.
 
+Concept versus its values: a concept is the named quantity or measure
+itself, not its reported numeric value or unit. Results attach values and
+units to concepts, and those stay untyped — a deliberate rejection of the
+Num/Unit/Value style used in materials-science corpora such as MuLMS (cf.
+Climate-Change-NER's climate-properties definition, which draws the same
+line).
+
+Held in reserve: if measurement or experimental conditions (sampling rate,
+record length, temperature) prove inconsistently marked during B3, extend
+`Parameter` with: "Includes measurement and experimental conditions when a
+method or measure is defined by them" (precedent: SOFC-Exp's experiment
+slots; MPTC's Condition-Unit). Decide after a calibration pass, not before.
+
 The confusion that matters: **Concept or Method?** A quantity computed *from*
 data is a `Concept`, even when the paper calls it a method. An algorithm that
 *processes* data is a `Method`. *Permutation entropy as a method extracts
