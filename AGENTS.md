@@ -53,5 +53,7 @@ make test && make lint
 - Gold marking and grading are human work. Never pre-fill them with a model.
 - No sudo. The services publish on the ports in `.env` (defaults 8070 and
   9000). Stop them when no experiment is running.
+- When something goes wrong, record it the same day in `docs/LESSONS.md`:
+  what went wrong, impact, how it was caught, what changed. Append-only.
 - Run `make test` and `make lint` before you call something done. Commit one
   verified component at a time, by explicit path.
