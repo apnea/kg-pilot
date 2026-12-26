@@ -31,3 +31,5 @@ build/
 # Local configuration and keys
 .env
 *.key
+
+.opencode
